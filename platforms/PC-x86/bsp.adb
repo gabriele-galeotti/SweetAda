@@ -295,7 +295,10 @@ package body BSP
       -- PPI ------------------------------------------------------------------
       PC.PPI_Init;
       -- VGA ------------------------------------------------------------------
-      VGA.Init (0, 0);
+      VGA.Init (
+         Video_Memory_BaseAddress => 16#000A_0000#,
+         Text_Memory_BaseAddress  => 16#000B_8000#
+         );
       VGA.Set_Mode (VGA.MODE03H);
       VGA.Clear_Screen;
       VGA.Print (0, 0, Core.KERNEL_NAME & ": initializing");
