@@ -16,7 +16,7 @@
 
 ifeq      ($(OSTYPE),cmd)
   #
-  # Win64 cmd.exe
+  # Windows(R) cmd.exe
   #
   # symlinking mode: HARD/COPY
   OS_WINDOWS_SYMLINK := HARD
@@ -40,7 +40,7 @@ else ifeq ($(OSTYPE),msys)
   export TERMINAL := mintty
 else ifeq ($(OSTYPE),darwin)
   #
-  # Darwin
+  # macOS(R) Darwin
   #
   # Python interpreter executable
   PYTHON := python3
@@ -48,9 +48,9 @@ else ifeq ($(OSTYPE),darwin)
   TCLSH  := tclsh
   # undefined
   export TERMINAL :=
-else ifeq ($(OSTYPE),linux)
+else
   #
-  # Linux and other compliant environments
+  # Generic POSIX(R)-compliant or Linux(R)-like environments
   #
   # Python interpreter executable
   PYTHON := python3
@@ -68,7 +68,7 @@ endif
 
 ifeq      ($(OSTYPE),cmd)
   #
-  # Win64 cmd.exe
+  # Windows(R) cmd.exe
   #
   TOOLCHAIN_PREFIX := C:\Program Files\SweetAda
   #TOOLCHAIN_PREFIX := C:\Program Files\GNAT\gnat-arm-elf-windows64-12.2.0-1
@@ -92,13 +92,13 @@ else ifeq ($(OSTYPE),msys)
   GPRBUILD_PREFIX  := C:/Program Files/GNAT/gprbuild-x86_64-windows64-22.0.0-1
 else ifeq ($(OSTYPE),darwin)
   #
-  # Darwin
+  # macOS(R) Darwin
   #
   TOOLCHAIN_PREFIX := /opt/toolchains
   GPRBUILD_PREFIX  := /opt/toolchains
-else ifeq ($(OSTYPE),linux)
+else
   #
-  # Linux and other compliant environments
+  # Generic POSIX(R)-compliant or Linux(R)-like environments
   #
   TOOLCHAIN_PREFIX := /opt/toolchains
   #TOOLCHAIN_PREFIX := /opt/GNAT/2021-arm-elf
