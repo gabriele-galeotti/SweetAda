@@ -5,13 +5,18 @@ SweetAda GNU toolchain build scripts
 These are little shell scripts to build a GNAT toolchain from official FSF
 repositories in a Linux environment.
 
-Note that the scripts are Bash scripts which use array features, so they can't
-be run in a strict POSIX environment, which does not provide this facility.
+The main requirement is the availability of a hosted GCC/GNAT compiler, i.e.,
+the hosted (native) compiler should be able to compile C and Ada programs.
 
-Besides a working host GCC compiler, a series of mainstream tools are needed
-online, like Bison/readline/expat, so check your environment and install them
-to satisfy requirements. Toolchain builds are out-of-tree to keep source
-directories clean.
+Besides that, a series of mainstream tools (like Bison/readline/expat) are
+needed online, so check your environment and install them to satisfy those
+requirements. Toolchain builds are out-of-tree to keep source directories
+clean.
+
+Note that the scripts are Bash scripts which use array features, so they can't
+be run in a very restricted POSIX environment. Mainstream systems generally
+expose fully enhanced shells so it should be possible to run the scripts
+without problems.
 
 These scripts are rather generic, so they could be successfully run also in an
 MSYS2 environment. That being said, it is extremely time-consuming to build
