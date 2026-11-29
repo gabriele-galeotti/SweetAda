@@ -114,6 +114,11 @@ INFO_GOALS := infodump
 PROBEVARIABLE_GOALS := probevariable  \
                        probevariables
 
+# information detection goals
+INFOCONFIG_GOALS := $(INFO_GOALS)          \
+                    $(PROBEVARIABLE_GOALS) \
+                    configure
+
 # clean/distclean goals
 CLEANING_GOALS := clean     \
                   distclean
@@ -129,8 +134,8 @@ SERVICE_GOALS := configure-save    \
 # not-platform-related goals
 NOT_PLATFORM_GOALS := $(SERVICE_GOALS)       \
                       $(INFO_GOALS)          \
-                      $(CLEANING_GOALS)      \
                       $(PROBEVARIABLE_GOALS) \
+                      $(CLEANING_GOALS)      \
                       rts
 
 # platform-related goals
@@ -150,11 +155,6 @@ PLATFORM_GOALS := installfiles       \
 # all goals
 ALL_GOALS := $(NOT_PLATFORM_GOALS) \
              $(PLATFORM_GOALS)
-
-# special set of goals for detection of all informations
-INFOCONFIG_GOALS := $(INFO_GOALS)          \
-                    $(PROBEVARIABLE_GOALS) \
-                    configure
 
 # check Makefile target
 NOT_MAKEFILE_GOALS := $(filter-out $(ALL_GOALS),$(MAKECMDGOALS))
@@ -506,6 +506,7 @@ ifeq ($(filter distclean,$(MAKECMDGOALS)),distclean)
 override undefine PLATFORM
 override undefine SUBPLATFORM
 override undefine CPU
+override undefine CPU_MODEL
 endif
 ifneq ($(filter createkernelcfg,$(MAKECMDGOALS)),createkernelcfg)
 -include $(KERNEL_CFGFILE)
@@ -762,6 +763,7 @@ export                           \
        GCC_VERSION               \
        RTS_PATH                  \
        ADAC                      \
+       ADAC_GNATBIND             \
        ADAC_SWITCHES_WARNING     \
        ADAC_SWITCHES_STYLE       \
        AR                        \
