@@ -15,12 +15,14 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System;
 with Interfaces;
 with Bits;
 
 package K61
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,8 +35,6 @@ package K61
    use System;
    use Interfaces;
    use Bits;
-
-pragma Style_Checks (Off);
 
    ----------------------------------------------------------------------------
    -- K61 Sub-Family Reference Manual with Addendum
@@ -10057,7 +10057,5 @@ pragma Style_Checks (Off);
    -- 60.6.4 Wake-Up Channel Counter Register (TSIx_WUCNTR)
    -- 60.6.5 Counter Register (TSIx_CNTRn)
    -- 60.6.6 Low-Power Channel Threshold register (TSIx_THRESHOLD)
-
-pragma Style_Checks (On);
 
 end K61;

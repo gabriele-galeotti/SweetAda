@@ -26,7 +26,7 @@ with Exceptions;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -54,7 +54,7 @@ package body BSP
    -- SysTick_Init
    ----------------------------------------------------------------------------
    procedure SysTick_Init
-      is
+   is
    begin
       ARMv7M.SYST_RVR.RELOAD := Bits_24 (Clocks.CLK_Core / Configure.TICK_FREQUENCY);
       ARMv7M.SHPR3.PRI_15 := 16#FF#;
@@ -74,7 +74,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       -- wait for transmitter available
       loop exit when UART5.S1.TDRE; end loop;
@@ -83,7 +83,7 @@ package body BSP
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
    begin
       -- wait for receiver available
       loop exit when UART5.S1.RDRF; end loop;
@@ -94,7 +94,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
       UART5_BaudRate : constant := Baud_Rate_Type'Enum_Rep (BR_115200);
    begin
       -------------------------------------------------------------------------
@@ -131,6 +131,7 @@ package body BSP
       DDR.Init;
       -------------------------------------------------------------------------
       ARMv7M.Irq_Enable;
+      Tick_Count := 0;
       SysTick_Init;
       -------------------------------------------------------------------------
    end Setup;
