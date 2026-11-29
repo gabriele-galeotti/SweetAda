@@ -23,7 +23,7 @@ with CPU.IO;
 with Console;
 
 package body PCICAN
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -135,7 +135,7 @@ pragma Warnings (Off, "* is not referenced");
       (Descriptor    : in     PCI.Descriptor_Type;
        Device_Number :    out PCI.Device_Number_Type;
        Success       :    out Boolean)
-      is
+   is
    begin
       PCI.Cfg_Find_Device_By_Id (
          Descriptor,
@@ -160,7 +160,7 @@ pragma Warnings (Off, "* is not referenced");
    procedure Init
       (Descriptor    : in PCI.Descriptor_Type;
        Device_Number : in PCI.Device_Number_Type)
-      is
+   is
       function To_U16 is new Ada.Unchecked_Conversion (PCI.Command_Type, Unsigned_16);
    begin
       -- enable MEMEN/IOEN
@@ -209,7 +209,7 @@ pragma Warnings (Off, "* is not referenced");
    -- TX
    ----------------------------------------------------------------------------
    procedure TX
-      is
+   is
       Data32 : Unsigned_32 with Unreferenced => True;
    begin
       -- __TBD__ stub for test, transmit something
