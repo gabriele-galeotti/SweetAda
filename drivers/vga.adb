@@ -38,8 +38,8 @@ is
    use System;
    use Bits;
 
-   Video_Buffer_BaseAddress : Integer_Address := 16#000A_0000#;
-   Text_Buffer_BaseAddress  : Integer_Address := 16#000B_8000#;
+   Video_Buffer_BaseAddress : Integer_Address;
+   Text_Buffer_BaseAddress  : Integer_Address;
 
    ----------------------------------------------------------------------------
    -- VGA registers
@@ -736,12 +736,8 @@ is
        Text_Memory_BaseAddress  : in Integer_Address)
    is
    begin
-      if Video_Memory_BaseAddress /= 0 then
-         Video_Buffer_BaseAddress := Video_Memory_BaseAddress;
-      end if;
-      if Text_Memory_BaseAddress /= 0 then
-         Text_Buffer_BaseAddress := Text_Memory_BaseAddress;
-      end if;
+      Video_Buffer_BaseAddress := Video_Memory_BaseAddress;
+      Text_Buffer_BaseAddress := Text_Memory_BaseAddress;
    end Init;
 
 end VGA;
