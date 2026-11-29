@@ -18,7 +18,7 @@
 with Ada.Unchecked_Conversion;
 
 package body PCI
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -51,7 +51,7 @@ package body PCI
        Function_Number : Function_Number_Type;
        Register_Number : Register_Number_Type)
       return Unsigned_8
-      is
+   is
       Offset : Unsigned_8 range 0 .. 3;
       Data   : Unsigned_32;
       Result : Unsigned_8;
@@ -89,7 +89,7 @@ package body PCI
        Function_Number : in Function_Number_Type;
        Register_Number : in Register_Number_Type;
        Value           : in Unsigned_8)
-      is
+   is
       Offset : Unsigned_8 range 0 .. 3;
       Data   : Unsigned_32;
    begin
@@ -143,7 +143,7 @@ package body PCI
        Function_Number : Function_Number_Type;
        Register_Number : Register_Number_Type)
       return Unsigned_16
-      is
+   is
       Offset : Unsigned_8 range 0 .. 2;
       Data   : Unsigned_32;
       Result : Unsigned_16;
@@ -180,7 +180,7 @@ package body PCI
        Function_Number : in Function_Number_Type;
        Register_Number : in Register_Number_Type;
        Value           : in Unsigned_16)
-      is
+   is
       Offset : Unsigned_8 range 0 .. 2;
       Data   : Unsigned_32;
    begin
@@ -229,7 +229,7 @@ package body PCI
        Function_Number : Function_Number_Type;
        Register_Number : Register_Number_Type)
       return Unsigned_32
-      is
+   is
    begin
       Descriptor.Write_32 (Descriptor.Confaddr, To_U32 (Confaddr_Type'(
          REGNUM  => Register_Number and 16#FC#,
@@ -248,7 +248,7 @@ package body PCI
        Function_Number : in Function_Number_Type;
        Register_Number : in Register_Number_Type;
        Value           : in Unsigned_32)
-      is
+   is
    begin
       Descriptor.Write_32 (Descriptor.Confaddr, To_U32 (Confaddr_Type'(
          REGNUM  => Register_Number and 16#FC#,
@@ -272,7 +272,7 @@ package body PCI
        Vendor_Id     :    out Vendor_Id_Type;
        Device_Id     :    out Device_Id_Type;
        Success       :    out Boolean)
-      is
+   is
       -- PCI bridge responds with an invalid value if device does not exist
       PCI_INVALID : constant := 16#FFFF#;
    begin
@@ -309,7 +309,7 @@ package body PCI
        Device_Id     : in     Device_Id_Type;
        Device_Number :    out Device_Number_Type;
        Success       :    out Boolean)
-      is
+   is
       Vid : Vendor_Id_Type;
       Did : Device_Id_Type;
    begin

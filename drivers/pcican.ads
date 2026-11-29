@@ -18,7 +18,7 @@
 with PCI;
 
 package PCICAN
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,16 +33,16 @@ package PCICAN
       Device_Number : PCI.Device_Number_Type;
    end record;
 
-   DESCRIPTOR_INVALID : constant Descriptor_Type :=
-      (
-       Bus_Number    => 0,
-       Device_Number => 0
+   DESCRIPTOR_INVALID : constant Descriptor_Type := (
+      Bus_Number    => 0,
+      Device_Number => 0
       );
 
    procedure Probe
       (Descriptor    : in     PCI.Descriptor_Type;
        Device_Number :    out PCI.Device_Number_Type;
        Success       :    out Boolean);
+
    procedure Init
       (Descriptor    : in PCI.Descriptor_Type;
        Device_Number : in PCI.Device_Number_Type);

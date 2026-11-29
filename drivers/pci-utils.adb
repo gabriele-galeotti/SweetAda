@@ -18,7 +18,7 @@
 with Console;
 
 package body PCI.Utils
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -36,7 +36,7 @@ package body PCI.Utils
        Bus_Number      : in Bus_Number_Type;
        Device_Number   : in Device_Number_Type;
        Function_Number : in Function_Number_Type)
-      is
+   is
       Cfg_Space : Byte_Array (0 .. 255);
    begin
       for Index in Cfg_Space'Range loop
@@ -59,7 +59,7 @@ package body PCI.Utils
        Bus_Number      : in Bus_Number_Type;
        Device_Number   : in Device_Number_Type;
        Function_Number : in Function_Number_Type)
-      is
+   is
       Data : Unsigned_32;
    begin
       Data := Cfg_Read (Descriptor, Bus_Number, Device_Number, Function_Number, BAR0_Offset);
