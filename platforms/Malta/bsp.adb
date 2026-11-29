@@ -181,7 +181,10 @@ package body BSP
       IDE.Init (PIIX4_IDE_Descriptor);
       -- VGA ------------------------------------------------------------------
       -- assume PCI0MEM0 memory space @ 0
-      VGA.Init (MIPS.KSEG1_ADDRESS + 16#000A_0000#, MIPS.KSEG1_ADDRESS + 16#000B_8000#);
+      VGA.Init (
+         Video_Memory_BaseAddress => MIPS.KSEG1_ADDRESS + 16#000A_0000#,
+         Text_Memory_BaseAddress  => MIPS.KSEG1_ADDRESS + 16#000B_8000#
+         );
       VGA.Set_Mode (VGA.MODE12H);
       -------------------------------------------------------------------------
       Exceptions.Init;
