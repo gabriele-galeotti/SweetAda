@@ -36,7 +36,7 @@
  ******************************************************************************/
 
 #if __START_IF_SELECTION__
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
 # include <dlfcn.h>     /* dlopen() */
 # include <sys/stat.h>  /* lstat() stat() */
 # include <sys/wait.h>  /* WEXITSTATUS() kill() waitpid() */
@@ -295,7 +295,7 @@ env_get(const char *envvarname)
                                 //log_printf(LOG_STDERR, "env_get(): GetEnvironmentVariable().");
                         }
                 }
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
                 const char *result;
                 result = getenv(envvarname);
                 if (result != NULL)
@@ -339,7 +339,7 @@ env_put(const char *name, const char *value)
                 log_printf(LOG_STDERR, "env_put(): SetEnvironmentVariable().");
                 return -1;
         }
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         char *env_entry;
 
         if (name == NULL || value == NULL)
@@ -430,7 +430,7 @@ time_msleep(size_t ms)
         Sleep((DWORD)ms);
 
         return 0;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         int status;
 
         /*
@@ -482,7 +482,7 @@ file_exists(const char *filename)
         dwAttrib = GetFileAttributes((LPCTSTR)filename);
 
         return dwAttrib != INVALID_FILE_ATTRIBUTES && !(dwAttrib & FILE_ATTRIBUTE_DIRECTORY);
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         struct stat s;
 
         if (stat(filename, &s) != 0)
@@ -529,7 +529,7 @@ file_length(const char *filename)
         CloseHandle(hFile);
 
         return (size_t)size.QuadPart;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         struct stat s;
 
         if (stat(filename, &s) != 0)
@@ -687,7 +687,7 @@ symlink_create(const char *target_filename, const char *link_filename)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
         return -1;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         if (link_filename == NULL)
         {
                 return 0;
@@ -719,7 +719,7 @@ symlink_delete(const char *link_filename)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
         return -1;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         struct stat s;
 
         if (link_filename == NULL)
@@ -1024,7 +1024,7 @@ struct _execute {
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
         DWORD       child_exit_status;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         int         child_exit_status;
 #endif
         int         log_mode;        /* only for EXEC_PRINT_CPID/EXEC_PRINT_ARGV */
@@ -1142,7 +1142,6 @@ createblockstring(const char **argv, int flags)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
 #else
-
 /******************************************************************************
  * lib_strchrnul()                                                            *
  *                                                                            *
@@ -1170,7 +1169,6 @@ lib_mempcpy(void *dest, const void *src, size_t n)
 {
         return (char *)memcpy(dest, src, n) + n;
 }
-
 #endif
 
 #if __START_IF_SELECTION__
@@ -1329,7 +1327,7 @@ execute_create(void)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
         execute->child_exit_status = ~ERROR_SUCCESS;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         execute->child_exit_status = EXIT_FAILURE;
 #endif
         execute->log_mode = 0;
@@ -1633,7 +1631,7 @@ execute_exec(execute_t this)
         CloseHandle(ProcessInformation.hProcess);
 
         return exit_status;
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         pid_t pid;
         int   exit_status;
 
@@ -1886,7 +1884,7 @@ execute_child_pid(execute_t this)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
 DWORD
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
 int
 #endif
 execute_child_exit_status(execute_t this)
@@ -2021,7 +2019,7 @@ process_terminate(pid_t pid)
                         }
                 }
                 CloseHandle(ProcessHandle);
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
                 if (kill(pid, 0) != 0 && errno == ESRCH)
                 {
                         /* already terminated */
@@ -2084,7 +2082,7 @@ dll_load(const char *library_filename)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
         return (void *)LoadLibrary(library_filename);
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
         return dlopen(library_filename, 0);
 #endif
 }

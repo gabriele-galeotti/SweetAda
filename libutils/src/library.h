@@ -119,7 +119,7 @@
 # endif
 # define EXITSTATUS_FORMAT "lu"
 # define PATH_SEPARATOR PATH_SEPARATOR_WINDOWS
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
 # define SIZET_FORMAT "zu"
 # define EXITSTATUS_FORMAT "d"
 # define PID_FORMAT "d"
@@ -386,7 +386,7 @@ extern pid_t        execute_child_pid(execute_t);
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
 extern DWORD        execute_child_exit_status(execute_t);
-#elif defined(__APPLE__) || defined(__linux__)
+#elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
 extern int          execute_child_exit_status(execute_t);
 #endif
 extern execute_t    execute_destroy(execute_t);

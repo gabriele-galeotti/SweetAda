@@ -23,7 +23,7 @@ ifneq ($(MAKEFILE_OS_IN_INCLUDED),Y)
 MAKEFILE_OS_IN_INCLUDED := Y
 
 # detect OS type
-# detected OS names: "cmd"/"msys"/"darwin"/"linux"
+# detected OS names: "cmd"/"msys"/"darwin"/"freebsd"/"linux"/"openbsd"
 ifeq ($(OS),Windows_NT)
 ifneq ($(MSYSTEM),)
 OSTYPE := msys

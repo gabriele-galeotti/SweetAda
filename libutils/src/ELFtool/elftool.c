@@ -1108,7 +1108,7 @@ main(int argc, char **argv)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
         fp = fopen(application.input_filename, "rb");
-#elif defined(__APPLE__) || defined(__linux__)
+#else
         fp = fopen(application.input_filename, "r");
 #endif
         if (fp == NULL)

@@ -32,8 +32,12 @@ else
 OSTYPE_UNAME := $(shell uname -s 2> /dev/null)
 ifeq      ($(OSTYPE_UNAME),Darwin)
 OSTYPE := darwin
+else ifeq ($(OSTYPE_UNAME),FreeBSD)
+OSTYPE := freebsd
 else ifeq ($(OSTYPE_UNAME),Linux)
 OSTYPE := linux
+else ifeq ($(OSTYPE_UNAME),OpenBSD)
+OSTYPE := openbsd
 else
 $(error Error: no valid OSTYPE)
 endif
@@ -72,7 +76,15 @@ else ifeq ($(OSTYPE),darwin)
 HOST_CC          ?= gcc
 HOST_CC_SWITCHES ?= -g -Wall
 HOST_LD_SWITCHES ?= -g
+else ifeq ($(OSTYPE),freebsd)
+HOST_CC          ?= gcc
+HOST_CC_SWITCHES ?= -g -Wall
+HOST_LD_SWITCHES ?= -g
 else ifeq ($(OSTYPE),linux)
+HOST_CC          ?= gcc
+HOST_CC_SWITCHES ?= -g -Wall
+HOST_LD_SWITCHES ?= -g
+else ifeq ($(OSTYPE),openbsd)
 HOST_CC          ?= gcc
 HOST_CC_SWITCHES ?= -g -Wall
 HOST_LD_SWITCHES ?= -g
@@ -100,8 +112,12 @@ else ifeq ($(OSTYPE),msys)
 	$(CP) elftool$(EXEEXT) ../../elftool-win$(EXEEXT)
 else ifeq ($(OSTYPE),darwin)
 	$(CP) elftool$(EXEEXT) ../../elftool-osx$(EXEEXT)
+else ifeq ($(OSTYPE),freebsd)
+	$(CP) elftool$(EXEEXT) ../../elftool-fbs$(EXEEXT)
 else ifeq ($(OSTYPE),linux)
 	$(CP) elftool$(EXEEXT) ../../elftool-lnx$(EXEEXT)
+else ifeq ($(OSTYPE),openbsd)
+	$(CP) elftool$(EXEEXT) ../../elftool-obs$(EXEEXT)
 endif
 
 .PHONY: clean
