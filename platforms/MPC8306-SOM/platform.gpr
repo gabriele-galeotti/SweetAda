@@ -31,15 +31,10 @@ library project Platform is
       Configure.RTS_Directory &
       "/"                     &
       Configure.RTS_Path;
-   for Source_Dirs use (".") & Include_Directories;
-   for Source_Files use Configure.Lowlevel_Files_Platform;
-   for Languages use Configure.Lowlevel_Files_Platform_Languages;
-
-   ----------------------------------------------------------------------------
-   -- Naming
-   ----------------------------------------------------------------------------
-
-   package Naming renames Gprbuild_Tc.Naming;
+   for Object_Dir use project'Project_Dir & Obj_Dir;
+   for Library_Dir use project'Project_Dir & Lib_Dir;
+   for Library_Builder use Gprbuild_Tc.Library_Builder;
+   for Archive_Builder use Gprbuild_Tc.Archive_Builder;
 
    ----------------------------------------------------------------------------
    -- Builder
@@ -69,9 +64,10 @@ library project Platform is
    for Library_Name use "platform";
    for Library_Kind use "static";
    for Library_Support use "static_only";
-   for Library_Builder use Gprbuild_Tc.Library_Builder;
-   for Archive_Builder use Gprbuild_Tc.Archive_Builder;
-   for Object_Dir use project'Project_Dir & Obj_Dir;
-   for Library_Dir use project'Project_Dir & Lib_Dir;
+   for Source_Dirs use (".") & Include_Directories;
+
+   for Languages use Configure.Lowlevel_Files_Platform_Languages;
+
+   for Source_Files use Configure.Lowlevel_Files_Platform;
 
 end Platform;
