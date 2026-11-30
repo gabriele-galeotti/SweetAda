@@ -178,7 +178,7 @@ is
       Seconds        : Natural := Natural (T);
       Minutes        : Natural;
       Hours          : Natural;
-      Days           : Natural;
+      Days           : Integer;
       Months         : Natural;
       Year_minus1970 : Year_Type;
       Year           : Year_Type;
