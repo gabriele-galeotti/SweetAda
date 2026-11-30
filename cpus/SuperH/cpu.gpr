@@ -31,6 +31,33 @@ library project Cpu is
       Configure.RTS_Directory &
       "/"                     &
       Configure.RTS_Path;
+   for Object_Dir use project'Project_Dir & Obj_Dir;
+   for Library_Dir use project'Project_Dir & Lib_Dir;
+   for Library_Builder use Gprbuild_Tc.Library_Builder;
+   for Archive_Builder use Gprbuild_Tc.Archive_Builder;
+
+   ----------------------------------------------------------------------------
+   -- Builder
+   ----------------------------------------------------------------------------
+
+   package Builder renames Gprbuild_Tc.Builder;
+
+   ----------------------------------------------------------------------------
+   -- Compiler
+   ----------------------------------------------------------------------------
+
+   package Compiler extends Gprbuild_Tc.Compiler is
+      -- Asm_Cpp
+      for Switches ("Asm_Cpp") use Compiler'Switches ("Asm_Cpp") & ("-Wa,-g");
+   end Compiler;
+
+   ----------------------------------------------------------------------------
+   -- Library
+   ----------------------------------------------------------------------------
+
+   for Library_Name use "cpu";
+   for Library_Kind use "static";
+   for Library_Support use "static_only";
    for Source_Dirs use Include_Directories & (".");
 
    Source_Files_Exist := "";
@@ -58,38 +85,5 @@ library project Cpu is
       when others =>
          for Externally_Built use "true";
    end case;
-
-   ----------------------------------------------------------------------------
-   -- Naming
-   ----------------------------------------------------------------------------
-
-   package Naming renames Gprbuild_Tc.Naming;
-
-   ----------------------------------------------------------------------------
-   -- Builder
-   ----------------------------------------------------------------------------
-
-   package Builder renames Gprbuild_Tc.Builder;
-
-   ----------------------------------------------------------------------------
-   -- Compiler
-   ----------------------------------------------------------------------------
-
-   package Compiler extends Gprbuild_Tc.Compiler is
-      -- Asm_Cpp
-      for Switches ("Asm_Cpp") use Compiler'Switches ("Asm_Cpp") & ("-Wa,-g");
-   end Compiler;
-
-   ----------------------------------------------------------------------------
-   -- Library
-   ----------------------------------------------------------------------------
-
-   for Library_Name use "cpu";
-   for Library_Kind use "static";
-   for Library_Support use "static_only";
-   for Library_Builder use Gprbuild_Tc.Library_Builder;
-   for Archive_Builder use Gprbuild_Tc.Archive_Builder;
-   for Object_Dir use project'Project_Dir & Obj_Dir;
-   for Library_Dir use project'Project_Dir & Lib_Dir;
 
 end Cpu;

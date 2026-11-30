@@ -31,22 +31,10 @@ library project Cpu is
       Configure.RTS_Directory &
       "/"                     &
       Configure.RTS_Path;
-   for Source_Dirs use Include_Directories & (".");
-
-   Source_Files_Exist := "";
-
-   case Source_Files_Exist is
-      when "Y" =>
-         null;
-      when others =>
-         for Externally_Built use "true";
-   end case;
-
-   ----------------------------------------------------------------------------
-   -- Naming
-   ----------------------------------------------------------------------------
-
-   package Naming renames Gprbuild_Tc.Naming;
+   for Object_Dir use project'Project_Dir & Obj_Dir;
+   for Library_Dir use project'Project_Dir & Lib_Dir;
+   for Library_Builder use Gprbuild_Tc.Library_Builder;
+   for Archive_Builder use Gprbuild_Tc.Archive_Builder;
 
    ----------------------------------------------------------------------------
    -- Builder
@@ -67,9 +55,17 @@ library project Cpu is
    for Library_Name use "cpu";
    for Library_Kind use "static";
    for Library_Support use "static_only";
-   for Library_Builder use Gprbuild_Tc.Library_Builder;
-   for Archive_Builder use Gprbuild_Tc.Archive_Builder;
-   for Object_Dir use project'Project_Dir & Obj_Dir;
-   for Library_Dir use project'Project_Dir & Lib_Dir;
+   for Source_Dirs use Include_Directories & (".");
+
+   for Languages use ("Ada");
+
+   Source_Files_Exist := "";
+
+   case Source_Files_Exist is
+      when "Y" =>
+         null;
+      when others =>
+         for Externally_Built use "true";
+   end case;
 
 end Cpu;
