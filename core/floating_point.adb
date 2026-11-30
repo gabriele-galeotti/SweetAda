@@ -38,6 +38,7 @@ is
    function Exp10
       (N : Integer)
       return Float;
+
    function Log10
       (F : Float)
       return Integer;
