@@ -639,6 +639,7 @@ is
          return Cchar;
       end Get_Character;
    begin
+      Errno_Code := 0;
       Number := 0;
       loop
          -- check for invalid base

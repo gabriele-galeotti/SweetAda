@@ -47,8 +47,6 @@ strtoxl(const char *str, char **endptr, int base, int flags)
         int           errno_code;
         unsigned long number;
 
-        errno_code = 0;
-
         ada_strtoxl(str, endptr, base, flags, &number, &errno_code);
 
         if (errno_code != 0)
