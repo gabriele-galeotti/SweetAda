@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+with Console;
+
 separate (Malloc)
 procedure Free
    (Memory_Address : in Interfaces.C.Extensions.void_ptr)

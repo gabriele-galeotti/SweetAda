@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+with Console;
+
 separate (Malloc)
 function Malloc
    (Size : Interfaces.C.size_t)

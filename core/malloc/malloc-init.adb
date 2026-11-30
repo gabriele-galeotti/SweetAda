@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+with Console;
+
 separate (Malloc)
 procedure Init
    (Memory_Address : in System.Address;

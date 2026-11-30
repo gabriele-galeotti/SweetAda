@@ -20,7 +20,6 @@ pragma Restrictions (No_Elaboration_Code);
 with System.Storage_Elements;
 with Integer_Math;
 with Mutex;
-with Console;
 
 package body Malloc
 is
