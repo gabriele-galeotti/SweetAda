@@ -24,11 +24,6 @@ library project CLibrary is
    Obj_Dir := Kernel_Parent_Path & "/" & Configure.Object_Directory;
    Lib_Dir := Kernel_Parent_Path & "/" & Configure.Library_Directory;
 
-   ----------------------------------------------------------------------------
-   -- Library
-   ----------------------------------------------------------------------------
-
-   -- system-wide attributes
    for Target use Configure.Toolchain_Name;
    for Runtime ("Ada") use
       Kernel_Parent_Path      &
@@ -41,7 +36,22 @@ library project CLibrary is
    for Library_Builder use Gprbuild_Tc.Library_Builder;
    for Archive_Builder use Gprbuild_Tc.Archive_Builder;
 
-   -- library attributes
+   ----------------------------------------------------------------------------
+   -- Builder
+   ----------------------------------------------------------------------------
+
+   package Builder renames Gprbuild_Tc.Builder;
+
+   ----------------------------------------------------------------------------
+   -- Compiler
+   ----------------------------------------------------------------------------
+
+   package Compiler renames Gprbuild_Tc.Compiler;
+
+   ----------------------------------------------------------------------------
+   -- Library
+   ----------------------------------------------------------------------------
+
    for Library_Name use "clibrary";
    for Library_Kind use "static";
    for Library_Support use "static_only";
@@ -68,17 +78,5 @@ library project CLibrary is
       );
 
    for Source_Files use Ada_Files & C_Files;
-
-   ----------------------------------------------------------------------------
-   -- Builder
-   ----------------------------------------------------------------------------
-
-   package Builder renames Gprbuild_Tc.Builder;
-
-   ----------------------------------------------------------------------------
-   -- Compiler
-   ----------------------------------------------------------------------------
-
-   package Compiler renames Gprbuild_Tc.Compiler;
 
 end CLibrary;
