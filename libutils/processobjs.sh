@@ -13,7 +13,7 @@
 # Arguments:
 # $1 = <filename>       object list filename
 # -a <path_prefix>      prefix to be added to each object file
-# -b <BUILD_MODE>       (ignored) "GNATMAKE" or "GPRBUILD"
+# -b <BUILD_MODE>       (ignored) "GNATMAKE" or "GPRbuild"
 # -i <ali_unit>         one for every ali instance
 # -o <object_directory> (ignored) object directory
 # -r <path_prefix>      prefix to be removed from each object file
