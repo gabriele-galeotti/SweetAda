@@ -22,7 +22,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -46,7 +46,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process
-      is
+   is
    begin
       Console.Print ("*** EXCEPTION", NL => True);
       Abort_Library.System_Abort;
@@ -56,7 +56,7 @@ package body Exceptions
    -- Irq_Process
    ----------------------------------------------------------------------------
    procedure Irq_Process
-      is
+   is
    begin
       BSP.Tick_Count := @ + 1;
       PIT0.PCSR.PIF := True;
@@ -69,7 +69,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
    begin
       CPU.VBR_Set (Vector_Table'Address);
       IMRL0 (MASKALL0) := True;

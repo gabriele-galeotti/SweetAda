@@ -31,7 +31,7 @@ with Exceptions;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -65,7 +65,7 @@ package body BSP
    -- Timer_Init
    ----------------------------------------------------------------------------
    procedure Timer_Init
-      is
+   is
    begin
       PIT0.PCSR := (
          EN     => True,
@@ -84,7 +84,7 @@ package body BSP
    -- FlashROM_Detect
    ----------------------------------------------------------------------------
    procedure FlashROM_Detect
-      is
+   is
       FlashROM_Address : constant Address := System'To_Address (FlashROM_BASEADDRESS);
       Address_Scale    : constant := 2; -- 16-bit mode
       Manufacturer     : Unsigned_16;
@@ -115,7 +115,7 @@ package body BSP
    -- MII_Detect
    ----------------------------------------------------------------------------
    procedure MII_Detect
-      is
+   is
       MII_FREQUENCY : constant := CLK_2M5; -- MII speed must be 2.5 MHz
       MII_PHYID1    : constant := 2;
       MII_PHYID2    : constant := 3;
@@ -144,7 +144,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       -- wait for transmitter available
       loop exit when USR0.TXRDY; end loop;
@@ -153,7 +153,7 @@ package body BSP
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
       Data : Unsigned_8;
    begin
       -- wait for receiver available
@@ -166,7 +166,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -------------------------------------------------------------------------
       Secondary_Stack.Init;
