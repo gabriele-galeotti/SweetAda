@@ -16,7 +16,7 @@
 -----------------------------------------------------------------------------------------------------------------------
 
 package body EBCDIC
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -32,7 +32,7 @@ package body EBCDIC
    procedure To_EBCDIC
       (S1 : in     String;
        S2 :    out EBCDIC_String)
-      is
+   is
       S2_Index : Positive := S2'First;
    begin
       for S1_Index in S1'Range loop

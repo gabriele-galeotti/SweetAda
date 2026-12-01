@@ -15,11 +15,13 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System.Storage_Elements;
 
 package EBCDIC
    with Pure => True
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -38,7 +40,6 @@ package EBCDIC
    -- ASCII --> EBCDIC conversion table
    ----------------------------------------------------------------------------
 
-pragma Style_Checks (Off);
    ASCII2EBCDIC : constant array (0 .. 255) of SSE.Storage_Element :=
       [
        -- NUL     SOH     STX     ETX     EOT     ENQ     ACK     BEL      BS      HT      LF      VT      FF      CR      SO      SI
@@ -74,7 +75,6 @@ pragma Style_Checks (Off);
        --
        16#90#, 16#9A#, 16#9B#, 16#9D#, 16#9F#, 16#A0#, 16#AC#, 16#AE#, 16#AF#, 16#FD#, 16#FE#, 16#FB#, 16#3F#, 16#EA#, 16#FA#, 16#FF#
       ];
-pragma Style_Checks (On);
 
    procedure To_EBCDIC
       (S1 : in     String;
