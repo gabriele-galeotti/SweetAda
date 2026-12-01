@@ -41,17 +41,44 @@ is
    -- Register memory mapping
    ----------------------------------------------------------------------------
 
+   Dx_REGISTER_SIZE  : constant := 4;
+   Ax_REGISTER_SIZE  : constant := 4;
+   FPx_REGISTER_SIZE : constant := 12;
+
    Register_Size : constant array (D0 .. FPIADDR) of Positive :=
       [
-       D0 => 4, D1 => 4, D2 => 4, D3 => 4, D4 => 4, D5 => 4, D6 => 4, D7 => 4,
-       A0 => 4, A1 => 4, A2 => 4, A3 => 4, A4 => 4, A5 => 4, A6 => 4, A7 => 4,
-       SR => 4, PC => 4,
-       FP0 => 12, FP1 => 12, FP2 => 12, FP3 => 12,
-       FP4 => 12, FP5 => 12, FP6 => 12, FP7 => 12,
-       FPCONTROL => 4, FPSTATUS => 4, FPIADDR => 4
+       D0        => Dx_REGISTER_SIZE,
+       D1        => Dx_REGISTER_SIZE,
+       D2        => Dx_REGISTER_SIZE,
+       D3        => Dx_REGISTER_SIZE,
+       D4        => Dx_REGISTER_SIZE,
+       D5        => Dx_REGISTER_SIZE,
+       D6        => Dx_REGISTER_SIZE,
+       D7        => Dx_REGISTER_SIZE,
+       A0        => Ax_REGISTER_SIZE,
+       A1        => Ax_REGISTER_SIZE,
+       A2        => Ax_REGISTER_SIZE,
+       A3        => Ax_REGISTER_SIZE,
+       A4        => Ax_REGISTER_SIZE,
+       A5        => Ax_REGISTER_SIZE,
+       A6        => Ax_REGISTER_SIZE,
+       A7        => Ax_REGISTER_SIZE,
+       SR        => 4,
+       PC        => 4,
+       FP0       => FPx_REGISTER_SIZE,
+       FP1       => FPx_REGISTER_SIZE,
+       FP2       => FPx_REGISTER_SIZE,
+       FP3       => FPx_REGISTER_SIZE,
+       FP4       => FPx_REGISTER_SIZE,
+       FP5       => FPx_REGISTER_SIZE,
+       FP6       => FPx_REGISTER_SIZE,
+       FP7       => FPx_REGISTER_SIZE,
+       FPCONTROL => 4,
+       FPSTATUS  => 4,
+       FPIADDR   => 4
       ];
 
-   subtype FP_Register_Type is Byte_Array (0 .. Register_Size (FP0) - 1);
+   subtype FP_Register_Type is Byte_Array (0 .. FPx_REGISTER_SIZE - 1);
 
    type CPU_Context_Type is record
       D0        : Unsigned_32;
