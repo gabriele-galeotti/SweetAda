@@ -23,7 +23,7 @@ with ATmega328P;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -52,7 +52,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       -- wait for transmitter available
       loop exit when UCSR0A.UDRE0; end loop;
@@ -61,7 +61,7 @@ package body BSP
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
    begin
       -- wait for receiver available
       loop exit when UCSR0A.RXC0; end loop;
@@ -72,7 +72,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -------------------------------------------------------------------------
       Secondary_Stack.Init;
