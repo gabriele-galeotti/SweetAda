@@ -15,12 +15,14 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System;
 with Interfaces;
 with Bits;
 
 package Sun4m
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,8 +35,6 @@ package Sun4m
    use System;
    use Interfaces;
    use Bits;
-
-pragma Style_Checks (Off);
 
    SCC_BASEADDRESS                           : constant := 16#7110_0000#;
    SLAVIO_TIMER_PROC_BASEADDRESS             : constant := 16#71D0_0000#;
@@ -313,7 +313,5 @@ pragma Style_Checks (Off);
            Volatile_Full_Access => True,
            Import               => True,
            Convention           => Ada;
-
-pragma Style_Checks (On);
 
 end Sun4m;

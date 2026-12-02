@@ -16,7 +16,7 @@
 -----------------------------------------------------------------------------------------------------------------------
 
 package body Sun4m
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -34,7 +34,7 @@ package body Sun4m
    -- appropriate limit register."
    ----------------------------------------------------------------------------
    procedure System_Timer_ClearLR
-      is
+   is
       Unused : Slavio_Timer_Limit_Type with Unreferenced => True;
    begin
       Unused := System_Timer.Limit;
@@ -46,7 +46,7 @@ package body Sun4m
    -- interrupt_level_10 22 0x1A
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
    begin
       System_Timer.Limit.Limit := 2000; -- 1 ms
    end Tclk_Init;

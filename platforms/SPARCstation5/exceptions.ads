@@ -19,7 +19,7 @@ with System;
 with Interfaces;
 
 package Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --

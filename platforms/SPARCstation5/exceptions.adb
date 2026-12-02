@@ -27,7 +27,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -58,7 +58,7 @@ package body Exceptions
    procedure Exception_Process
       (Code         : in Unsigned_32;
        Trap_Address : in Address)
-      is
+   is
    begin
       Console.Print ("*** EXCEPTION", NL => True);
       Console.Print (Prefix => "CODE:    ", Value => Code, NL => True);
@@ -71,13 +71,13 @@ package body Exceptions
    ----------------------------------------------------------------------------
    procedure Irq_Process
       (Code : in Unsigned_32)
-      is
+   is
       pragma Unreferenced (Code);
       procedure CHANNELB_Putchar
          (C : in Character);
       procedure CHANNELB_Putchar
          (C : in Character)
-         is
+      is
       begin
          Z8530.TX (BSP.SCC_Descriptor, Z8530.CHANNELB, To_U8 (C));
       end CHANNELB_Putchar;
@@ -102,7 +102,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
       Trap_Template  : TrapTable_Item_Type;
       Vector_Address : Address;
       Displacement   : Storage_Offset;
