@@ -18,7 +18,7 @@
 with Interfaces;
 
 package BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -34,8 +34,12 @@ package BSP
            Convention    => Asm,
            External_Name => "tick_count";
 
-   -- procedure Console_Putchar (C : in Character);
-   -- procedure Console_Getchar (C : out Character);
+--   procedure Console_Putchar
+--      (C : in Character);
+
+--   procedure Console_Getchar
+--      (C : out Character);
+
    procedure Setup;
 
 end BSP;
