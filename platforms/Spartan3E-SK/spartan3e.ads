@@ -19,7 +19,7 @@ with System;
 with Interfaces;
 
 package Spartan3E
-   is
+is
 
    --========================================================================--
    --                                                                        --
