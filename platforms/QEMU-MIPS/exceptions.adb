@@ -21,7 +21,7 @@ with MIPSSIM;
 with BSP;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -45,7 +45,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process
-      is
+   is
       Count : Unsigned_32;
    begin
       BSP.Tick_Count := @ + 1;

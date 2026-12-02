@@ -19,7 +19,7 @@ with Interfaces;
 with MIPS;
 
 package body MIPSSIM
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -43,7 +43,7 @@ package body MIPSSIM
    -- Tclk_Init
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
    begin
       MIPS.CP0_Compare_Write (MIPS.CP0_Count_Read + CP0_TIMER_COUNT);
    end Tclk_Init;
