@@ -21,7 +21,7 @@ with Bits;
 with MIPS;
 
 package VMIPS
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -65,6 +65,7 @@ package VMIPS
       (Value : Device_Control_Type)
       return Unsigned_32
       with Inline => True;
+
    function To_DCT
       (Value : Unsigned_32)
       return Device_Control_Type
@@ -85,6 +86,7 @@ package VMIPS
       (Value : Device_Data_Type)
       return Unsigned_32
       with Inline => True;
+
    function To_DDT
       (Value : Unsigned_32)
       return Device_Data_Type

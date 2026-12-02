@@ -21,7 +21,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -50,7 +50,7 @@ package body Exceptions
    -- Irq_Process
    ----------------------------------------------------------------------------
    procedure Irq_Process
-      is
+   is
       Clock : VMIPS.Device_Control_Type with Unreferenced => True;
    begin
       Clock := VMIPS.CLOCK.CONTROL_WORD;

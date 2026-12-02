@@ -18,7 +18,7 @@
 with Ada.Unchecked_Conversion;
 
 package body VMIPS
-   is
+is
 
    --========================================================================--
    --                                                                        --
