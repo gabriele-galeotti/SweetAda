@@ -22,7 +22,7 @@ with Veecom;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -51,7 +51,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       PA0 := To_U8 (C) or 16#80#;
       PA0 := 0;
@@ -59,7 +59,7 @@ package body BSP
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
    begin
       C := Character'Val (0);
    end Console_Getchar;
@@ -68,7 +68,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -- Console --------------------------------------------------------------
       Console.Console_Descriptor := (
