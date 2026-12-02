@@ -20,7 +20,7 @@ with Ada.Unchecked_Conversion;
 with Definitions;
 
 package body P8
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -50,7 +50,7 @@ package body P8
    function To_U64
       (Value : LPC_CMD_Type)
       return Unsigned_64
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (LPC_CMD_Type, Unsigned_64);
    begin
       return Convert (Value);
@@ -60,7 +60,7 @@ package body P8
    -- SYNC
    ----------------------------------------------------------------------------
    procedure SYNC
-      is
+   is
    begin
       Asm (
            Template => ""             & CRLF &
@@ -77,7 +77,7 @@ package body P8
    -- HMER_Clear
    ----------------------------------------------------------------------------
    procedure HMER_Clear
-      is
+   is
       HMER            : constant := 16#150#;
       -- FAIL + DONE + STATUS
       HMER_CLEAR_MASK : constant := 16#00C0_0700_0000_0000#;
@@ -101,7 +101,7 @@ package body P8
    ----------------------------------------------------------------------------
    function HMER_Read
       return Unsigned_64
-      is
+   is
       HMER  : constant := 16#150#;
       Value : Unsigned_64;
    begin
@@ -124,7 +124,7 @@ package body P8
       (Base   : Unsigned_64;
        Offset : Unsigned_64)
       return Integer_Address
-      is
+   is
    begin
       return Integer_Address (
                 (Shift_Left (Offset, 4) and not 16#FF#) or
@@ -137,7 +137,7 @@ package body P8
    -- XSCOM_Wait_Done
    ----------------------------------------------------------------------------
    procedure XSCOM_Wait_Done
-      is
+   is
       HMER : Unsigned_64
          with Volatile => True;
    begin
@@ -154,7 +154,7 @@ package body P8
    function XSCOM_In64
       (Device_Address : Integer_Address)
       return Unsigned_64
-      is
+   is
       Value : Unsigned_64;
    begin
       SYNC;
@@ -178,7 +178,7 @@ package body P8
    procedure XSCOM_Out64
       (Device_Address : in Integer_Address;
        Value          : in Unsigned_64)
-      is
+   is
    begin
       SYNC;
       -- Caching-inhibited storage

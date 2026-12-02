@@ -21,7 +21,7 @@ with Interfaces;
 with Bits;
 
 package P8
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -81,20 +81,25 @@ package P8
 
    procedure HMER_Clear
       with Inline => True;
+
    function HMER_Read
       return Unsigned_64
       with Inline => True;
+
    function XSCOM_Address
       (Base   : Unsigned_64;
        Offset : Unsigned_64)
       return Integer_Address
       with Inline => True;
+
    procedure XSCOM_Wait_Done
       with Inline => True;
+
    function XSCOM_In64
       (Device_Address : Integer_Address)
       return Unsigned_64
       with Inline => True;
+
    procedure XSCOM_Out64
       (Device_Address : in Integer_Address;
        Value          : in Unsigned_64)

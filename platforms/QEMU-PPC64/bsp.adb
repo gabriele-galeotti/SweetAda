@@ -21,7 +21,7 @@ with P8;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -50,7 +50,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
       Data   : Unsigned_64;
       Lpccmd : LPC_CMD_Type;
    begin
@@ -66,7 +66,7 @@ package body BSP
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
       Data : Unsigned_8;
    begin
       Data := 0;
@@ -77,7 +77,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -- Console --------------------------------------------------------------
       Console.Console_Descriptor := (
