@@ -28,7 +28,7 @@ with Virt;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -55,7 +55,7 @@ package body BSP
    -- Tick_Timer_Init
    ----------------------------------------------------------------------------
    procedure Tick_Timer_Init
-      is
+   is
    begin
       OpenRISC.TTMR_Write ((
          TP => Configure.CLOCK_FREQUENCY / Configure.TICK_FREQUENCY,
@@ -72,7 +72,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       UART16x50.TX (UART_Descriptor, To_U8 (C));
    end Console_Putchar;
@@ -90,7 +90,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -------------------------------------------------------------------------
       Secondary_Stack.Init;

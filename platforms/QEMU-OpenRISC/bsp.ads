@@ -19,7 +19,7 @@ with Interfaces;
 with UART16x50;
 
 package BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -38,10 +38,13 @@ package BSP
    UART_Descriptor : aliased UART16x50.Descriptor_Type := UART16x50.DESCRIPTOR_INVALID;
 
    procedure Tick_Timer_Init;
+
    procedure Console_Putchar
       (C : in Character);
+
    procedure Console_Getchar
       (C : out Character);
+
    procedure Setup;
 
 end BSP;
