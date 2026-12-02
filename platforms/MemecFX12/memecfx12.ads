@@ -19,7 +19,7 @@ with System;
 with Interfaces;
 
 package MemecFX12
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -55,18 +55,23 @@ package MemecFX12
 
    procedure Wait
       (Loops : in Positive);
+
    procedure LCD_Display_Update
       (Base_Address : in System.Address;
        Data         : in Unsigned_8;
        Mode         : in Unsigned_32);
+
    procedure LCD_Write
       (Base_Address : in System.Address;
        S            : in String);
+
    procedure LCD_Clear
       (Base_Address : in System.Address);
+
    procedure LCD_Line
       (Base_Address : in System.Address;
        Line         : in Integer);
+
    procedure LCD_Init;
 
 end MemecFX12;

@@ -18,7 +18,7 @@
 with Bits;
 
 package body MemecFX12
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,7 +33,7 @@ package body MemecFX12
    ----------------------------------------------------------------------------
    procedure Wait
       (Loops : in Positive)
-      is
+   is
       Value : Integer
          with Volatile => True;
    begin
@@ -63,7 +63,7 @@ package body MemecFX12
       (Base_Address : in System.Address;
        Data         : in Unsigned_8;
        Mode         : in Unsigned_32)
-      is
+   is
       LCD_Port      : Unsigned_32
          with Address    => Base_Address,
               Volatile   => True,
@@ -88,7 +88,7 @@ package body MemecFX12
    procedure LCD_Write
       (Base_Address : in System.Address;
        S            : in String)
-      is
+   is
    begin
       for Index in S'Range loop
          LCD_Display_Update (Base_Address, Bits.To_U8 (S (Index)), 2);
@@ -102,7 +102,7 @@ package body MemecFX12
    ----------------------------------------------------------------------------
    procedure LCD_Clear
       (Base_Address : in System.Address)
-      is
+   is
    begin
       LCD_Display_Update (Base_Address, 16#01#, 0);
    end LCD_Clear;
@@ -116,7 +116,7 @@ package body MemecFX12
    procedure LCD_Line
       (Base_Address : in System.Address;
        Line         : in Integer)
-      is
+   is
    begin
       case Line is
          when 1      => LCD_Display_Update (Base_Address, 16#80#, 0);
@@ -132,7 +132,7 @@ package body MemecFX12
    -- in the main program before any access to the LCD panel is performed.
    ----------------------------------------------------------------------------
    procedure LCD_Init
-      is
+   is
       LCD_Data : constant array (Natural range <>) of Unsigned_8 :=
          [16#38#, 16#06#, 16#0E#, 16#01#, 16#80#, 16#0C#];
    begin
