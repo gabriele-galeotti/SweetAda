@@ -25,7 +25,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -51,7 +51,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process
-      is
+   is
       mcause : mcause_Type;
    begin
       mcause := mcause_Read;
@@ -109,7 +109,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
       Vectors : aliased Asm_Entry_Point
          with Import        => True,
               External_Name => "vectors";
