@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System;
 with Interfaces;
 with Configure;
@@ -22,7 +24,7 @@ with Bits;
 with RISCV;
 
 package NEORV32
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -35,8 +37,6 @@ package NEORV32
    use System;
    use Interfaces;
    use Bits;
-
-pragma Style_Checks (Off);
 
    ----------------------------------------------------------------------------
    -- The NEORV32 RISC-V Processor - Datasheet
@@ -1448,6 +1448,7 @@ pragma Style_Checks (Off);
    function mie_Read
       return mie_Type
       with Inline => True;
+
    procedure mie_Write
       (mie : in mie_Type)
       with Inline => True;
@@ -1480,7 +1481,5 @@ pragma Style_Checks (Off);
    function mip_Read
       return mip_Type
       with Inline => True;
-
-pragma Style_Checks (On);
 
 end NEORV32;

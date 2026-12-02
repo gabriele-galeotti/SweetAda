@@ -18,7 +18,7 @@
 pragma Restrictions (No_Elaboration_Code);
 
 package body NEORV32
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -50,7 +50,7 @@ package body NEORV32
    function CLINT_MTIMECMPx_Read
       (hart : HART_Type)
       return Unsigned_64
-      is
+   is
       Hart_Address_0   : constant Address := System'To_Address (CLINT_MTIMECMP0_ADDRESS);
       Hart_Address_1   : constant Address := System'To_Address (CLINT_MTIMECMP1_ADDRESS);
       Register_Address : Address;
@@ -82,7 +82,7 @@ package body NEORV32
    procedure CLINT_MTIMECMPx_Write
       (Value : in Unsigned_64;
        hart  : in HART_Type)
-      is
+   is
       Hart_Address_0   : constant Address := System'To_Address (CLINT_MTIMECMP0_ADDRESS);
       Hart_Address_1   : constant Address := System'To_Address (CLINT_MTIMECMP1_ADDRESS);
       Register_Address : Address;
@@ -108,7 +108,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    function CLINT_MTIMECMP0_Read
       return Unsigned_64
-      is
+   is
    begin
       return CLINT_MTIMECMPx_Read (HART0);
    end CLINT_MTIMECMP0_Read;
@@ -128,7 +128,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    function CLINT_MTIMECMP1_Read
       return Unsigned_64
-      is
+   is
    begin
       return CLINT_MTIMECMPx_Read (HART1);
    end CLINT_MTIMECMP1_Read;
@@ -138,7 +138,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    procedure CLINT_MTIMECMP1_Write
       (Value : in Unsigned_64)
-      is
+   is
    begin
       CLINT_MTIMECMPx_Write (Value, HART1);
    end CLINT_MTIMECMP1_Write;
@@ -148,7 +148,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    function CLINT_MTIME_Read
       return Unsigned_64
-      is
+   is
       mtime_mmap : aliased RISCV.mtime_Type
          with Address    => System'To_Address (CLINT_MTIME_ADDRESS),
               Import     => True,
@@ -171,7 +171,7 @@ package body NEORV32
       (Enable : Boolean;
        CS     : SPI_CS_Type := SPI_CS0)
       return Unsigned_8
-      is
+   is
    begin
       return CS or (if Enable then 2#1000# else 0);
    end SPI_CS;
@@ -181,7 +181,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    function mie_Read
       return mie_Type
-      is
+   is
       function CSRR is new RISCV.CSR_Read ("mie", mie_Type);
    begin
       return CSRR;
@@ -192,7 +192,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    procedure mie_Write
       (mie : in mie_Type)
-      is
+   is
       procedure CSRW is new RISCV.CSR_Write ("mie", mie_Type);
    begin
       CSRW (mie);
@@ -203,7 +203,7 @@ package body NEORV32
    ----------------------------------------------------------------------------
    function mip_Read
       return mip_Type
-      is
+   is
       function CSRR is new RISCV.CSR_Read ("mip", mip_Type);
    begin
       return CSRR;
