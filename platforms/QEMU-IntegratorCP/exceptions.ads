@@ -19,7 +19,7 @@ with System.Storage_Elements;
 with Interfaces;
 
 package Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --

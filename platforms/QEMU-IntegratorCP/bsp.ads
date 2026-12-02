@@ -21,7 +21,7 @@ with PL011;
 with PL110;
 
 package BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -43,8 +43,10 @@ package BSP
 
    procedure Console_Putchar
       (C : in Character);
+
    procedure Console_Getchar
       (C : out Character);
+
    procedure Setup;
 
 end BSP;

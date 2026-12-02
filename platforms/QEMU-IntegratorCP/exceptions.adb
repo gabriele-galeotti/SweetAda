@@ -22,7 +22,7 @@ with IntegratorCP;
 with BSP;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -50,7 +50,7 @@ package body Exceptions
    procedure Exception_Process
       (Reason    : in Unsigned_32;
        E_Address : in Integer_Address)
-      is
+   is
       Message : access constant String;
    begin
       Console.Print ("*** EXCEPTION", NL => True);
@@ -71,7 +71,7 @@ package body Exceptions
    -- Irq_Process
    ----------------------------------------------------------------------------
    procedure Irq_Process
-      is
+   is
    begin
       Timer (0).IntClr := 0;
       Tick_Count := @ + 1;
