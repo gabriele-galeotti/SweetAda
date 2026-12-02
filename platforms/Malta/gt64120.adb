@@ -19,7 +19,7 @@ with Ada.Unchecked_Conversion;
 with MMIO;
 
 package body GT64120
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -36,7 +36,7 @@ package body GT64120
    procedure CPUIC_Read
       (A     : in     Address;
        CPUIC :    out CPU_Interface_Configuration_Type)
-      is
+   is
    begin
       if Bits.BigEndian then
          CPUIC := To_CPUIC (MMIO.ReadAS (A));
@@ -48,7 +48,7 @@ package body GT64120
    procedure CPUIC_Write
       (A     : in Address;
        CPUIC : in CPU_Interface_Configuration_Type)
-      is
+   is
    begin
       if Bits.BigEndian then
          MMIO.WriteAS (A, To_U32 (CPUIC));
@@ -60,7 +60,7 @@ package body GT64120
    function To_U32
       (Value : CPU_Interface_Configuration_Type)
       return Unsigned_32
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (CPU_Interface_Configuration_Type, Unsigned_32);
    begin
       return Convert (Value);
@@ -69,7 +69,7 @@ package body GT64120
    function To_CPUIC
       (Value : Unsigned_32)
       return CPU_Interface_Configuration_Type
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (Unsigned_32, CPU_Interface_Configuration_Type);
    begin
       return Convert (Value);
@@ -82,7 +82,7 @@ package body GT64120
    function To_U32
       (Value : PCI_Low_Decode_Address_Type)
       return Unsigned_32
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (PCI_Low_Decode_Address_Type, Unsigned_32);
    begin
       return Convert (Value);
@@ -91,7 +91,7 @@ package body GT64120
    function To_PCILD
       (Value : Unsigned_32)
       return PCI_Low_Decode_Address_Type
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (Unsigned_32, PCI_Low_Decode_Address_Type);
    begin
       return Convert (Value);
@@ -100,7 +100,7 @@ package body GT64120
    function Make_PCILD
       (Start_Address : Unsigned_64)
       return PCI_Low_Decode_Address_Type
-      is
+   is
       PCILD : PCI_Low_Decode_Address_Type;
    begin
       PCILD.Low  := Bits_15 (Shift_Right (Start_Address, 21));
@@ -118,7 +118,7 @@ package body GT64120
    function To_U32
       (Value : PCI_High_Decode_Address_Type)
       return Unsigned_32
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (PCI_High_Decode_Address_Type, Unsigned_32);
    begin
       return Convert (Value);
@@ -127,7 +127,7 @@ package body GT64120
    function To_PCIHD
       (Value : Unsigned_32)
       return PCI_High_Decode_Address_Type
-      is
+   is
       function Convert is new Ada.Unchecked_Conversion (Unsigned_32, PCI_High_Decode_Address_Type);
    begin
       return Convert (Value);
@@ -137,7 +137,7 @@ package body GT64120
       (Start_Address : Unsigned_64;
        Size          : Unsigned_64)
       return PCI_High_Decode_Address_Type
-      is
+   is
       PCIHD : PCI_High_Decode_Address_Type;
    begin
       PCIHD.High := Bits_7 (Shift_Right (Start_Address + Size - 1, 21) and 16#7F#);

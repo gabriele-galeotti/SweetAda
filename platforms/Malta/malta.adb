@@ -22,7 +22,7 @@ with PC;
 with Console;
 
 package body Malta
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -48,7 +48,7 @@ package body Malta
    -- Tclk_Init
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
    begin
       MIPS.CP0_Compare_Write (MIPS.CP0_Count_Read + CP0_TIMER_COUNT);
    end Tclk_Init;
@@ -57,7 +57,7 @@ package body Malta
    -- PCI_Init
    ----------------------------------------------------------------------------
    procedure PCI_Init
-      is
+   is
       CPUIC : CPU_Interface_Configuration_Type;
    begin
       PCI_Descriptor := (
@@ -86,7 +86,7 @@ package body Malta
    -- PCI_Devices_Detect
    ----------------------------------------------------------------------------
    procedure PCI_Devices_Detect
-      is
+   is
       Success       : Boolean;
       Device_Number : PCI.Device_Number_Type;
       procedure Print_Device
@@ -95,7 +95,7 @@ package body Malta
       procedure Print_Device
          (DevName : in String;
           DevNum  : in PCI.Device_Number_Type)
-         is
+      is
       begin
          Console.Print (Prefix => "PCI device: ", Value => DevName);
          Console.Print (Prefix => " @ DevNum ", Value => Unsigned_8 (DevNum), NL => True);
@@ -169,7 +169,7 @@ package body Malta
    -- PIIX4_PIC_Init
    ----------------------------------------------------------------------------
    procedure PIIX4_PIC_Init
-      is
+   is
    begin
       PC.PIC_Init (
          Vector_Offset_Master => 0,
@@ -185,7 +185,7 @@ pragma Warnings (Off, "types for unchecked conversion have different sizes");
    function RTC_Register_Read
       (Port_Address : Address)
       return Unsigned_8
-      is
+   is
       Register_Address : Unsigned_8;
       function To_U8 is new Ada.Unchecked_Conversion (Storage_Offset, Unsigned_8);
    begin
@@ -203,7 +203,7 @@ pragma Warnings (Off, "types for unchecked conversion have different sizes");
    procedure RTC_Register_Write
       (Port_Address : in Address;
        Value        : in Unsigned_8)
-      is
+   is
       Register_Address : Unsigned_8;
       function To_U8 is new Ada.Unchecked_Conversion (Storage_Offset, Unsigned_8);
    begin

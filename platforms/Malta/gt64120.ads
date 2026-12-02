@@ -15,12 +15,14 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System;
 with Interfaces;
 with Bits;
 
 package GT64120
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,8 +35,6 @@ package GT64120
    use System;
    use Interfaces;
    use Bits;
-
-pragma Style_Checks (Off);
 
    ----------------------------------------------------------------------------
    -- GT–64120A
@@ -111,6 +111,7 @@ pragma Style_Checks (Off);
       (Value : CPU_Interface_Configuration_Type)
       return Unsigned_32
       with Inline => True;
+
    function To_CPUIC
       (Value : Unsigned_32)
       return CPU_Interface_Configuration_Type
@@ -133,6 +134,7 @@ pragma Style_Checks (Off);
       (Value : PCI_Low_Decode_Address_Type)
       return Unsigned_32
       with Inline => True;
+
    function To_PCILD
       (Value : Unsigned_32)
       return PCI_Low_Decode_Address_Type
@@ -153,6 +155,7 @@ pragma Style_Checks (Off);
       (Value : PCI_High_Decode_Address_Type)
       return Unsigned_32
       with Inline => True;
+
    function To_PCIHD
       (Value : Unsigned_32)
       return PCI_High_Decode_Address_Type
@@ -262,6 +265,7 @@ pragma Style_Checks (Off);
    procedure CPUIC_Read
       (A     : in     Address;
        CPUIC :    out CPU_Interface_Configuration_Type);
+
    procedure CPUIC_Write
       (A     : in Address;
        CPUIC : in CPU_Interface_Configuration_Type);
@@ -269,11 +273,10 @@ pragma Style_Checks (Off);
    function Make_PCILD
       (Start_Address : Unsigned_64)
       return PCI_Low_Decode_Address_Type;
+
    function Make_PCIHD
       (Start_Address : Unsigned_64;
        Size          : Unsigned_64)
       return PCI_High_Decode_Address_Type;
-
-pragma Style_Checks (On);
 
 end GT64120;

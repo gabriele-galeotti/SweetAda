@@ -21,7 +21,7 @@ with Malta;
 with BSP;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -45,7 +45,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process
-      is
+   is
    begin
       MIPS.CP0_Compare_Write (MIPS.CP0_Count_Read + Malta.CP0_TIMER_COUNT);
       BSP.Tick_Count := @ + 1;

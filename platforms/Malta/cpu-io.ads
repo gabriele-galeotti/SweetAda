@@ -18,7 +18,7 @@
 with Interfaces;
 
 package CPU.IO
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -31,9 +31,11 @@ package CPU.IO
    use Interfaces;
 
    -- provide memory-mapped I/O subprograms for PIC and VGA driver
+
    function PortIn
       (Port : Unsigned_16)
       return Unsigned_8;
+
    procedure PortOut
       (Port  : in Unsigned_16;
        Value : in Unsigned_8);

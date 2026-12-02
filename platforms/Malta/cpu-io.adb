@@ -20,7 +20,7 @@ with MMIO;
 with Malta;
 
 package body CPU.IO
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -43,7 +43,7 @@ package body CPU.IO
    function PortIn
       (Port : Unsigned_16)
       return Unsigned_8
-      is
+   is
    begin
       return MMIO.Read (To_Address (Malta.PIIX4_BASEADDRESS + Integer_Address (Port)));
    end PortIn;
@@ -51,7 +51,7 @@ package body CPU.IO
    procedure PortOut
       (Port  : in Unsigned_16;
        Value : in Unsigned_8)
-      is
+   is
    begin
       MMIO.Write (To_Address (Malta.PIIX4_BASEADDRESS + Integer_Address (Port)), Value);
    end PortOut;
