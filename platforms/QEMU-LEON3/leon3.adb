@@ -16,7 +16,7 @@
 -----------------------------------------------------------------------------------------------------------------------
 
 package body LEON3
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -31,7 +31,7 @@ package body LEON3
    -- interrupt_level_6 26 0x16
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
    begin
       -- Timer prescaler input frequency = 40 MHz, output = 1 MHz
       GPTIMER.Scaler_Reload_Value := 40;
@@ -58,7 +58,7 @@ package body LEON3
    -- UART1_Init
    ----------------------------------------------------------------------------
    procedure UART1_Init
-      is
+   is
    begin
       UART1.Control_Register := (
          RE       => True,
@@ -84,7 +84,7 @@ package body LEON3
    ----------------------------------------------------------------------------
    procedure UART1_TX
       (Data : in Unsigned_8)
-      is
+   is
    begin
       -- wait for transmitter available
       loop exit when UART1.Status_Register.TS; end loop;
@@ -96,7 +96,7 @@ package body LEON3
    ----------------------------------------------------------------------------
    procedure UART1_RX
       (Data : out Unsigned_8)
-      is
+   is
    begin
       -- wait for receiver available
       loop exit when UART1.Status_Register.DR; end loop;

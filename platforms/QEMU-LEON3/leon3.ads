@@ -15,12 +15,14 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System;
 with Interfaces;
 with Bits;
 
 package LEON3
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,8 +35,6 @@ package LEON3
    use System;
    use Interfaces;
    use Bits;
-
-pragma Style_Checks (Off);
 
    ----------------------------------------------------------------------------
    -- GR712RC Dual-Core LEON3FT SPARC V8 Processor
@@ -498,8 +498,10 @@ pragma Style_Checks (Off);
    -- subprograms
 
    procedure UART1_Init;
+
    procedure UART1_TX
       (Data : in Unsigned_8);
+
    procedure UART1_RX
       (Data : out Unsigned_8);
 

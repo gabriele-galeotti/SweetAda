@@ -26,7 +26,7 @@ with LEON3;
 with BSP;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -57,7 +57,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process
-      is
+   is
    begin
       System_Abort;
    end Exception_Process;
@@ -66,7 +66,7 @@ package body Exceptions
    -- Irq_Process
    ----------------------------------------------------------------------------
    procedure Irq_Process
-      is
+   is
    begin
       BSP.Tick_Count := @ + 1;
       LEON3.GPTIMER.Control_Register_1.IP := False;
@@ -77,7 +77,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
       Trap_Template  : TrapTable_Item_Type;
       Vector_Address : Address;
       Displacement   : Storage_Offset;
