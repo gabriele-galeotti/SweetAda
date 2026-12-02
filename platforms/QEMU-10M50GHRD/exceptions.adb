@@ -20,7 +20,7 @@ with GHRD;
 with BSP;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -44,7 +44,7 @@ package body Exceptions
    -- Irq_Process
    ----------------------------------------------------------------------------
    procedure Irq_Process
-      is
+   is
    begin
       if GHRD.Timer.Status.TO then
          BSP.Tick_Count := @ + 1;

@@ -16,7 +16,7 @@
 -----------------------------------------------------------------------------------------------------------------------
 
 package body GHRD
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -30,7 +30,7 @@ package body GHRD
    -- Tclk_Init
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
       Period : constant Unsigned_32 :=
          (Configure.TIMER_SYSCLK + Configure.TICK_FREQUENCY / 2) /
          Configure.TICK_FREQUENCY
