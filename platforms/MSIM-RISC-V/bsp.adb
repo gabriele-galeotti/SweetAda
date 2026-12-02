@@ -23,7 +23,7 @@ with Exceptions;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -53,14 +53,14 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       dprinter.charact3r := To_U8 (C);
    end Console_Putchar;
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
       Data : Unsigned_8;
    begin
       Data := dkeyboard.keycode;
@@ -71,7 +71,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -- Console --------------------------------------------------------------
       Console.Console_Descriptor := (
@@ -84,10 +84,10 @@ package body BSP
       -------------------------------------------------------------------------
       Exceptions.Init;
       -------------------------------------------------------------------------
-      Timer_Value := mtime_Read + Timer_Constant;
-      mtimecmp_Write (Timer_Value);
+      Tick_Count := 0;
+      mtimecmp_Write (mtime_Read + Timer_Constant);
       mie_Set_Interrupt ((MTIE => True, others => <>));
-      Irq_Enable;
+      -- Irq_Enable;
       -------------------------------------------------------------------------
    end Setup;
 

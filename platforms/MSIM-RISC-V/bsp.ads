@@ -20,7 +20,7 @@ with Configure;
 with Definitions;
 
 package BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -32,21 +32,21 @@ package BSP
 
    use Definitions;
 
-   Tick_Count : aliased Interfaces.Unsigned_32 := 0
+   Tick_Count : aliased Interfaces.Unsigned_32
       with Atomic        => True,
            Export        => True,
            Convention    => Asm,
            External_Name => "tick_count";
 
-   Timer_Frequency : constant := CLK_RTC32k;
-   Timer_Constant  : constant := (Timer_Frequency + Configure.TICK_FREQUENCY / 2) /
-                                 Configure.TICK_FREQUENCY;
-   Timer_Value     : Interfaces.Unsigned_64;
+   Timer_Constant : constant := (Timer_Frequency + Configure.TICK_FREQUENCY / 2) /
+                                Configure.TICK_FREQUENCY;
 
    procedure Console_Putchar
       (C : in Character);
+
    procedure Console_Getchar
       (C : out Character);
+
    procedure Setup;
 
 end BSP;

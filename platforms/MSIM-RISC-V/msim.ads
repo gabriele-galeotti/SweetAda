@@ -15,12 +15,14 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Style_Checks (Off);
+
 with System;
 with Interfaces;
 with Bits;
 
 package MSIM
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -33,8 +35,6 @@ package MSIM
    use System;
    use Interfaces;
    use Bits;
-
-pragma Style_Checks (Off);
 
    ----------------------------------------------------------------------------
    -- MSIM
@@ -86,11 +86,11 @@ pragma Style_Checks (Off);
    -- LCD display dlcd
 
    type dlcd_Type is record
-      Data     : Unsigned_8 with Volatile_Full_Access => True; -- Write a character/command to the display
-      RS       : Unsigned_8 with Volatile_Full_Access => True; -- Selects the purpose of the data register: 0: command register, 1: data register
-      RW       : Unsigned_8 with Volatile_Full_Access => True; -- 0 = write to the display, 1 = read from the display (not supported)
-      E        : Unsigned_8 with Volatile_Full_Access => True; -- Causes the display to process the data written to the data register. This happens on a falling edge.
-      Reserved : Pad_B5;
+      Data     : Unsigned_8  with Volatile_Full_Access => True; -- Write a character/command to the display
+      RS       : Unsigned_8  with Volatile_Full_Access => True; -- Selects the purpose of the data register: 0: command register, 1: data register
+      RW       : Unsigned_8  with Volatile_Full_Access => True; -- 0 = write to the display, 1 = read from the display (not supported)
+      E        : Unsigned_8  with Volatile_Full_Access => True; -- Causes the display to process the data written to the data register. This happens on a falling edge.
+      Reserved : Pad_Bytes_5;
    end record
       with Bit_Order   => Low_Order_First,
            Object_Size => 16 * 8;
@@ -99,7 +99,7 @@ pragma Style_Checks (Off);
       RS       at 8  range 0 .. 7;
       RW       at 9  range 0 .. 7;
       E        at 10 range 0 .. 7;
-      Reserved at 11 range 0 .. PAD_B5_SIZE - 1;
+      Reserved at 11 range 0 .. BYTES_5_SIZE - 1;
    end record;
 
    dlcd_ADDRESS : constant := 16#1000_0010#;
@@ -109,7 +109,5 @@ pragma Style_Checks (Off);
            Volatile   => True,
            Import     => True,
            Convention => Ada;
-
-pragma Style_Checks (On);
 
 end MSIM;

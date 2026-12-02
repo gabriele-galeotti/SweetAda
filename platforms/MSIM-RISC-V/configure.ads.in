@@ -3,7 +3,7 @@ with Definitions;
 
 package Configure
    with Pure => True
-   is
+is
 
    use Definitions;
 
@@ -14,6 +14,8 @@ package Configure
 
    -- basic configuration parameters
    TICK_FREQUENCY : constant := 1 * kHz1;
+
+   -- mtime/mtimecmp registers
    MTIME_ADDRESS    : constant := 16#FF00_0000#;
    MTIMECMP_ADDRESS : constant := 16#FF00_0008#;
 
