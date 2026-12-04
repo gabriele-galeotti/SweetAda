@@ -16,6 +16,7 @@
 # $2 = output filename
 #
 # Environment variables:
+# VERBOSE
 # BRIEFTEXT_WIDTH
 # every variable referenced in the input file
 #

@@ -15,7 +15,6 @@
 # $2 = final length or size modulo (allowed specification like "512k")
 #
 # Environment variables:
-# OSTYPE
 # VERBOSE
 # BRIEFTEXT_WIDTH
 #

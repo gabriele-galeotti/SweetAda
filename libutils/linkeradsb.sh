@@ -15,6 +15,7 @@
 # $2 = Ada unit pathname
 #
 # Environment variables:
+# VERBOSE
 # BRIEFTEXT_WIDTH
 #
 
