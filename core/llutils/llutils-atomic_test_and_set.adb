@@ -27,6 +27,7 @@ is
       return Boolean
       with Import        => True,
            Convention    => Intrinsic,
+           Side_Effects  => True,
            External_Name => "__atomic_test_and_set";
 begin
    return ATAS (Object_Address, Memory_Order);
