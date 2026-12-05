@@ -44,6 +44,7 @@ is
       return Interfaces.C.int
       with Export        => True,
            Convention    => C,
+           Side_Effects  => True,
            External_Name => "memcmp";
 
    function EMemcpy
@@ -53,6 +54,7 @@ is
       return Interfaces.C.Extensions.void_ptr
       with Export        => True,
            Convention    => C,
+           Side_Effects  => True,
            External_Name => "memcpy";
 
    function EMemmove
@@ -62,6 +64,7 @@ is
       return Interfaces.C.Extensions.void_ptr
       with Export        => True,
            Convention    => C,
+           Side_Effects  => True,
            External_Name => "memmove";
 
    function EMemset
@@ -71,6 +74,7 @@ is
       return Interfaces.C.Extensions.void_ptr
       with Export        => True,
            Convention    => C,
+           Side_Effects  => True,
            External_Name => "memset";
 
    --========================================================================--
@@ -149,6 +153,7 @@ is
          return Interfaces.C.int
          with Import        => True,
               Convention    => Intrinsic,
+              Side_Effects  => True,
               External_Name => "__builtin_memcmp";
    begin
       return MC (S1, S2, N);
@@ -170,6 +175,7 @@ is
          return Interfaces.C.Extensions.void_ptr
          with Import        => True,
               Convention    => Intrinsic,
+              Side_Effects  => True,
               External_Name => "__builtin_memcpy";
    begin
       return MC (S1, S2, N);
@@ -191,6 +197,7 @@ is
          return System.Address
          with Import        => True,
               Convention    => Intrinsic,
+              Side_Effects  => True,
               External_Name => "__builtin_memmove";
    begin
       return MM (S1, S2, N);
@@ -212,6 +219,7 @@ is
          return System.Address
          with Import        => True,
               Convention    => Intrinsic,
+              Side_Effects  => True,
               External_Name => "__builtin_memset";
    begin
       return MS (S, C, N);
