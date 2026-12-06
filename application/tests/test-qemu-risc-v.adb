@@ -1,18 +1,14 @@
 
 with System;
-with System.Storage_Elements;
 with Ada.Unchecked_Conversion;
 with Interfaces;
 with Definitions;
-with Bits;
 with CPU;
 with RISCV;
-with Virt;
 with Console;
 with BSP;
 with Goldfish;
 with Time;
-with LLutils;
 with Mutex;
 
 package body Application
@@ -27,7 +23,6 @@ package body Application
    --========================================================================--
 
    use System;
-   use System.Storage_Elements;
    use Interfaces;
    use Definitions;
    use RISCV;
@@ -125,14 +120,19 @@ package body Application
             loop
                Goldfish.Time_Read (BSP.RTC_Descriptor, TM);
                Mutex.Acquire (M);
-               Console.Print (Prefix => "",  Value =>
-                  Time.Day_Of_Week (Time.NDay_Of_Week (TM.MDay, TM.Mon + 1, TM.Year + 1_900)));
-               Console.Print (Prefix => " ", Value => Time.Month_Name (TM.Mon + 1));
-               Console.Print (Prefix => " ", Value => TM.MDay);
-               Console.Print (Prefix => " ", Value => TM.Year + 1_900);
-               Console.Print (Prefix => " ", Value => TM.Hour);
-               Console.Print (Prefix => ":", Value => TM.Min);
-               Console.Print (Prefix => ":", Value => TM.Sec);
+               Console.Print (
+                  Prefix => "",
+                  Value  => Time.Day_Of_Week (Time.NDay_Of_Week (
+                     Time.MDay_Type (Natural (TM.MDay)),
+                     Time.Mon_Type (Natural (TM.Mon) + 1),
+                     Time.Year_Type (Natural (TM.Year) + 1_900)
+                     )));
+               Console.Print (Prefix => " ", Value => Natural (TM.Year) + 1_900);
+               Console.Print (Prefix => "-", Value => Natural (TM.Mon) + 1);
+               Console.Print (Prefix => "-", Value => Natural (TM.MDay));
+               Console.Print (Prefix => " ", Value => Natural (TM.Hour));
+               Console.Print (Prefix => ":", Value => Natural (TM.Min));
+               Console.Print (Prefix => ":", Value => Natural (TM.Sec));
                Console.Print_NewLine;
                Mutex.Release (M);
                for Delay_Loop_Count in 1 .. Delay_Count loop CPU.NOP; end loop;
