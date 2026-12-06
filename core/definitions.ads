@@ -122,7 +122,7 @@ is
    -- common known clock rates in Hz
    -- MHz-fractional rates are written in full form
    CLK_RTC32k   : constant :=     32_768; -- 2**15
-   CLK_1M       : constant :=   1 * MHz1; -- standard value
+   CLK_1M       : constant :=       MHz1; -- standard value
    CLK_RTC1M    : constant :=  1_048_576; -- 2**20
    CLK_UART1M8  : constant :=  1_843_200; -- 115_200 * 16
    CLK_2M       : constant :=   2 * MHz1; -- standard value
