@@ -2,7 +2,7 @@
 -- gnat.adc template file
 
 -- the value of the PROFILE variable is used to process the file by selecting
--- correspondent pragmas
+-- correspondent pragmas (note: rvn and jrv are reported only as references)
 
 pragma Detect_Blocking;                                                            -- zfp sfp mfp rvn jrv
 pragma Discard_Names;                                                              -- zfp sfp mfp
