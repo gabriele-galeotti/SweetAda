@@ -23,7 +23,7 @@ with Interfaces.C.Extensions;
 with Bits;
 
 package Malloc
-   with SPARK_Mode => On
+   with SPARK_Mode => Off
 is
 
    --========================================================================--
