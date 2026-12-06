@@ -10,16 +10,15 @@
 
 #
 # Arguments:
-# $1     = package name
-# $2     = output filename
-# $3..$n = list of GCC macro define specifications
+# -c <cpu>          CPU type
+# -e <toolchain_cc> (mandatory) *-cc executable to use for extracting defines
+# $1                package name
+# $2                output filename
+# $3..$n            list of GCC macro define specifications
 #
 # Environment variables:
 # VERBOSE
 # BRIEFTEXT_WIDTH
-# TOOLCHAIN_CC
-# CC_SWITCHES_RTS
-# GCC_SWITCHES_PLATFORM
 #
 
 #
@@ -161,29 +160,87 @@ function ConvertHex
 # check environment variable for verbosity
 $verbose = $(GetEnvVar VERBOSE)
 
+$cpu = ""
+$toolchain_cc = ""
+$package_name = ""
+$output_filename = ""
+$defines_list = ""
+
 #
-# Basic input parameters check.
+# Parse command line arguments.
 #
-$package_name, $output_filename, $items = $args
+$argsindex = 0
+while ($argsindex -lt $args.Length)
+{
+  if ($args[$argsindex][0] -eq "-")
+  {
+    $optionchar = $args[$argsindex].Substring(1)
+    if ($optionchar -eq "c")
+    {
+      $argsindex++
+      $cpu = $args[$argsindex]
+    }
+    elseif ($optionchar -eq "e")
+    {
+      $argsindex++
+      $toolchain_cc = $args[$argsindex]
+    }
+    else
+    {
+      Write-Stderr "$($scriptname): *** Error: unknown option `"$($optionchar)`"."
+      ExitWithCode 1
+    }
+  }
+  else
+  {
+    if ([string]::IsNullOrEmpty($package_name))
+    {
+      $package_name = $args[$argsindex]
+    }
+    elseif ([string]::IsNullOrEmpty($output_filename))
+    {
+      $output_filename = $args[$argsindex]
+    }
+    else
+    {
+      $defines_list = $defines_list + " $($args[$argsindex])"
+    }
+  }
+  $argsindex++
+}
+
+# check for toolchain tool
+if ([string]::IsNullOrEmpty($toolchain_cc))
+{
+  Write-Stderr "$($scriptname): *** Error: no toolchain executable specified."
+  ExitWithCode 1
+}
+
+# check for package name
 if ([string]::IsNullOrEmpty($package_name))
 {
   Write-Stderr "$($scriptname): *** Error: no package name specified."
   ExitWithCode 1
 }
+
+# check for output file
 if ([string]::IsNullOrEmpty($output_filename))
 {
   Write-Stderr "$($scriptname): *** Error: no output filename specified."
   ExitWithCode 1
 }
-if ($items.Length -lt 1)
+
+# check for defines list
+$defines_list = $defines_list.Trim().Split(" ")
+if ($defines_list.Length -lt 1)
 {
-  Write-Stderr "$($scriptname): *** Error: no items specified."
+  Write-Stderr "$($scriptname): *** Error: no define specified."
   ExitWithCode 1
 }
 
 $max_tmacro_length = 0
 $max_type_length = "Boolean".Length
-foreach ($i in $items)
+foreach ($i in $defines_list)
 {
   $i_splitted = $i.Split(":")
   $macro  = $i_splitted[0]
@@ -192,7 +249,7 @@ foreach ($i in $items)
   $spec   = $i_splitted[3]
   if ([string]::IsNullOrEmpty($macro) -or [string]::IsNullOrEmpty($tmacro))
   {
-    Write-Stderr "$($scriptname): *** Error: no item definition."
+    Write-Stderr "$($scriptname): *** Error: no define definition."
     ExitWithCode 1
   }
   switch ($spec)
@@ -201,7 +258,7 @@ foreach ($i in $items)
       { }
     default
       {
-        Write-Stderr "$($scriptname): *** Error: no item specifier."
+        Write-Stderr "$($scriptname): *** Error: no define specifier."
         ExitWithCode 1
       }
   }
@@ -222,11 +279,8 @@ $bseparator = " " * ($max_type_length - "Boolean".Length)
 
 $indent = "   "
 
-$toolchain_cc = $(GetEnvVar "TOOLCHAIN_CC").Split(" ", 2)
-$gcc = $toolchain_cc[0]
-$gcc_args = $toolchain_cc[1]
-$gcc_args = $gcc_args + " " + $(GetEnvVar "CC_SWITCHES_RTS")
-$gcc_args = $gcc_args + " " + $(GetEnvVar "GCC_SWITCHES_PLATFORM")
+$gcc = $toolchain_cc.Split(" ", 2)[0]
+$gcc_args = $toolchain_cc.Split(" ", 2)[1]
 
 $pinfo = New-Object System.Diagnostics.ProcessStartInfo
 $pinfo.CreateNoWindow = $true
@@ -278,7 +332,7 @@ $gcc_defines += "is" + $nl
 $gcc_defines += $nl
 
 # special handling for ARM
-if ($(GetEnvVar "CPU") -eq "ARM")
+if ($cpu -eq "ARM")
 {
   $gcc_defines += "$($indent)ARM_ARCH_PROFILE_A : constant := 65;" + $nl
   $gcc_defines += "$($indent)ARM_ARCH_PROFILE_M : constant := 77;" + $nl
@@ -286,7 +340,7 @@ if ($(GetEnvVar "CPU") -eq "ARM")
   $gcc_defines += $nl
 }
 # special handling for MIPS
-if ($(GetEnvVar "CPU") -eq "MIPS")
+if ($cpu -eq "MIPS")
 {
   $gcc_defines += "$($indent)MIPS_ISA_MIPS1    : constant := 1;" + $nl
   $gcc_defines += "$($indent)MIPS_ISA_MIPS2    : constant := 2;" + $nl
@@ -320,7 +374,7 @@ if ($(GetEnvVar "CPU") -eq "MIPS")
                   -Replace "_MIPS_ISA_MIPS64R6","69" `
 }
 
-foreach ($i in $items)
+foreach ($i in $defines_list)
 {
   $i_splitted = $i.Split(":")
   $i_macro  = $i_splitted[0]
@@ -367,7 +421,7 @@ foreach ($i in $items)
           }
         default
           {
-            Write-Stderr "$($scriptname): *** Error: inconsistent item specification."
+            Write-Stderr "$($scriptname): *** Error: inconsistent define specification."
             ExitWithCode 1
           }
       }
@@ -390,7 +444,7 @@ foreach ($i in $items)
         { $value = "`"`"" }
       default
       {
-        Write-Stderr "$($scriptname): *** Error: inconsistent item specification."
+        Write-Stderr "$($scriptname): *** Error: inconsistent define specification."
         ExitWithCode 1
       }
     }

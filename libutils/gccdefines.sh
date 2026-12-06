@@ -11,16 +11,15 @@
 
 #
 # Arguments:
-# $1     = package name
-# $2     = output filename
-# $3..$n = list of GCC macro define specifications
+# -c <cpu>          CPU type
+# -e <toolchain_cc> (mandatory) *-cc executable to use for extracting defines
+# $1                package name
+# $2                output filename
+# $3..$n            list of GCC macro define specifications
 #
 # Environment variables:
 # VERBOSE
 # BRIEFTEXT_WIDTH
-# TOOLCHAIN_CC
-# CC_SWITCHES_RTS
-# GCC_SWITCHES_PLATFORM
 #
 
 #
@@ -98,41 +97,85 @@ return 0
 #                                                                              #
 ################################################################################
 
+CPU=""
+TOOLCHAIN_CC=""
+PACKAGE_NAME=""
+OUTPUT_FILENAME=""
+DEFINES_LIST=""
+
 #
-# Basic input parameters check.
+# Parse command line arguments.
 #
-PACKAGE_NAME="$1"
+while [ $# -gt 0 ] ; do
+  argument="$1"
+  if [ "x"$(printf "%.1s" "${argument}") = "x-" ] ; then
+    # "-" option
+    case "${argument}" in
+      "-c")
+        shift
+        CPU="$1"
+        ;;
+      "-e")
+        shift
+        TOOLCHAIN_CC="$1"
+        ;;
+      *)
+        log_print_error "${SCRIPT_FILENAME}: *** Error: unknown option \"${argument}\"."
+        exit 1
+        ;;
+    esac
+  else
+    # no "-" option
+    if [ "x${PACKAGE_NAME}" = "x" ] ; then
+      PACKAGE_NAME=$1
+    elif [ "x${OUTPUT_FILENAME}" = "x" ] ; then
+      OUTPUT_FILENAME=$1
+    else
+      DEFINES_LIST="${DEFINES_LIST} $1"
+    fi
+  fi
+  shift
+done
+
+# check for toolchain tool
+if [ "x${TOOLCHAIN_CC}" = "x" ] ; then
+  log_print_error "${SCRIPT_FILENAME}: *** Error: no toolchain executable specified."
+  exit 1
+fi
+
+# check for package name
 if [ "x${PACKAGE_NAME}" = "x" ] ; then
   log_print_error "${SCRIPT_FILENAME}: *** Error: no package name specified."
   exit 1
 fi
-shift
-OUTPUT_FILENAME="$1"
+
+# check for output file
 if [ "x${OUTPUT_FILENAME}" = "x" ] ; then
   log_print_error "${SCRIPT_FILENAME}: *** Error: no output filename specified."
   exit 1
 fi
-shift
-if [ "x$1" = "x" ] ; then
-  log_print_error "${SCRIPT_FILENAME}: *** Error: no items specified."
+
+# check for defines list
+if [ "x${DEFINES_LIST}" = "x" ] ; then
+  log_print_error "${SCRIPT_FILENAME}: *** Error: no define specified."
   exit 1
 fi
 
 max_tmacro_length=0
 max_type_length=7
-for i in "$@" ; do
+for i in ${DEFINES_LIST} ; do
   IFS=':' read -r i_macro i_tmacro i_type i_spec << EOF
 ${i}
 EOF
   if [ "x${i_macro}" = "x" ] || [ "x${i_tmacro}" = "x" ] ; then
-    log_print_error "${SCRIPT_FILENAME}: *** Error: no item definition."
+    log_print_error "${SCRIPT_FILENAME}: *** Error: no define definition."
     exit 1
   fi
   case ${i_spec} in
     B|H|N|P|S|U)
       ;;
     *)
-      log_print_error "${SCRIPT_FILENAME}: *** Error: no item specifier."
+      log_print_error "${SCRIPT_FILENAME}: *** Error: no define specifier."
       exit 1
       ;;
   esac
@@ -152,17 +195,17 @@ fi
 indent="   "
 format_string="%-${max_tmacro_length}s : constant %-${max_type_length}s:= %s;"
 
-gcc_output=$(                                                                             \
-             printf "%s\n" "void ___(void) { }"                                         | \
-             ${TOOLCHAIN_CC} ${CC_SWITCHES_RTS} ${GCC_SWITCHES_PLATFORM} -E -P -dM -c -
-            )
+gcc_output_raw=$(                                     \
+                 printf "%s\n" "void ___(void) { }" | \
+                 ${TOOLCHAIN_CC} -E -P -dM -c -
+                )
 exit_status=$?
 if [ "${exit_status}" != "0" ] ; then
   log_print_error "${SCRIPT_FILENAME}: *** Error: GCC error."
   exit ${exit_status}
 fi
 gcc_output=$(                                                                     \
-             printf "%s" "${gcc_output}"                                        | \
+             printf "%s" "${gcc_output_raw}"                                    | \
              sed -e "s|^\(#define *\)\([A-Za-z_][0-9A-Za-z_]*\) *\(.*\)|\2=\3|" | \
              sed -e ":a" -e "N" -e "\$!ba" -e "s|\n|!|g"                          \
             )
@@ -224,7 +267,7 @@ if [ "x${CPU}" = "xMIPS" ] ; then
               )
 fi
 
-for i in "$@" ; do
+for i in ${DEFINES_LIST} ; do
   IFS=':' read -r i_macro i_tmacro i_type i_spec << EOF
 ${i}
 EOF
@@ -258,7 +301,7 @@ EOF
         fi
         ;;
       *)
-        log_print_error "${SCRIPT_FILENAME}: *** Error: inconsistent item specification."
+        log_print_error "${SCRIPT_FILENAME}: *** Error: inconsistent define specification."
         exit 1
         ;;
     esac
@@ -269,7 +312,7 @@ EOF
       SString|UString)       value="\"\"" ;;
       NAtomicOrder_Type)     value="-1" ;;
       *)
-        log_print_error "${SCRIPT_FILENAME}: *** Error: inconsistent item specification."
+        log_print_error "${SCRIPT_FILENAME}: *** Error: inconsistent define specification."
         exit 1
         ;;
     esac

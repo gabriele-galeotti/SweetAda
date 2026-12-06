@@ -10,12 +10,13 @@
 
 #
 # Arguments:
-# optional initial -p <prefix_string>
-# $1 = symbol name
-# $2 = input filename
+# -e <toolchain_nm>  (mandatory) *-nm executable to use for listing symbols
+# -p <prefix_string> (optional) string to output as prefix description
+# $1                 symbol name
+# $2                 input filename
 #
 # Environment variables:
-# TOOLCHAIN_NM
+# none
 #
 
 ################################################################################
@@ -65,84 +66,82 @@ function Write-Stderr
 }
 
 ################################################################################
-# GetEnvVar()                                                                  #
-#                                                                              #
-################################################################################
-
-$GetEnvironmentVariable_signature = @'
-[DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-public static extern uint
-GetEnvironmentVariable(
-  string lpName,
-  System.Text.StringBuilder lpBuffer,
-  uint nSize
-  );
-'@
-Add-Type                                              `
-  -MemberDefinition $GetEnvironmentVariable_signature `
-  -Name "Win32GetEnvironmentVariable"                 `
-  -Namespace Win32
-
-$gev_buffer_size = 4096
-$gev_buffer = [System.Text.StringBuilder]::new($gev_buffer_size)
-
-function GetEnvVar
-{
-  param([string]$varname)
-  if (-not (Test-Path Env:$varname))
-  {
-    return [string]::Empty
-  }
-  else
-  {
-    $nchars = [Win32.Win32GetEnvironmentVariable]::GetEnvironmentVariable(
-                $varname,
-                $gev_buffer,
-                [uint32]$gev_buffer_size
-                )
-    if ($nchars -gt $gev_buffer_size)
-    {
-      Write-Stderr "$($scriptname): *** Error: GetEnvVar: buffer size < $($nchars)."
-      ExitWithCode 1
-    }
-    return [string]$gev_buffer
-  }
-}
-
-################################################################################
 # Main loop.                                                                   #
 #                                                                              #
 ################################################################################
 
 $prefix_string = ""
+$toolchain_nm = ""
+$symbol = ""
+$input_filename =""
 
 #
 # Parse command line arguments.
 #
 $argsindex = 0
-if ($args[$argsindex] -eq "-p")
+while ($argsindex -lt $args.Length)
 {
-  $argsindex++
-  $prefix_string = $args[$argsindex]
+  if ($args[$argsindex][0] -eq "-")
+  {
+    $optionchar = $args[$argsindex].Substring(1)
+    if ($optionchar -eq "e")
+    {
+      $argsindex++
+      $toolchain_nm = $args[$argsindex]
+    }
+    elseif ($optionchar -eq "p")
+    {
+      $argsindex++
+      $prefix_string = $args[$argsindex]
+    }
+    else
+    {
+      Write-Stderr "$($scriptname): *** Error: unknown option `"$($optionchar)`"."
+      ExitWithCode 1
+    }
+  }
+  else
+  {
+    if ([string]::IsNullOrEmpty($symbol))
+    {
+      $symbol = $args[$argsindex]
+    }
+    elseif ([string]::IsNullOrEmpty($input_filename))
+    {
+      $input_filename = $args[$argsindex]
+    }
+    else
+    {
+      Write-Stderr "$($scriptname): *** Error: too many arguments."
+      ExitWithCode 1
+    }
+  }
   $argsindex++
 }
-$symbol = [string]$args[$argsindex]
+
+# check for toolchain tool
+if ([string]::IsNullOrEmpty($toolchain_nm))
+{
+  Write-Stderr "$($scriptname): *** Error: no toolchain executable specified."
+  ExitWithCode 1
+}
+
+# check for symbol
 if ([string]::IsNullOrEmpty($symbol))
 {
   Write-Stderr "$($scriptname): *** Error: no symbol name specified."
   ExitWithCode 1
 }
-$argsindex++
-$filename = $args[$argsindex]
-if ([string]::IsNullOrEmpty($filename))
+
+# check for input filename
+if ([string]::IsNullOrEmpty($input_filename))
 {
   Write-Stderr "$($scriptname): *** Error: no input file specified."
   ExitWithCode 1
 }
 
-$toolchain_nm = $(GetEnvVar "TOOLCHAIN_NM").Split(" ", 2)
-$nm = $toolchain_nm[0]
-$nm_args = $toolchain_nm[1]
+$nm = $toolchain_nm.Split(" ", 2)[0]
+$nm_args = $toolchain_nm.Split(" ", 2)[1]
 
 $pinfo = New-Object System.Diagnostics.ProcessStartInfo
 $pinfo.CreateNoWindow = $true
@@ -150,7 +149,7 @@ $pinfo.UseShellExecute = $false
 $pinfo.RedirectStandardError = $true
 $pinfo.RedirectStandardOutput = $true
 $pinfo.FileName = $nm
-$pinfo.Arguments = $nm_args + " --format=posix $filename"
+$pinfo.Arguments = $nm_args + " --format=posix $($input_filename)"
 $p = New-Object System.Diagnostics.Process
 $p.StartInfo = $pinfo
 try

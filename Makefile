@@ -1292,10 +1292,17 @@ endif
 ifeq ($(USE_ELFTOOL),Y)
 	$(ELFTOOL) -c dumpsections $@
 	@$(call echo-print,"")
-	$(ELFTOOL) -p "Kernel entry point: " -c findsymbol=$(KERNEL_ENTRY_POINT) $@
+	$(ELFTOOL)                            \
+          -p "Kernel entry point: "           \
+          -c findsymbol=$(KERNEL_ENTRY_POINT) \
+          $@
 else
 	$(SIZE) $@
-	$(ELFSYMBOL) -p "Kernel entry point: " $(KERNEL_ENTRY_POINT) $@
+	$(ELFSYMBOL)                \
+          -p "Kernel entry point: " \
+          -e "$(TOOLCHAIN_NM)"      \
+          $(KERNEL_ENTRY_POINT)     \
+          $@
 endif
 	@$(call echo-print,"")
 
@@ -1499,11 +1506,11 @@ configure-configuregpr: $(CONFIGUREGPR_FILENAME)
 $(CONFIGUREGPR_FILENAME): $(CONFIGURE_DEPS)
 	$(CREATECONFIGUREGPR) Configure $(CONFIGUREGPR_FILENAME)
 
-.PHONY: configure-linkeradsb
-configure-linkeradsb: $(CORE_DIRECTORY)/linker.ads $(CORE_DIRECTORY)/linker.adb
-
 .PHONY: configure-gnatprep
 configure-gnatprep: $(GNATPREP_FILES)
+
+.PHONY: configure-linkeradsb
+configure-linkeradsb: $(CORE_DIRECTORY)/linker.ads $(CORE_DIRECTORY)/linker.adb
 
 .PHONY: configure-start
 configure-start:
