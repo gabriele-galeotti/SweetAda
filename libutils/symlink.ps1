@@ -140,11 +140,13 @@ if ($PSVersionTable.PSVersion.Major -eq "5")
   }
 }
 
+# default symlink mode
+$symlink_mode = "HARD"
+
 #
 # Parse command line arguments.
 #
 $argsindex = 0
-$symlink_mode = "HARD"
 while ($argsindex -lt $args.Length)
 {
   if ($args[$argsindex][0] -eq "-")
