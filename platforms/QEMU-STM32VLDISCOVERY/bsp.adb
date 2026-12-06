@@ -98,12 +98,6 @@ is
    procedure Setup
    is
    begin
-      -- Console --------------------------------------------------------------
-      Console.Console_Descriptor := (
-         Write => Console_Putchar'Access,
-         Read  => Console_Getchar'Access
-         );
-      Console.Print (ANSI_CLS & ANSI_CUPHOME & VT100_LINEWRAP);
       -------------------------------------------------------------------------
       Exceptions.Init;
       ARMv7M.CCR := (@ with delta
@@ -113,6 +107,12 @@ is
          BP          => True  -- Branch prediction enable bit.
          );
       ARMv7M.Fault_Irq_Enable;
+      -- Console --------------------------------------------------------------
+      Console.Console_Descriptor := (
+         Write => Console_Putchar'Access,
+         Read  => Console_Getchar'Access
+         );
+      Console.Print (ANSI_CLS & ANSI_CUPHOME & VT100_LINEWRAP);
       -------------------------------------------------------------------------
       Console.Print ("STM32VLDISCOVERY (QEMU emulator)", NL => True);
       -------------------------------------------------------------------------
