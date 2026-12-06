@@ -27,8 +27,8 @@ ADAC_SWITCHES_STYLE += -gnatyA       # Use of array index numbers in array attri
 ADAC_SWITCHES_STYLE += -gnatya       # Check attribute casing.
 ADAC_SWITCHES_STYLE += -gnatyb       # Blanks not allowed at statement end.
 ADAC_SWITCHES_STYLE += -gnatyB       # Check Boolean operators.
-#ADAC_SWITCHES_STYLE += -gnatyc       # Check comments, double space.
 ADAC_SWITCHES_STYLE += -gnatyC       # Check comments, single space.
+#ADAC_SWITCHES_STYLE += -gnatyc       # Check comments, double space.
 ifeq ($(filter $(OSTYPE),cmd msys),)
 ADAC_SWITCHES_STYLE += -gnatyd       # Check no DOS line terminators present.
 endif
@@ -41,11 +41,11 @@ ADAC_SWITCHES_STYLE += -gnatyi       # Check if-then layout.
 ADAC_SWITCHES_STYLE += -gnatyk       # Check keyword casing.
 ADAC_SWITCHES_STYLE += -gnatyL$(MNL) # Set maximum nesting level.
 ADAC_SWITCHES_STYLE += -gnatyl       # Check layout.
-#ADAC_SWITCHES_STYLE += -gnatym       # Check maximum line length.
 ADAC_SWITCHES_STYLE += -gnatyM$(MLL) # Set maximum line length.
+#ADAC_SWITCHES_STYLE += -gnatym       # Check maximum line length.
 ADAC_SWITCHES_STYLE += -gnatyn       # Check casing of entities in Standard.
-#ADAC_SWITCHES_STYLE += -gnatyo       # Check order of subprogram bodies.
 ADAC_SWITCHES_STYLE += -gnatyO       # Check that overriding subprograms are explicitly marked as such.
+#ADAC_SWITCHES_STYLE += -gnatyo       # Check order of subprogram bodies.
 ADAC_SWITCHES_STYLE += -gnatyp       # Check pragma casing.
 ADAC_SWITCHES_STYLE += -gnatyr       # Check references.
 ADAC_SWITCHES_STYLE += -gnatyS       # Check no statements after then/else.

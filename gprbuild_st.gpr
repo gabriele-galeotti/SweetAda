@@ -12,10 +12,10 @@ abstract project Gprbuild_St is
       "-gnaty3",       -- Specify indentation level.
       "-gnatyA",       -- Use of array index numbers in array attributes.
       "-gnatya",       -- Check attribute casing.
-      "-gnatyb",       -- Blanks not allowed at statement end.
       "-gnatyB",       -- Check Boolean operators.
-      -- "-gnatyc",       -- Check comments, double space.
+      "-gnatyb",       -- Blanks not allowed at statement end.
       "-gnatyC",       -- Check comments, single space.
+      -- "-gnatyc",       -- Check comments, double space.
       "-gnatye",       -- Check end/exit labels.
       "-gnatyf",       -- No form feeds or vertical tabs.
       -- "-gnatyg",       -- GNAT style mode.
@@ -25,11 +25,11 @@ abstract project Gprbuild_St is
       "-gnatyk",       -- Check keyword casing.
       "-gnatyL" & MNL, -- Set maximum nesting level.
       "-gnatyl",       -- Check layout.
-      -- "-gnatym",       -- Check maximum line length.
       "-gnatyM" & MLL, -- Set maximum line length.
+      -- "-gnatym",       -- Check maximum line length.
       "-gnatyn",       -- Check casing of entities in Standard.
-      -- "-gnatyo",       -- Check order of subprogram bodies.
       "-gnatyO",       -- Check that overriding subprograms are explicitly marked as such.
+      -- "-gnatyo",       -- Check order of subprogram bodies.
       "-gnatyp",       -- Check pragma casing.
       "-gnatyr",       -- Check references.
       "-gnatyS",       -- Check no statements after then/else.
