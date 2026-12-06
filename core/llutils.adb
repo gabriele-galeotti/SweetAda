@@ -112,11 +112,10 @@ is
    is
    begin
       case Size is
-         when Bits.BITNONE => null;                          -- undefined swap
-         when Bits.BIT8    => null;                          -- 8-bit no-swap
-         when Bits.BIT16   => Byte_Swap_16 (Object_Address); -- 16-bit swap
-         when Bits.BIT32   => Byte_Swap_32 (Object_Address); -- 32-bit swap
-         when Bits.BIT64   => Byte_Swap_64 (Object_Address); -- 64-bit swap
+         when Bits.BIT16 => Byte_Swap_16 (Object_Address); -- 16-bit swap
+         when Bits.BIT32 => Byte_Swap_32 (Object_Address); -- 32-bit swap
+         when Bits.BIT64 => Byte_Swap_64 (Object_Address); -- 64-bit swap
+         when others     => null;                          -- no swap
       end case;
    end Byte_Swap;
 
