@@ -26,15 +26,6 @@ is
    --                                                                        --
    --========================================================================--
 
-   -- NAME:   CRC-16, CRC-16-ANSI, CRC-16-IBM
-   -- WIDTH:  16
-   -- POLY:   x^16 + x^15 + x^2 + 1 = (1)8005
-   -- INIT:   0
-   -- REFIN:  TRUE
-   -- REFOUT: TRUE
-   -- XOROUT: 0
-   -- CHECK:  BB3D (data buffer ASCII string = "123456789")
-
    use Interfaces;
 
    Value_Init   : constant Unsigned_16 := 16#0000#;
@@ -105,7 +96,9 @@ is
       return Unsigned_16
    is
    begin
-      return Shift_Right (Value, 8) xor Table (Unsigned_8 (Value and 16#00FF#) xor Item);
+      return Shift_Right (Value, 8)
+             xor
+             Table (Unsigned_8 (Value and 16#00FF#) xor Item);
    end Update;
 
    ----------------------------------------------------------------------------

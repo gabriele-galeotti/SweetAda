@@ -30,6 +30,15 @@ is
    --                                                                        --
    --========================================================================--
 
+   -- NAME:   CRC-16, CRC-16-ANSI, CRC-16-IBM
+   -- WIDTH:  16
+   -- POLY:   x^16 + x^15 + x^2 + 1 = (1)8005
+   -- INIT:   0
+   -- REFIN:  TRUE
+   -- REFOUT: TRUE
+   -- XOROUT: 0
+   -- CHECK:  BB3D (data buffer ASCII string = "123456789")
+
    function Initialize
       return Interfaces.Unsigned_16
       with Inline => True;

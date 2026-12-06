@@ -30,6 +30,16 @@ is
    --                                                                        --
    --========================================================================--
 
+   -- NAME:   CRC-32 (ISO/IEC/IEEE 802-3 (Ethernet), PKZip, FDDI, ZMODEM)
+   -- WIDTH:  32
+   -- POLY:   x^32 + x^26 + x^23 + x^22 + x^16 + x^12 + x^11 +
+   --         x^10 + x^8  + x^7  + x^5  + x^4  + x^2  + x    + 1 = (1)04C11DB7
+   -- INIT:   FFFFFFFF
+   -- REFIN:  TRUE
+   -- REFOUT: TRUE
+   -- XOROUT: FFFFFFFF
+   -- CHECK:  CBF43926 (data buffer ASCII string = "123456789")
+
    function Initialize
       return Interfaces.Unsigned_32
       with Inline => True;
