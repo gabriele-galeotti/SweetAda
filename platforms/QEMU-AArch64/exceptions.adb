@@ -25,7 +25,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -61,7 +61,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process
-      is
+   is
    begin
       Console.Print ("*** EXCEPTION", NL => True);
       loop null; end loop;
@@ -71,7 +71,7 @@ package body Exceptions
    -- Irq_Process
    ----------------------------------------------------------------------------
    procedure Irq_Process
-      is
+   is
    begin
       BSP.Tick_Count := @ + 1;
       Virt.GICD.GICD_ICPENDR (0)(30) := True;
@@ -82,7 +82,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
       EL : Bits_2;
       function To_U64 is new Ada.Unchecked_Conversion (Address, Unsigned_64);
    begin

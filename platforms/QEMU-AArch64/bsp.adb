@@ -28,7 +28,7 @@ with Exceptions;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -60,7 +60,7 @@ package body BSP
    -- Timer_Reload
    ----------------------------------------------------------------------------
    procedure Timer_Reload
-      is
+   is
    begin
       CNTP_TVAL_EL0_Write ((TimerValue => Timer_Constant, others => <>));
    end Timer_Reload;
@@ -69,7 +69,7 @@ package body BSP
    -- CPU_Detect
    ----------------------------------------------------------------------------
    procedure CPU_Detect
-      is
+   is
       MIDR            : MIDR_EL1_Type;
       ID_AA64PFR0_EL1 : ID_AA64PFR0_EL1_Type;
       ID_AA64PFR1_EL1 : ID_AA64PFR1_EL1_Type;
@@ -82,7 +82,7 @@ package body BSP
          return access constant String;
       function Architecture
          return access constant String
-         is
+      is
       begin
          for Index in Architectures'Range loop
             if MIDR.Architecture = Architectures (Index).CODE then
@@ -95,7 +95,7 @@ package body BSP
          return access constant String;
       function Implementer
          return access constant String
-         is
+      is
       begin
          for Index in Implementers'Range loop
             if MIDR.Implementer = Implementers (Index).CODE then
@@ -371,14 +371,14 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       PL011.TX (PL011_Descriptor, To_U8 (C));
    end Console_Putchar;
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
       Data : Unsigned_8;
    begin
       PL011.RX (PL011_Descriptor, Data);
@@ -389,7 +389,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
       EL : Bits_2;
    begin
       -------------------------------------------------------------------------
