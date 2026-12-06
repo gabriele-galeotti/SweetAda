@@ -103,7 +103,7 @@ is
    end Leap_Days_since1970;
 
    ----------------------------------------------------------------------------
-   -- Return the number of days of Year/Month.
+   -- Return the number of days in Year/Month.
    ----------------------------------------------------------------------------
    function Days_Of_YearMonth
       (Year  : Year_Type;
@@ -129,8 +129,8 @@ is
       return
          Natural (Y - 1970) * DAYS_PER_YEAR                 + -- days starting 1970-01-01 up to last year
          Leap_Days_since1970 (Y - 1)                        + -- leap days starting 1970-01-01 up to last year
-         Days_In_Year (Month_Idx_Type (M))                  + -- days of this year up to last month
-         Natural (D) - 1                                    + -- days of this month
+         Days_In_Year (Month_Idx_Type (M))                  + -- days in this year up to last month
+         Natural (D) - 1                                    + -- days in this month
          (if Is_Leap_Year (Y) and then M > 2 then 1 else 0);  -- leap day
    end Date2Days;
 
