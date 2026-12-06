@@ -95,6 +95,7 @@ export TMPDIR
 
 # define basic OS commands
 ifeq ($(OSTYPE),cmd)
+# Windows(R) cmd.exe
 CHDIR := CD
 CP    := COPY /B /Y 1>nul
 LS    := DIR /B
@@ -103,7 +104,7 @@ MV    := MOVE /Y 1>nul
 RM    := DEL /F /Q 2>nul
 RMDIR := RMDIR /Q /S 2>nul
 else
-# POSIX
+# POSIX(R)
 CHDIR := cd
 CP    := cp -f
 LS    := ls -A
