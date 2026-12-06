@@ -11,13 +11,19 @@
 .externalToolBuilders/
 .settings/
 .project
+
 # Emacs temporary files
 *~
+
 # GPS
+rungnatstudio*
 sweetada-loc.xml
+
 # KDE Kate
 .kateproject.d/
 .kateproject
+runkate*
+
 # Visual Studio Code
 .vscode/
 
