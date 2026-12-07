@@ -32,7 +32,7 @@ is
    --                                                                        --
    --========================================================================--
 
-   DEFAULT_ALIGNMENT    : constant := Standard'System_Allocator_Alignment;
+   DEFAULT_ALIGNMENT    : constant := Standard'Maximum_Alignment;
    -- Size includes Memory_Block tag
    MEMORYBLOCKTYPE_SIZE : constant :=
       DEFAULT_ALIGNMENT * ((
