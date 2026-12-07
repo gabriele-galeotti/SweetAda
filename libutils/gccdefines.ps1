@@ -315,9 +315,9 @@ catch
   Write-Stderr "$($scriptname): *** Error: executing $($gcc)."
   ExitWithCode 1
 }
-$gcc_output = $stdout
+$gcc_output_raw = $stdout
 
-$gcc_output = $gcc_output.Split($nl, [StringSplitOptions]::RemoveEmptyEntries)
+$gcc_output = $gcc_output_raw.Split($nl, [StringSplitOptions]::RemoveEmptyEntries)
 
 $gcc_defines = ""
 $gcc_defines_AtomicOrder = ""

@@ -197,7 +197,7 @@ format_string="%-${max_tmacro_length}s : constant %-${max_type_length}s:= %s;"
 
 gcc_output_raw=$(                                     \
                  printf "%s\n" "void ___(void) { }" | \
-                 ${TOOLCHAIN_CC} -E -P -dM -c -
+                 ${TOOLCHAIN_CC} -E -P -dM -c -       \
                 )
 exit_status=$?
 if [ "${exit_status}" != "0" ] ; then

@@ -126,9 +126,11 @@ if [ "x${INPUT_FILENAME}" = "x" ] ; then
 fi
 
 AWK_SCRIPT='{ for (i = 1 ; i <= NF ; i++) { if ($i == "'"${SYMBOL}"'") { print $3 ; next } } }'
-SYMBOL_VALUE=$("${TOOLCHAIN_NM}" --format=posix "${INPUT_FILENAME}" 2> /dev/null | \
-               awk -- "${AWK_SCRIPT}"                                            | \
-               head -n 1 | tr "[:lower:]" "[:upper:]")
+SYMBOL_VALUE=$(                                                                  \
+               ${TOOLCHAIN_NM} --format=posix "${INPUT_FILENAME}" 2> /dev/null | \
+               awk -- "${AWK_SCRIPT}"                                          | \
+               head -n 1 | tr "[:lower:]" "[:upper:]"                            \
+              )
 
 if [ "x${SYMBOL_VALUE}" = "x" ] ; then
   log_print_error "${SCRIPT_FILENAME}: *** Error: no symbol \"$1\" found."
