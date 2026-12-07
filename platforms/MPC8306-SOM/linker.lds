@@ -48,6 +48,8 @@ SECTIONS
                 _bss_start = .;
                 *(.bss)
                 *(.bss.*)
+                *(.sbss)
+                *(.sbss.*)
                 *(COMMON)
                 . = ALIGN(0x10);
                 _bss_end = .;
