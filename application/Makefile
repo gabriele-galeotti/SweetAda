@@ -34,16 +34,16 @@ MAKEFILE_IF_IN_INCLUDED :=
 configure: clean-installed-files
 ifneq ($(USE_APPLICATION),)
 ifneq ($(filter cmd msys,$(OSTYPE)),)
-	$(SYMLINK)                                         \
-                    -s $(OS_WINDOWS_SYMLINK)               \
-                    -m Makefile.if.in                      \
-                    $(USE_APPLICATION).ads application.ads \
-                    $(USE_APPLICATION).adb application.adb
+	$(SYMLINK)                                        \
+                   -s $(OS_WINDOWS_SYMLINK)               \
+                   -m Makefile.if.in                      \
+                   $(USE_APPLICATION).ads application.ads \
+                   $(USE_APPLICATION).adb application.adb
 else
-	$(SYMLINK)                                         \
-                    -m Makefile.if.in                      \
-                    $(USE_APPLICATION).ads application.ads \
-                    $(USE_APPLICATION).adb application.adb
+	$(SYMLINK)                                        \
+                   -m Makefile.if.in                      \
+                   $(USE_APPLICATION).ads application.ads \
+                   $(USE_APPLICATION).adb application.adb
 endif
 endif
 
