@@ -1,0 +1,36 @@
+
+Windows(R) GNU Make build
+-------------------------
+
+GNU Make build in Windows is extremely simple, it is sufficient to have a
+standard MS C compiler available online.
+
+If you have a non-C99 compiler (e.g., pre-2013 versions), some adjustments
+could be needed in case of compile errors:
+
+src/arscan.c:
+  ar_member_touch(): change snprintf() -> _snprintf()
+
+src/function.c:
+  parse_numeric(): change strtoll() -> _strtoi64()
+
+src/main.c:
+  find_and_set_default_shell(): change snprintf() -> _snprintf()
+
+src/w32/w32os.c:
+  osync_parse_mutex(): change strtoull() -> _strtoui64()
+  check_io_state(): move the following declarations at the prologue of the
+  function (after the declaration of the variable "state"):
+    HANDLE outfd = (HANDLE)_get_osfhandle (fileno (stdout));
+    HANDLE errfd = (HANDLE)_get_osfhandle (fileno (stderr));
+
+Then, ensure that environment variables are set (...\vcvars64.bat), and
+execute the batch script in a standard cmd.exe shell:
+
+> .\build_w32.bat
+
+After build completes, copy the gnumake.exe executable from the WinRel
+directory in a PATH-visible directory.
+
+You can directly use gnumake.exe as the build engine for SweetAda.
+
