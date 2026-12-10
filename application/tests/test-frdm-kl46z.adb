@@ -1,6 +1,4 @@
 
-with Interfaces;
-with Bits;
 with CPU;
 with KL46Z;
 with Switches;
@@ -18,8 +16,6 @@ package body Application
    --                                                                        --
    --========================================================================--
 
-   use Interfaces;
-   use Bits;
    use KL46Z;
 
    --========================================================================--
