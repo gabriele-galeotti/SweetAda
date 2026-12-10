@@ -15,8 +15,6 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
-pragma Restrictions (No_Elaboration_Code);
-
 with System;
 with System.Storage_Elements;
 with Bits;
@@ -41,11 +39,9 @@ is
            Pack      => True;
 
    Table_1 : aliased Table4k_Type (0 .. 4095)
-      with Volatile                => True,
-           Suppress_Initialization => True;
+      with Volatile => True;
 
-   Root_Pointer : aliased RPDSC_Type
-      with Suppress_Initialization => True;
+   Root_Pointer : aliased RPDSC_Type;
 
    --========================================================================--
    --                                                                        --
