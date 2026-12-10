@@ -141,9 +141,10 @@ is
       ISF       : Boolean := False;         -- Interrupt Status Flag
       Reserved6 : Bits_7  := 0;
    end record
-      with Bit_Order            => Low_Order_First,
-           Object_Size          => 32,
-           Volatile_Full_Access => True;
+      with Bit_Order        => Low_Order_First,
+           Object_Size      => 32,
+           Volatile         => True,
+           Full_Access_Only => True;
    for PORTx_PCRn_Type use record
       PS        at 0 range  0 ..  0;
       PE        at 0 range  1 ..  1;
@@ -174,9 +175,10 @@ is
       GPWD : Bits_16    := 0;                 -- Global Pin Write Data
       GPWE : Bitmap_16L := [others => False]; -- Global Pin Write Enable
    end record
-      with Bit_Order            => Low_Order_First,
-           Object_Size          => 32,
-           Volatile_Full_Access => True;
+      with Bit_Order        => Low_Order_First,
+           Object_Size      => 32,
+           Volatile         => True,
+           Full_Access_Only => True;
    for PORTx_GPCLR_Type use record
       GPWD at 0 range  0 .. 15;
       GPWE at 0 range 16 .. 31;
@@ -192,9 +194,10 @@ is
       GPWD : Bits_16    := 0;                 -- Global Pin Write Data
       GPWE : Bitmap_16H := [others => False]; -- Global Pin Write Enable
    end record
-      with Bit_Order            => Low_Order_First,
-           Object_Size          => 32,
-           Volatile_Full_Access => True;
+      with Bit_Order        => Low_Order_First,
+           Object_Size      => 32,
+           Volatile         => True,
+           Full_Access_Only => True;
    for PORTx_GPCHR_Type use record
       GPWD at 0 range  0 .. 15;
       GPWE at 0 range 16 .. 31;
@@ -205,9 +208,10 @@ is
    type PORTx_ISFR_Type is record
       ISF : Bitmap_32 := [others => False]; -- Interrupt Status Flag
    end record
-      with Bit_Order            => Low_Order_First,
-           Object_Size          => 32,
-           Volatile_Full_Access => True;
+      with Bit_Order        => Low_Order_First,
+           Object_Size      => 32,
+           Volatile         => True,
+           Full_Access_Only => True;
    for PORTx_ISFR_Type use record
       ISF at 0 range 0 .. 31;
    end record;
@@ -286,10 +290,11 @@ is
    end record;
 
    SIM_SOPT1 : aliased SIM_SOPT1_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#0000#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#0000#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.2 SOPT1 Configuration Register (SIM_SOPT1CFG)
 
@@ -311,10 +316,11 @@ is
    end record;
 
    SIM_SOPT1CFG : aliased SIM_SOPT1CFG_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#0004#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#0004#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.3 System Options Register 2 (SIM_SOPT2)
 
@@ -376,10 +382,11 @@ is
    end record;
 
    SIM_SOPT2 : aliased SIM_SOPT2_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1004#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1004#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.4 System Options Register 4 (SIM_SOPT4)
 
@@ -426,10 +433,11 @@ is
    SIM_SOPT4_ADDRESS : constant := 16#4004_800C#;
 
    SIM_SOPT4 : aliased SIM_SOPT4_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#100C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#100C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.5 System Options Register 5 (SIM_SOPT5)
 
@@ -471,10 +479,11 @@ is
    end record;
 
    SIM_SOPT5 : aliased SIM_SOPT5_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1010#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1010#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.6 System Options Register 7 (SIM_SOPT7)
 
@@ -516,10 +525,11 @@ is
    end record;
 
    SIM_SOPT7 : aliased SIM_SOPT7_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1018#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1018#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.7 System Device Identification Register (SIM_SDID)
 
@@ -587,10 +597,11 @@ is
    end record;
 
    SIM_SDID : aliased SIM_SDID_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1024#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1024#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.8 System Clock Gating Control Register 4 (SIM_SCGC4)
 
@@ -636,10 +647,11 @@ is
    end record;
 
    SIM_SCGC4 : aliased SIM_SCGC4_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1034#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1034#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.9 System Clock Gating Control Register 5 (SIM_SCGC5)
 
@@ -679,10 +691,11 @@ is
    end record;
 
    SIM_SCGC5 : aliased SIM_SCGC5_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1038#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1038#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.10 System Clock Gating Control Register 6 (SIM_SCGC6)
 
@@ -722,10 +735,11 @@ is
    end record;
 
    SIM_SCGC6 : aliased SIM_SCGC6_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#103C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#103C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.11 System Clock Gating Control Register 7 (SIM_SCGC7)
 
@@ -743,10 +757,11 @@ is
    end record;
 
    SIM_SCGC7 : aliased SIM_SCGC7_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1040#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1040#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.12 System Clock Divider Register 1 (SIM_CLKDIV1)
 
@@ -792,10 +807,11 @@ is
    end record;
 
    SIM_CLKDIV1 : aliased SIM_CLKDIV1_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1044#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1044#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.13 Flash Configuration Register 1 (SIM_FCFG1)
 
@@ -825,10 +841,11 @@ is
    end record;
 
    SIM_FCFG1 : aliased SIM_FCFG1_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#104C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#104C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.14 Flash Configuration Register 2 (SIM_FCFG2)
 
@@ -850,10 +867,11 @@ is
    end record;
 
    SIM_FCFG2 : aliased SIM_FCFG2_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1050#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1050#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.15 Unique Identification Register Mid-High (SIM_UIDMH)
 
@@ -869,10 +887,11 @@ is
    end record;
 
    SIM_UIDMH : aliased SIM_UIDMH_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1058#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1058#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.16 Unique Identification Register Mid Low (SIM_UIDML)
 
@@ -886,10 +905,11 @@ is
    end record;
 
    SIM_UIDML : aliased SIM_UIDML_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#105C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#105C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.17 Unique Identification Register Low (SIM_UIDL)
 
@@ -903,10 +923,11 @@ is
    end record;
 
    SIM_UIDL : aliased SIM_UIDL_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1060#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1060#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.18 COP Control Register (SIM_COPC)
 
@@ -931,10 +952,11 @@ is
    end record;
 
    SIM_COPC : aliased SIM_COPC_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1100#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1100#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 12.2.19 Service COP Register (SIM_SRVCOP)
 
@@ -953,10 +975,11 @@ is
    end record;
 
    SIM_SRVCOP : aliased SIM_SRVCOP_Type
-      with Address              => System'To_Address (SIM_BASEADDRESS + 16#1104#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SIM_BASEADDRESS + 16#1104#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 13 System Mode Controller (SMC)
@@ -990,10 +1013,11 @@ is
    SMC_PMPROT_ADDRESS : constant := 16#4007_E000#;
 
    SMC_PMPROT : aliased SMC_PMPROT_Type
-      with Address              => System'To_Address (SMC_PMPROT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SMC_PMPROT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 13.3.2 Power Mode Control register (SMC_PMCTRL)
 
@@ -1031,10 +1055,11 @@ is
    SMC_PMCTRL_ADDRESS : constant := 16#4007_E001#;
 
    SMC_PMCTRL : aliased SMC_PMCTRL_Type
-      with Address              => System'To_Address (SMC_PMCTRL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SMC_PMCTRL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 13.3.3 Stop Control Register (SMC_STOPCTRL)
 
@@ -1072,10 +1097,11 @@ is
    SMC_STOPCTRL_ADDRESS : constant := 16#4007_E002#;
 
    SMC_STOPCTRL : aliased SMC_STOPCTRL_Type
-      with Address              => System'To_Address (SMC_STOPCTRL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SMC_STOPCTRL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 13.3.4 Power Mode Status register (SMC_PMSTAT)
 
@@ -1101,10 +1127,11 @@ is
    SMC_PMSTAT_ADDRESS : constant := 16#4007_E003#;
 
    SMC_PMSTAT : aliased SMC_PMSTAT_Type
-      with Address              => System'To_Address (SMC_PMSTAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (SMC_PMSTAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 14 Power Management Controller (PMC)
@@ -1139,10 +1166,11 @@ is
    PMC_LVDSC1_ADDRESS : constant := 16#4007_D000#;
 
    PMC_LVDSC1 : aliased PMC_LVDSC1_Type
-      with Address              => System'To_Address (PMC_LVDSC1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PMC_LVDSC1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 14.5.2 Low Voltage Detect Status And Control 2 register (PMC_LVDSC2)
 
@@ -1171,10 +1199,11 @@ is
    PMC_LVDSC2_ADDRESS : constant := 16#4007_D001#;
 
    PMC_LVDSC2 : aliased PMC_LVDSC2_Type
-      with Address              => System'To_Address (PMC_LVDSC2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PMC_LVDSC2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 14.5.3 Regulator Status And Control register (PMC_REGSC)
 
@@ -1202,10 +1231,11 @@ is
    PMC_REGSC_ADDRESS : constant := 16#4007_D002#;
 
    PMC_REGSC : aliased PMC_REGSC_Type
-      with Address              => System'To_Address (PMC_REGSC_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PMC_REGSC_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 15 Low-Leakage Wakeup Unit (LLWU)
@@ -1284,34 +1314,38 @@ is
    LLWU_PE1_ADDRESS : constant := 16#4007_C000#;
 
    LLWU_PE1 : aliased LLWU_PE1_Type
-      with Address              => System'To_Address (LLWU_PE1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_PE1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    LLWU_PE2_ADDRESS : constant := 16#4007_C001#;
 
    LLWU_PE2 : aliased LLWU_PE2_Type
-      with Address              => System'To_Address (LLWU_PE2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_PE2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    LLWU_PE3_ADDRESS : constant := 16#4007_C002#;
 
    LLWU_PE3 : aliased LLWU_PE3_Type
-      with Address              => System'To_Address (LLWU_PE3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_PE3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    LLWU_PE4_ADDRESS : constant := 16#4007_C003#;
 
    LLWU_PE4 : aliased LLWU_PE4_Type
-      with Address              => System'To_Address (LLWU_PE4_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_PE4_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 15.3.5 LLWU Module Enable register (LLWU_ME)
 
@@ -1341,10 +1375,11 @@ is
    LLWU_ME_ADDRESS : constant := 16#4007_C004#;
 
    LLWU_ME : aliased LLWU_ME_Type
-      with Address              => System'To_Address (LLWU_ME_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_ME_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 15.3.6 LLWU Flag 1 register (LLWU_F1)
 
@@ -1374,10 +1409,11 @@ is
    LLWU_F1_ADDRESS : constant := 16#4007_C005#;
 
    LLWU_F1 : aliased LLWU_F1_Type
-      with Address              => System'To_Address (LLWU_F1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_F1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 15.3.7 LLWU Flag 2 register (LLWU_F2)
 
@@ -1407,10 +1443,11 @@ is
    LLWU_F2_ADDRESS : constant := 16#4007_C006#;
 
    LLWU_F2 : aliased LLWU_F2_Type
-      with Address              => System'To_Address (LLWU_F2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_F2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 15.3.8 LLWU Flag 3 register (LLWU_F3)
 
@@ -1440,10 +1477,11 @@ is
    LLWU_F3_ADDRESS : constant := 16#4007_C007#;
 
    LLWU_F3 : aliased LLWU_F3_Type
-      with Address              => System'To_Address (LLWU_F3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_F3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 15.3.9 LLWU Pin Filter 1 register (LLWU_FILT1)
    -- 15.3.10 LLWU Pin Filter 2 register (LLWU_FILT2)
@@ -1503,18 +1541,20 @@ is
    LLWU_FILT1_ADDRESS : constant := 16#4007_C008#;
 
    LLWU_FILT1 : aliased LLWU_FILT1_Type
-      with Address              => System'To_Address (LLWU_FILT1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_FILT1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    LLWU_FILT2_ADDRESS : constant := 16#4007_C009#;
 
    LLWU_FILT2 : aliased LLWU_FILT2_Type
-      with Address              => System'To_Address (LLWU_FILT2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LLWU_FILT2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 16 Reset Control Module (RCM)
@@ -1548,10 +1588,11 @@ is
    RCM_SRS0_ADDRESS : constant := 16#4007_F000#;
 
    RCM_SRS0 : aliased RCM_SRS0_Type
-      with Address              => System'To_Address (RCM_SRS0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RCM_SRS0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 16.2.2 System Reset Status Register 1 (RCM_SRS1)
 
@@ -1581,10 +1622,11 @@ is
    RCM_SRS1_ADDRESS : constant := 16#4007_F001#;
 
    RCM_SRS1 : aliased RCM_SRS1_Type
-      with Address              => System'To_Address (RCM_SRS1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RCM_SRS1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 16.2.3 Reset Pin Filter Control register (RCM_RPFC)
 
@@ -1612,10 +1654,11 @@ is
    RCM_RPFC_ADDRESS : constant := 16#4007_F004#;
 
    RCM_RPFC : aliased RCM_RPFC_Type
-      with Address              => System'To_Address (RCM_RPFC_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RCM_RPFC_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 16.2.4 Reset Pin Filter Width register (RCM_RPFW)
 
@@ -1666,10 +1709,11 @@ is
    RCM_RPFW_ADDRESS : constant := 16#4007_F005#;
 
    RCM_RPFW : aliased RCM_RPFW_Type
-      with Address              => System'To_Address (RCM_RPFW_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RCM_RPFW_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 18 Miscellaneous Control Module (MCM)
@@ -1691,10 +1735,11 @@ is
    MSM_PLASC_ADDRESS : constant := 16#F000_3008#;
 
    MCM_PLASC : aliased MCM_PLASC_Type
-      with Address              => System'To_Address (MSM_PLASC_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MSM_PLASC_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 18.2.2 Crossbar Switch (AXBS) Master Configuration (MCM_PLAMC)
 
@@ -1712,10 +1757,11 @@ is
    MCM_PLAMC_ADDRESS : constant := 16#F000_300A#;
 
    MCM_PLAMC : aliased MCM_PLAMC_Type
-      with Address              => System'To_Address (MCM_PLAMC_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCM_PLAMC_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 18.2.3 Platform Control Register (MCM_PLACR)
 
@@ -1752,10 +1798,11 @@ is
    MCM_PLACR_ADDRESS : constant := 16#F000_300C#;
 
    MCM_PLACR : aliased MCM_PLACR_Type
-      with Address              => System'To_Address (MCM_PLACR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCM_PLACR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 18.2.4 Compute Operation Control Register (MCM_CPO)
 
@@ -1777,10 +1824,11 @@ is
    MCM_CPO_ADDRESS : constant := 16#F000_3040#;
 
    MCM_CPO : aliased MCM_CPO_Type
-      with Address              => System'To_Address (MCM_CPO_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCM_CPO_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 19 Micro Trace Buffer (MTB)
@@ -1908,9 +1956,10 @@ is
       TRIG   : Boolean := False;           -- DMA Channel Trigger Enable
       SOURCE : Bits_6  := SOURCE_DISABLED; -- DMA Channel Source (Slot)
    end record
-      with Bit_Order            => Low_Order_First,
-           Object_Size          => 8,
-           Volatile_Full_Access => True;
+      with Bit_Order        => Low_Order_First,
+           Object_Size      => 8,
+           Volatile         => True,
+           Full_Access_Only => True;
    for DMAMUXx_CHCFGn_Type use record
       ENBL   at 0 range 0 .. 0;
       TRIG   at 0 range 1 .. 1;
@@ -2079,10 +2128,10 @@ is
    -- 23.3 Memory Map/Register Definition
 
    type DMA_Type is record
-      SAR     : DMA_SARn_Type     with Volatile_Full_Access => True;
-      DAR     : DMA_DARn_Type     with Volatile_Full_Access => True;
-      DSR_BCR : DMA_DSR_BCRn_Type with Volatile_Full_Access => True;
-      DCR     : DMA_DCRn_Type     with Volatile_Full_Access => True;
+      SAR     : DMA_SARn_Type     with Volatile => True, Full_Access_Only => True;
+      DAR     : DMA_DARn_Type     with Volatile => True, Full_Access_Only => True;
+      DSR_BCR : DMA_DSR_BCRn_Type with Volatile => True, Full_Access_Only => True;
+      DCR     : DMA_DCRn_Type     with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 4 * 32;
    for DMA_Type use record
@@ -2143,10 +2192,11 @@ is
    end record;
 
    MCG_C1 : aliased MCG_C1_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#0#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#0#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.2 MCG Control 2 Register (MCG_C2)
 
@@ -2186,10 +2236,11 @@ is
    end record;
 
    MCG_C2 : aliased MCG_C2_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#1#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#1#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.3 MCG Control 3 Register (MCG_C3)
 
@@ -2203,10 +2254,11 @@ is
    end record;
 
    MCG_C3 : aliased MCG_C3_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#2#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#2#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.4 MCG Control 4 Register (MCG_C4)
 
@@ -2236,10 +2288,11 @@ is
    end record;
 
    MCG_C4 : aliased MCG_C4_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#3#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#3#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.5 MCG Control 5 Register (MCG_C5)
 
@@ -2285,10 +2338,11 @@ is
    end record;
 
    MCG_C5 : aliased MCG_C5_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#4#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#4#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.6 MCG Control 6 Register (MCG_C6)
 
@@ -2344,10 +2398,11 @@ is
    end record;
 
    MCG_C6 : aliased MCG_C6_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#5#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#5#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.7 MCG Status Register (MCG_S)
 
@@ -2387,10 +2442,11 @@ is
    end record;
 
    MCG_S : aliased MCG_S_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#6#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#6#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.8 MCG Status and Control Register (MCG_SC)
 
@@ -2426,26 +2482,29 @@ is
    end record;
 
    MCG_SC : aliased MCG_SC_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#8#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#8#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.9 MCG Auto Trim Compare Value High Register (MCG_ATCVH)
 
    MCG_ATCVH : aliased Unsigned_8
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#A#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#A#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.10 MCG Auto Trim Compare Value Low Register (MCG_ATCVL)
 
    MCG_ATCVL : aliased Unsigned_8
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#B#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#B#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.11 MCG Control 7 Register (MCG_C7)
 
@@ -2466,10 +2525,11 @@ is
    end record;
 
    MCG_C7 : aliased MCG_C7_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.12 MCG Control 8 Register (MCG_C8)
 
@@ -2491,10 +2551,11 @@ is
    end record;
 
    MCG_C8 : aliased MCG_C8_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#D#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#D#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.13 MCG Control 9 Register (MCG_C9)
 
@@ -2514,10 +2575,11 @@ is
    end record;
 
    MCG_C9 : aliased MCG_C9_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#E#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#E#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 24.3.14 MCG Control 10 Register (MCG_C10)
 
@@ -2533,10 +2595,11 @@ is
    end record;
 
    MCG_C10 : aliased MCG_C10_Type
-      with Address              => System'To_Address (MCG_BASEADDRESS + 16#F#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MCG_BASEADDRESS + 16#F#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 25 Oscillator (OSC)
@@ -2570,10 +2633,11 @@ is
    OSC0_CR_ADDRESS : constant := 16#4006_5000#;
 
    OSC0_CR : aliased OSCx_CR_Type
-      with Address              => System'To_Address (OSC0_CR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (OSC0_CR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 27 Flash Memory Module (FTFA)
@@ -2705,34 +2769,38 @@ is
    FTFA_FSTAT_ADDRESS : constant := 16#4002_0000#;
 
    FTFA_FSTAT : aliased FTFA_FSTAT_Type
-      with Address              => System'To_Address (FTFA_FSTAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FSTAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FCNFG_ADDRESS : constant := 16#4002_0001#;
 
    FTFA_FCNFG : aliased FTFA_FCNFG_Type
-      with Address              => System'To_Address (FTFA_FCNFG_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FCNFG_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FSEC_ADDRESS : constant := 16#4002_0002#;
 
    FTFA_FSEC : aliased FTFA_FSEC_Type
-      with Address              => System'To_Address (FTFA_FSEC_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FSEC_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FOPT_ADDRESS : constant := 16#4002_0003#;
 
    FTFA_FOPT : aliased FTFA_FOPT_Type
-      with Address              => System'To_Address (FTFA_FOPT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FOPT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FCCOB_ADDRESS : constant := 16#4002_0004#;
 
@@ -2745,34 +2813,38 @@ is
    FTFA_FPROT0_ADDRESS : constant := 16#4002_0010#;
 
    FTFA_FPROT0 : aliased FTFA_FPROTn_Type
-      with Address              => System'To_Address (FTFA_FPROT0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FPROT0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FPROT1_ADDRESS : constant := 16#4002_0011#;
 
    FTFA_FPROT1 : aliased FTFA_FPROTn_Type
-      with Address              => System'To_Address (FTFA_FPROT1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FPROT1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FPROT2_ADDRESS : constant := 16#4002_0012#;
 
    FTFA_FPROT2 : aliased FTFA_FPROTn_Type
-      with Address              => System'To_Address (FTFA_FPROT2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FPROT2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    FTFA_FPROT3_ADDRESS : constant := 16#4002_0013#;
 
    FTFA_FPROT3 : aliased FTFA_FPROTn_Type
-      with Address              => System'To_Address (FTFA_FPROT3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (FTFA_FPROT3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 28 Analog-to-Digital Converter (ADC)
@@ -2833,18 +2905,20 @@ is
    ADC0_SC1A_ADDRESS : constant := 16#4003_B000#;
 
    ADC0_SC1A : aliased ADCx_SC1n_Type
-      with Address              => System'To_Address (ADC0_SC1A_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_SC1A_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ADC0_SC1B_ADDRESS : constant := 16#4003_B004#;
 
    ADC0_SC1B : aliased ADCx_SC1n_Type
-      with Address              => System'To_Address (ADC0_SC1B_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_SC1B_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.2 ADC Configuration Register 1 (ADCx_CFG1)
 
@@ -2888,10 +2962,11 @@ is
    ADC0_CFG1_ADDRESS : constant := 16#4003_B008#;
 
    ADC0_CFG1 : aliased ADCx_CFG1_Type
-      with Address              => System'To_Address (ADC0_CFG1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CFG1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.3 ADC Configuration Register 2 (ADCx_CFG2)
 
@@ -2925,10 +3000,11 @@ is
    ADC0_CFG2_ADDRESS : constant := 16#4003_B00C#;
 
    ADC0_CFG2 : aliased ADCx_CFG2_Type
-      with Address              => System'To_Address (ADC0_CFG2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CFG2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.4 ADC Data Result Register (ADCx_Rn)
 
@@ -2946,18 +3022,20 @@ is
    ADC0_RA_ADDRESS : constant := 16#4003_B010#;
 
    ADC0_RA : aliased ADCx_Rn_Type
-      with Address              => System'To_Address (ADC0_RA_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_RA_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ADC0_RB_ADDRESS : constant := 16#4003_B014#;
 
    ADC0_RB : aliased ADCx_Rn_Type
-      with Address              => System'To_Address (ADC0_RB_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_RB_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.5 Compare Value Registers (ADCx_CVn)
 
@@ -2975,18 +3053,20 @@ is
    ADC0_CV1_ADDRESS : constant := 16#4003_B018#;
 
    ADC0_CV1 : aliased ADCx_CVn_Type
-      with Address              => System'To_Address (ADC0_CV1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CV1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ADC0_CV2_ADDRESS : constant := 16#4003_B01C#;
 
    ADC0_CV2 : aliased ADCx_CVn_Type
-      with Address              => System'To_Address (ADC0_CV2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CV2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.6 Status and Control Register 2 (ADCx_SC2)
 
@@ -3024,10 +3104,11 @@ is
    ADC0_SC2_ADDRESS : constant := 16#4003_B020#;
 
    ADC0_SC2 : aliased ADCx_SC2_Type
-      with Address              => System'To_Address (ADC0_SC2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_SC2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.7 Status and Control Register 3 (ADCx_SC3)
 
@@ -3060,10 +3141,11 @@ is
    ADC0_SC3_ADDRESS : constant := 16#4003_B024#;
 
    ADC0_SC3 : aliased ADCx_SC3_Type
-      with Address              => System'To_Address (ADC0_SC3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_SC3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.8 ADC Offset Correction Register (ADCx_OFS)
 
@@ -3081,10 +3163,11 @@ is
    ADC0_OFS_ADDRESS : constant := 16#4003_B028#;
 
    ADC0_OFS : aliased ADCx_OFS_Type
-      with Address              => System'To_Address (ADC0_OFS_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_OFS_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.9 ADC Plus-Side Gain Register (ADCx_PG)
 
@@ -3102,10 +3185,11 @@ is
    ADC0_PG_ADDRESS : constant := 16#4003_B02C#;
 
    ADC0_PG : aliased ADCx_PG_Type
-      with Address              => System'To_Address (ADC0_PG_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_PG_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.10 ADC Minus-Side Gain Register (ADCx_MG)
 
@@ -3123,10 +3207,11 @@ is
    ADC0_MG_ADDRESS : constant := 16#4003_B030#;
 
    ADC0_MG : aliased ADCx_MG_Type
-      with Address              => System'To_Address (ADC0_MG_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_MG_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.11 ADC Plus-Side General Calibration Value Register (ADCx_CLPD)
 
@@ -3144,10 +3229,11 @@ is
    ADC0_CLPD_ADDRESS : constant := 16#4003_B034#;
 
    ADC0_CLPD : aliased ADCx_CLPD_Type
-      with Address              => System'To_Address (ADC0_CLPD_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLPD_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.12 ADC Plus-Side General Calibration Value Register (ADCx_CLPS)
 
@@ -3165,10 +3251,11 @@ is
    ADC0_CLPS_ADDRESS : constant := 16#4003_B038#;
 
    ADC0_CLPS : aliased ADCx_CLPS_Type
-      with Address              => System'To_Address (ADC0_CLPS_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLPS_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.13 ADC Plus-Side General Calibration Value Register (ADCx_CLP4)
 
@@ -3186,10 +3273,11 @@ is
    ADC0_CLP4_ADDRESS : constant := 16#4003_B03C#;
 
    ADC0_CLP4 : aliased ADCx_CLP4_Type
-      with Address              => System'To_Address (ADC0_CLP4_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLP4_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.14 ADC Plus-Side General Calibration Value Register (ADCx_CLP3)
 
@@ -3207,10 +3295,11 @@ is
    ADC0_CLP3_ADDRESS : constant := 16#4003_B040#;
 
    ADC0_CLP3 : aliased ADCx_CLP3_Type
-      with Address              => System'To_Address (ADC0_CLP3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLP3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.15 ADC Plus-Side General Calibration Value Register (ADCx_CLP2)
 
@@ -3228,10 +3317,11 @@ is
    ADC0_CLP2_ADDRESS : constant := 16#4003_B044#;
 
    ADC0_CLP2 : aliased ADCx_CLP2_Type
-      with Address              => System'To_Address (ADC0_CLP2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLP2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.16 ADC Plus-Side General Calibration Value Register (ADCx_CLP1)
 
@@ -3249,10 +3339,11 @@ is
    ADC0_CLP1_ADDRESS : constant := 16#4003_B048#;
 
    ADC0_CLP1 : aliased ADCx_CLP1_Type
-      with Address              => System'To_Address (ADC0_CLP1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLP1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.17 ADC Plus-Side General Calibration Value Register (ADCx_CLP0)
 
@@ -3270,10 +3361,11 @@ is
    ADC0_CLP0_ADDRESS : constant := 16#4003_B04C#;
 
    ADC0_CLP0 : aliased ADCx_CLP0_Type
-      with Address              => System'To_Address (ADC0_CLP0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLP0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.18 ADC Minus-Side General Calibration Value Register (ADCx_CLMD)
 
@@ -3291,10 +3383,11 @@ is
    ADC0_CLMD_ADDRESS : constant := 16#4003_B054#;
 
    ADC0_CLMD : aliased ADCx_CLMD_Type
-      with Address              => System'To_Address (ADC0_CLMD_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLMD_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.19 ADC Minus-Side General Calibration Value Register (ADCx_CLMS)
 
@@ -3312,10 +3405,11 @@ is
    ADC0_CLMS_ADDRESS : constant := 16#4003_B058#;
 
    ADC0_CLMS : aliased ADCx_CLMS_Type
-      with Address              => System'To_Address (ADC0_CLMS_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLMS_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.20 ADC Minus-Side General Calibration Value Register (ADCx_CLM4)
 
@@ -3333,10 +3427,11 @@ is
    ADC0_CLM4_ADDRESS : constant := 16#4003_B05C#;
 
    ADC0_CLM4 : aliased ADCx_CLM4_Type
-      with Address              => System'To_Address (ADC0_CLM4_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLM4_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.21 ADC Minus-Side General Calibration Value Register (ADCx_CLM3)
 
@@ -3354,10 +3449,11 @@ is
    ADC0_CLM3_ADDRESS : constant := 16#4003_B060#;
 
    ADC0_CLM3 : aliased ADCx_CLM3_Type
-      with Address              => System'To_Address (ADC0_CLM3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLM3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.22 ADC Minus-Side General Calibration Value Register (ADCx_CLM2)
 
@@ -3375,10 +3471,11 @@ is
    ADC0_CLM2_ADDRESS : constant := 16#4003_B064#;
 
    ADC0_CLM2 : aliased ADCx_CLM2_Type
-      with Address              => System'To_Address (ADC0_CLM2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLM2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.23 ADC Minus-Side General Calibration Value Register (ADCx_CLM1)
 
@@ -3396,10 +3493,11 @@ is
    ADC0_CLM1_ADDRESS : constant := 16#4003_B068#;
 
    ADC0_CLM1 : aliased ADCx_CLM1_Type
-      with Address              => System'To_Address (ADC0_CLM1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLM1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 28.3.24 ADC Minus-Side General Calibration Value Register (ADCx_CLM0)
 
@@ -3417,10 +3515,11 @@ is
    ADC0_CLM0_ADDRESS : constant := 16#4003_B06C#;
 
    ADC0_CLM0 : aliased ADCx_CLM0_Type
-      with Address              => System'To_Address (ADC0_CLM0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ADC0_CLM0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 29 Comparator (CMP)
@@ -3584,50 +3683,56 @@ is
    CMPx_CR0_ADDRESS : constant := 16#4007_3000#;
 
    CMPx_CR0 : aliased CMPx_CR0_Type
-      with Address              => System'To_Address (CMPx_CR0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (CMPx_CR0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    CMPx_CR1_ADDRESS : constant := 16#4007_3001#;
 
    CMPx_CR1 : aliased CMPx_CR1_Type
-      with Address              => System'To_Address (CMPx_CR1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (CMPx_CR1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    CMPx_FPR_ADDRESS : constant := 16#4007_3002#;
 
    CMPx_FPR : aliased CMPx_FPR_Type
-      with Address              => System'To_Address (CMPx_FPR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (CMPx_FPR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    CMPx_SCR_ADDRESS : constant := 16#4007_3003#;
 
    CMPx_SCR : aliased CMPx_SCR_Type
-      with Address              => System'To_Address (CMPx_SCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (CMPx_SCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    CMPx_DACCR_ADDRESS : constant := 16#4007_3004#;
 
    CMPx_DACCR : aliased CMPx_DACCR_Type
-      with Address              => System'To_Address (CMPx_DACCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (CMPx_DACCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    CMPx_MUXCR_ADDRESS : constant := 16#4007_3005#;
 
    CMPx_MUXCR : aliased CMPx_MUXCR_Type
-      with Address              => System'To_Address (CMPx_MUXCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (CMPx_MUXCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 30 12-bit Digital-to-Analog Converter (DAC)
@@ -3747,66 +3852,74 @@ is
    DAC0_DAT0L_ADDRESS : constant := 16#4003_F000#;
 
    DAC0_DAT0L : aliased DACx_DATnL_Type
-      with Address              => System'To_Address (DAC0_DAT0L_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_DAT0L_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_DAT0H_ADDRESS : constant := 16#4003_F001#;
 
    DAC0_DAT0H : aliased DACx_DATnH_Type
-      with Address              => System'To_Address (DAC0_DAT0H_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_DAT0H_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_DAT1L_ADDRESS : constant := 16#4003_F002#;
 
    DAC0_DAT1L : aliased DACx_DATnL_Type
-      with Address              => System'To_Address (DAC0_DAT1L_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_DAT1L_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_DAT1H_ADDRESS : constant := 16#4003_F003#;
 
    DAC0_DAT1H : aliased DACx_DATnH_Type
-      with Address              => System'To_Address (DAC0_DAT1H_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_DAT1H_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_SR_ADDRESS : constant := 16#4003_F020#;
 
    DAC0_SR : aliased DACx_SR_Type
-      with Address              => System'To_Address (DAC0_SR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_SR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_C0_ADDRESS : constant := 16#4003_F021#;
 
    DAC0_C0 : aliased DACx_C0_Type
-      with Address              => System'To_Address (DAC0_C0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_C0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_C1_ADDRESS : constant := 16#4003_F022#;
 
    DAC0_C1 : aliased DACx_C1_Type
-      with Address              => System'To_Address (DAC0_C1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_C1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    DAC0_C2_ADDRESS : constant := 16#4003_F023#;
 
    DAC0_C2 : aliased DACx_C2_Type
-      with Address              => System'To_Address (DAC0_C2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (DAC0_C2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 31 Timer/PWM Module (TPM)
@@ -4035,23 +4148,23 @@ is
    -- 31.3 Memory Map and Register Definition
 
    type TPM_Type is record
-      SC     : TPMx_SC_Type     with Volatile_Full_Access => True;
-      CNT    : TPMx_CNT_Type    with Volatile_Full_Access => True;
-      MODulo : TPMx_MOD_Type    with Volatile_Full_Access => True;
-      C0SC   : TPMx_CnSC_Type   with Volatile_Full_Access => True;
-      C0V    : TPMx_CnV_Type    with Volatile_Full_Access => True;
-      C1SC   : TPMx_CnSC_Type   with Volatile_Full_Access => True;
-      C1V    : TPMx_CnV_Type    with Volatile_Full_Access => True;
-      C2SC   : TPMx_CnSC_Type   with Volatile_Full_Access => True;
-      C2V    : TPMx_CnV_Type    with Volatile_Full_Access => True;
-      C3SC   : TPMx_CnSC_Type   with Volatile_Full_Access => True;
-      C3V    : TPMx_CnV_Type    with Volatile_Full_Access => True;
-      C4SC   : TPMx_CnSC_Type   with Volatile_Full_Access => True;
-      C4V    : TPMx_CnV_Type    with Volatile_Full_Access => True;
-      C5SC   : TPMx_CnSC_Type   with Volatile_Full_Access => True;
-      C5V    : TPMx_CnV_Type    with Volatile_Full_Access => True;
-      STATUS : TPMx_STATUS_Type with Volatile_Full_Access => True;
-      CONF   : TPMx_CONF_Type   with Volatile_Full_Access => True;
+      SC     : TPMx_SC_Type     with Volatile => True, Full_Access_Only => True;
+      CNT    : TPMx_CNT_Type    with Volatile => True, Full_Access_Only => True;
+      MODulo : TPMx_MOD_Type    with Volatile => True, Full_Access_Only => True;
+      C0SC   : TPMx_CnSC_Type   with Volatile => True, Full_Access_Only => True;
+      C0V    : TPMx_CnV_Type    with Volatile => True, Full_Access_Only => True;
+      C1SC   : TPMx_CnSC_Type   with Volatile => True, Full_Access_Only => True;
+      C1V    : TPMx_CnV_Type    with Volatile => True, Full_Access_Only => True;
+      C2SC   : TPMx_CnSC_Type   with Volatile => True, Full_Access_Only => True;
+      C2V    : TPMx_CnV_Type    with Volatile => True, Full_Access_Only => True;
+      C3SC   : TPMx_CnSC_Type   with Volatile => True, Full_Access_Only => True;
+      C3V    : TPMx_CnV_Type    with Volatile => True, Full_Access_Only => True;
+      C4SC   : TPMx_CnSC_Type   with Volatile => True, Full_Access_Only => True;
+      C4V    : TPMx_CnV_Type    with Volatile => True, Full_Access_Only => True;
+      C5SC   : TPMx_CnSC_Type   with Volatile => True, Full_Access_Only => True;
+      C5V    : TPMx_CnV_Type    with Volatile => True, Full_Access_Only => True;
+      STATUS : TPMx_STATUS_Type with Volatile => True, Full_Access_Only => True;
+      CONF   : TPMx_CONF_Type   with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#88# * 8,
            Volatile    => True;
@@ -4114,66 +4227,73 @@ is
    PIT_MCR_ADDRESS : constant := 16#4003_7000#;
 
    PIT_MCR : aliased PIT_MCR_Type
-      with Address              => System'To_Address (PIT_MCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_MCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 32.3.2 PIT Upper Lifetime Timer Register (PIT_LTMR64H)
 
    PIT_LTMR64H_ADDRESS : constant := 16#4003_70E0#;
 
    PIT_LTMR64H : aliased Unsigned_32
-      with Address              => System'To_Address (PIT_LTMR64H_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_LTMR64H_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 32.3.3 PIT Lower Lifetime Timer Register (PIT_LTMR64L)
 
    PIT_LTMR64L_ADDRESS : constant := 16#4003_70E4#;
 
    PIT_LTMR64L : aliased Unsigned_32
-      with Address              => System'To_Address (PIT_LTMR64L_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_LTMR64L_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 32.3.4 Timer Load Value Register (PIT_LDVALn)
 
    PIT_LDVAL0_ADDRESS : constant := 16#4003_7100#;
 
    PIT_LDVAL0 : aliased Unsigned_32
-      with Address              => System'To_Address (PIT_LDVAL0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_LDVAL0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    PIT_LDVAL1_ADDRESS : constant := 16#4003_7110#;
 
    PIT_LDVAL1 : aliased Unsigned_32
-      with Address              => System'To_Address (PIT_LDVAL1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_LDVAL1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 32.3.5 Current Timer Value Register (PIT_CVALn)
 
    PIT_CVAL0_ADDRESS : constant := 16#4003_7104#;
 
    PIT_CVAL0 : aliased Unsigned_32
-      with Address              => System'To_Address (PIT_CVAL0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_CVAL0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    PIT_CVAL1_ADDRESS : constant := 16#4003_7114#;
 
    PIT_CVAL1 : aliased Unsigned_32
-      with Address              => System'To_Address (PIT_CVAL1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_CVAL1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 32.3.6 Timer Control Register (PIT_TCTRLn)
 
@@ -4195,18 +4315,20 @@ is
    PIT_TCTRL0_ADDRESS : constant := 16#4003_7108#;
 
    PIT_TCTRL0 : aliased PIT_TCTRLn_Type
-      with Address              => System'To_Address (PIT_TCTRL0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_TCTRL0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    PIT_TCTRL1_ADDRESS : constant := 16#4003_7118#;
 
    PIT_TCTRL1 : aliased PIT_TCTRLn_Type
-      with Address              => System'To_Address (PIT_TCTRL1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_TCTRL1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 32.3.7 Timer Flag Register (PIT_TFLGn)
 
@@ -4224,18 +4346,20 @@ is
    PIT_TFLG0_ADDRESS : constant := 16#4003_710C#;
 
    PIT_TFLG0 : aliased PIT_TFLGn_Type
-      with Address              => System'To_Address (PIT_TFLG0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_TFLG0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    PIT_TFLG1_ADDRESS : constant := 16#4003_711C#;
 
    PIT_TFLG1 : aliased PIT_TFLGn_Type
-      with Address              => System'To_Address (PIT_TFLG1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (PIT_TFLG1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 33 Low-Power Timer (LPTMR)
@@ -4283,10 +4407,11 @@ is
    LPTMR0_CSR_ADDRESS : constant := 16#4004_0000#;
 
    LPTMR0_CSR : aliased LPTMRx_CSR_Type
-      with Address              => System'To_Address (LPTMR0_CSR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LPTMR0_CSR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 33.3.2 Low Power Timer Prescale Register (LPTMRx_PSR)
 
@@ -4330,10 +4455,11 @@ is
    LPTMR0_PSR_ADDRESS : constant := 16#4004_0004#;
 
    LPTMR0_PSR : aliased LPTMRx_PSR_Type
-      with Address              => System'To_Address (LPTMR0_PSR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LPTMR0_PSR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 33.3.3 Low Power Timer Compare Register (LPTMRx_CMR)
 
@@ -4351,10 +4477,11 @@ is
    LPTMR0_CMR_ADDRESS : constant := 16#4004_0008#;
 
    LPTMR0_CMR : aliased LPTMRx_CMR_Type
-      with Address              => System'To_Address (LPTMR0_CMR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LPTMR0_CMR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 33.3.4 Low Power Timer Counter Register (LPTMRx_CNR)
 
@@ -4372,10 +4499,11 @@ is
    LPTMR0_CNR_ADDRESS : constant := 16#4004_000C#;
 
    LPTMR0_CNR : aliased LPTMRx_CNR_Type
-      with Address              => System'To_Address (LPTMR0_CNR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LPTMR0_CNR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 34 Real Time Clock (RTC)
@@ -4386,10 +4514,11 @@ is
    RTC_TSR_ADDRESS : constant := 16#4003_D000#;
 
    RTC_TSR : aliased Unsigned_32
-      with Address              => System'To_Address (RTC_TSR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_TSR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.2 RTC Time Prescaler Register (RTC_TPR)
 
@@ -4407,20 +4536,22 @@ is
    RTC_TPR_ADDRESS : constant := 16#4003_D004#;
 
    RTC_TPR : aliased RTC_TPR_Type
-      with Address              => System'To_Address (RTC_TPR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_TPR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.3 RTC Time Alarm Register (RTC_TAR)
 
    RTC_TAR_ADDRESS : constant := 16#4003_D008#;
 
    RTC_TAR : aliased Unsigned_32
-      with Address              => System'To_Address (RTC_TAR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_TAR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.4 RTC Time Compensation Register (RTC_TCR)
 
@@ -4442,10 +4573,11 @@ is
    RTC_TCR_ADDRESS : constant := 16#4003_D00C#;
 
    RTC_TCR : aliased RTC_TCR_Type
-      with Address              => System'To_Address (RTC_TCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_TCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.5 RTC Control Register (RTC_CR)
 
@@ -4487,10 +4619,11 @@ is
    RTC_CR_ADDRESS : constant := 16#4003_D010#;
 
    RTC_CR : aliased RTC_CR_Type
-      with Address              => System'To_Address (RTC_CR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_CR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.6 RTC Status Register (RTC_SR)
 
@@ -4516,10 +4649,11 @@ is
    RTC_SR_ADDRESS : constant := 16#4003_D014#;
 
    RTC_SR : aliased RTC_SR_Type
-      with Address              => System'To_Address (RTC_SR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_SR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.7 RTC Lock Register (RTC_LR)
 
@@ -4547,10 +4681,11 @@ is
    RTC_LR_ADDRESS : constant := 16#4003_D018#;
 
    RTC_LR : aliased RTC_LR_Type
-      with Address              => System'To_Address (RTC_LR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_LR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 34.2.8 RTC Interrupt Enable Register (RTC_IER)
 
@@ -4580,10 +4715,11 @@ is
    RTC_IER_ADDRESS : constant := 16#4003_D01C#;
 
    RTC_IER : aliased RTC_IER_Type
-      with Address              => System'To_Address (RTC_IER_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (RTC_IER_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 35 Universal Serial Bus Full Speed OTG Controller (USBOTG)
@@ -4605,10 +4741,11 @@ is
    USBx_PERID_ADDRESS : constant := 16#4007_2000#;
 
    USBx_PERID : aliased USBx_PERID_Type
-      with Address              => System'To_Address (USBx_PERID_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_PERID_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.2 Peripheral ID Complement register (USBx_IDCOMP)
 
@@ -4626,10 +4763,11 @@ is
    USBx_IDCOMP_ADDRESS : constant := 16#4007_2004#;
 
    USBx_IDCOMP : aliased USBx_IDCOMP_Type
-      with Address              => System'To_Address (USBx_IDCOMP_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_IDCOMP_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.3 Peripheral Revision register (USBx_REV)
 
@@ -4645,10 +4783,11 @@ is
    USBx_REV_ADDRESS : constant := 16#4007_2008#;
 
    USBx_REV : aliased USBx_REV_Type
-      with Address              => System'To_Address (USBx_REV_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_REV_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.4 Peripheral Additional Info register (USBx_ADDINFO)
 
@@ -4668,10 +4807,11 @@ is
    USBx_ADDINFO_ADDRESS : constant := 16#4007_200C#;
 
    USBx_ADDINFO : aliased USBx_ADDINFO_Type
-      with Address              => System'To_Address (USBx_ADDINFO_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_ADDINFO_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.5 OTG Interrupt Status register (USBx_OTGISTAT)
 
@@ -4701,10 +4841,11 @@ is
    USBx_OTGISTAT_ADDRESS : constant := 16#4007_2010#;
 
    USBx_OTGISTAT : aliased USBx_OTGISTAT_Type
-      with Address              => System'To_Address (USBx_OTGISTAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_OTGISTAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.6 OTG Interrupt Control register (USBx_OTGICR)
 
@@ -4734,10 +4875,11 @@ is
    USBx_OTGICR_ADDRESS : constant := 16#4007_2014#;
 
    USBx_OTGICR : aliased USBx_OTGICR_Type
-      with Address              => System'To_Address (USBx_OTGICR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_OTGICR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.7 OTG Status register (USBx_OTGSTAT)
 
@@ -4770,10 +4912,11 @@ is
    USBx_OTGSTAT_ADDRESS : constant := 16#4007_2018#;
 
    USBx_OTGSTAT : aliased USBx_OTGSTAT_Type
-      with Address              => System'To_Address (USBx_OTGSTAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_OTGSTAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.8 OTG Control register (USBx_OTGCTL)
 
@@ -4801,10 +4944,11 @@ is
    USBx_OTGCTL_ADDRESS : constant := 16#4007_201C#;
 
    USBx_OTGCTL : aliased USBx_OTGCTL_Type
-      with Address              => System'To_Address (USBx_OTGCTL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_OTGCTL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.9 Interrupt Status register (USBx_ISTAT)
 
@@ -4834,10 +4978,11 @@ is
    USBx_ISTAT_ADDRESS : constant := 16#4007_2080#;
 
    USBx_ISTAT : aliased USBx_ISTAT_Type
-      with Address              => System'To_Address (USBx_ISTAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_ISTAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.10 Interrupt Enable register (USBx_INTEN)
 
@@ -4867,10 +5012,11 @@ is
    USBx_INTEN_ADDRESS : constant := 16#4007_2084#;
 
    USBx_INTEN : aliased USBx_INTEN_Type
-      with Address              => System'To_Address (USBx_INTEN_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_INTEN_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.11 Error Interrupt Status register (USBx_ERRSTAT)
 
@@ -4900,10 +5046,11 @@ is
    USBx_ERRSTAT_ADDRESS : constant := 16#4007_2088#;
 
    USBx_ERRSTAT : aliased USBx_ERRSTAT_Type
-      with Address              => System'To_Address (USBx_ERRSTAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_ERRSTAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.12 Error Interrupt Enable register (USBx_ERREN)
 
@@ -4933,10 +5080,11 @@ is
    USBx_ERREN_ADDRESS : constant := 16#4007_208C#;
 
    USBx_ERREN : aliased USBx_ERREN_Type
-      with Address              => System'To_Address (USBx_ERREN_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_ERREN_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.13 Status register (USBx_STAT)
 
@@ -4958,10 +5106,11 @@ is
    USBx_STAT_ADDRESS : constant := 16#4007_2090#;
 
    USBx_STAT : aliased USBx_STAT_Type
-      with Address              => System'To_Address (USBx_STAT_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_STAT_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.14 Control register (USBx_CTL)
 
@@ -4997,10 +5146,11 @@ is
    USBx_CTL_ADDRESS : constant := 16#4007_2094#;
 
    USBx_CTL : aliased USBx_CTL_Type
-      with Address              => System'To_Address (USBx_CTL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_CTL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.15 Address register (USBx_ADDR)
 
@@ -5018,10 +5168,11 @@ is
    USBx_ADDR_ADDRESS : constant := 16#4007_2098#;
 
    USBx_ADDR : aliased USBx_ADDR_Type
-      with Address              => System'To_Address (USBx_ADDR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_ADDR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.16 BDT Page register 1 (USBx_BDTPAGE1)
 
@@ -5039,10 +5190,11 @@ is
    USBx_BDTPAGE1_ADDRESS : constant := 16#4007_209C#;
 
    USBx_BDTPAGE1 : aliased USBx_BDTPAGE1_Type
-      with Address              => System'To_Address (USBx_BDTPAGE1_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_BDTPAGE1_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.17 Frame Number register Low (USBx_FRMNUML)
 
@@ -5058,10 +5210,11 @@ is
    USBx_FRMNUML_ADDRESS : constant := 16#4007_20A0#;
 
    USBx_FRMNUML : aliased USBx_FRMNUML_Type
-      with Address              => System'To_Address (USBx_FRMNUML_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_FRMNUML_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.18 Frame Number register High (USBx_FRMNUMH)
 
@@ -5079,10 +5232,11 @@ is
    USBx_FRMNUMH_ADDRESS : constant := 16#4007_20A4#;
 
    USBx_FRMNUMH : aliased USBx_FRMNUMH_Type
-      with Address              => System'To_Address (USBx_FRMNUMH_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_FRMNUMH_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.19 Token register (USBx_TOKEN)
 
@@ -5104,10 +5258,11 @@ is
    USBx_TOKEN_ADDRESS : constant := 16#4007_20A8#;
 
    USBx_TOKEN : aliased USBx_TOKEN_Type
-      with Address              => System'To_Address (USBx_TOKEN_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_TOKEN_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.20 SOF Threshold register (USBx_SOFTHLD)
 
@@ -5128,10 +5283,11 @@ is
    USBx_SOFTHLD_ADDRESS : constant := 16#4007_20AC#;
 
    USBx_SOFTHLD : aliased USBx_SOFTHLD_Type
-      with Address              => System'To_Address (USBx_SOFTHLD_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_SOFTHLD_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.21 BDT Page Register 2 (USBx_BDTPAGE2)
 
@@ -5147,10 +5303,11 @@ is
    USBx_BDTPAGE2_ADDRESS : constant := 16#4007_20B0#;
 
    USBx_BDTPAGE2 : aliased USBx_BDTPAGE2_Type
-      with Address              => System'To_Address (USBx_BDTPAGE2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_BDTPAGE2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.22 BDT Page Register 3 (USBx_BDTPAGE3)
 
@@ -5166,10 +5323,11 @@ is
    USBx_BDTPAGE3_ADDRESS : constant := 16#4007_20B4#;
 
    USBx_BDTPAGE3 : aliased USBx_BDTPAGE3_Type
-      with Address              => System'To_Address (USBx_BDTPAGE3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_BDTPAGE3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.23 Endpoint Control register (USBx_ENDPTn)
 
@@ -5183,9 +5341,10 @@ is
       RETRYDIS  : Boolean := False; -- This is a Host mode only bit and is present in the control register for endpoint 0 (ENDPT0) only.
       HOSTWOHUB : Boolean := False; -- This is a Host mode only field and is present in the control register for endpoint 0 (ENDPT0) only.
    end record
-      with Bit_Order            => Low_Order_First,
-           Object_Size          => 8,
-           Volatile_Full_Access => True;
+      with Bit_Order        => Low_Order_First,
+           Object_Size      => 8,
+           Volatile         => True,
+           Full_Access_Only => True;
    for USBx_ENDPTn_Type use record
       EPHSHK    at 0 range 0 .. 0;
       EPSTALL   at 0 range 1 .. 1;
@@ -5226,10 +5385,11 @@ is
    USBx_USBCTRL_ADDRESS : constant := 16#4007_2100#;
 
    USBx_USBCTRL : aliased USBx_USBCTRL_Type
-      with Address              => System'To_Address (USBx_USBCTRL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_USBCTRL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.25 USB OTG Observe register (USBx_OBSERVE)
 
@@ -5255,10 +5415,11 @@ is
    USBx_OBSERVE_ADDRESS : constant := 16#4007_2104#;
 
    USBx_OBSERVE : aliased USBx_OBSERVE_Type
-      with Address              => System'To_Address (USBx_OBSERVE_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_OBSERVE_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.26 USB OTG Control register (USBx_CONTROL)
 
@@ -5278,10 +5439,11 @@ is
    USBx_CONTROL_ADDRESS : constant := 16#4007_2108#;
 
    USBx_CONTROL : aliased USBx_CONTROL_Type
-      with Address              => System'To_Address (USBx_CONTROL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_CONTROL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.27 USB Transceiver Control register 0 (USBx_USBTRC0)
 
@@ -5307,10 +5469,11 @@ is
    USBx_USBTRC0_ADDRESS : constant := 16#4007_210C#;
 
    USBx_USBTRC0 : aliased USBx_USBTRC0_Type
-      with Address              => System'To_Address (USBx_USBTRC0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_USBTRC0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 35.4.28 Frame Adjust Register (USBx_USBFRMADJUST)
 
@@ -5326,10 +5489,11 @@ is
    USBx_USBFRMADJUST_ADDRESS : constant := 16#4007_2114#;
 
    USBx_USBFRMADJUST : aliased USBx_USBFRMADJUST_Type
-      with Address              => System'To_Address (USBx_USBFRMADJUST_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (USBx_USBFRMADJUST_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 37 Serial Peripheral Interface (SPI)
@@ -5573,16 +5737,16 @@ is
    -- 37.3 Memory map/register definition
 
    type SPI_Type is record
-      S  : SPIx_S_Type  with Volatile_Full_Access => True;
-      BR : SPIx_BR_Type with Volatile_Full_Access => True;
-      C2 : SPIx_C2_Type with Volatile_Full_Access => True;
-      C1 : SPIx_C1_Type with Volatile_Full_Access => True;
-      ML : SPIx_ML_Type with Volatile_Full_Access => True;
-      MH : SPIx_MH_Type with Volatile_Full_Access => True;
-      DL : SPIx_DL_Type with Volatile_Full_Access => True;
-      DH : SPIx_DH_Type with Volatile_Full_Access => True;
-      CI : SPIx_CI_Type with Volatile_Full_Access => True;
-      C3 : SPIx_C3_Type with Volatile_Full_Access => True;
+      S  : SPIx_S_Type  with Volatile => True, Full_Access_Only => True;
+      BR : SPIx_BR_Type with Volatile => True, Full_Access_Only => True;
+      C2 : SPIx_C2_Type with Volatile => True, Full_Access_Only => True;
+      C1 : SPIx_C1_Type with Volatile => True, Full_Access_Only => True;
+      ML : SPIx_ML_Type with Volatile => True, Full_Access_Only => True;
+      MH : SPIx_MH_Type with Volatile => True, Full_Access_Only => True;
+      DL : SPIx_DL_Type with Volatile => True, Full_Access_Only => True;
+      DH : SPIx_DH_Type with Volatile => True, Full_Access_Only => True;
+      CI : SPIx_CI_Type with Volatile => True, Full_Access_Only => True;
+      C3 : SPIx_C3_Type with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#C# * 8,
            Volatile    => True;
@@ -5845,18 +6009,18 @@ is
    -- 38.3 Memory map/register definition
 
    type I2C_Type is record
-      A1   : I2Cx_A1_Type   with Volatile_Full_Access => True;
-      F    : I2Cx_F_Type    with Volatile_Full_Access => True;
-      C1   : I2Cx_C1_Type   with Volatile_Full_Access => True;
-      S    : I2Cx_S_Type    with Volatile_Full_Access => True;
-      D    : I2Cx_D_Type    with Volatile_Full_Access => True;
-      C2   : I2Cx_C2_Type   with Volatile_Full_Access => True;
-      FLT  : I2Cx_FLT_Type  with Volatile_Full_Access => True;
-      RA   : I2Cx_RA_Type   with Volatile_Full_Access => True;
-      SMB  : I2Cx_SMB_Type  with Volatile_Full_Access => True;
-      A2   : I2Cx_A2_Type   with Volatile_Full_Access => True;
-      SLTH : I2Cx_SLTH_Type with Volatile_Full_Access => True;
-      SLTL : I2Cx_SLTL_Type with Volatile_Full_Access => True;
+      A1   : I2Cx_A1_Type   with Volatile => True, Full_Access_Only => True;
+      F    : I2Cx_F_Type    with Volatile => True, Full_Access_Only => True;
+      C1   : I2Cx_C1_Type   with Volatile => True, Full_Access_Only => True;
+      S    : I2Cx_S_Type    with Volatile => True, Full_Access_Only => True;
+      D    : I2Cx_D_Type    with Volatile => True, Full_Access_Only => True;
+      C2   : I2Cx_C2_Type   with Volatile => True, Full_Access_Only => True;
+      FLT  : I2Cx_FLT_Type  with Volatile => True, Full_Access_Only => True;
+      RA   : I2Cx_RA_Type   with Volatile => True, Full_Access_Only => True;
+      SMB  : I2Cx_SMB_Type  with Volatile => True, Full_Access_Only => True;
+      A2   : I2Cx_A2_Type   with Volatile => True, Full_Access_Only => True;
+      SLTH : I2Cx_SLTH_Type with Volatile => True, Full_Access_Only => True;
+      SLTL : I2Cx_SLTL_Type with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#C# * 8,
            Volatile    => True;
@@ -6142,18 +6306,18 @@ is
    -- 39.2 Register definition
 
    type UART_0_Type is record
-      BDH : UARTx_BDH_Type with Volatile_Full_Access => True;
-      BDL : UARTx_BDL_Type with Volatile_Full_Access => True;
-      C1  : UARTx_C1_Type  with Volatile_Full_Access => True;
-      C2  : UARTx_C2_Type  with Volatile_Full_Access => True;
-      S1  : UARTx_S1_Type  with Volatile_Full_Access => True;
-      S2  : UARTx_S2_Type  with Volatile_Full_Access => True;
-      C3  : UARTx_C3_Type  with Volatile_Full_Access => True;
-      D   : UARTx_D_Type   with Volatile_Full_Access => True;
-      MA1 : UARTx_MA1_Type with Volatile_Full_Access => True;
-      MA2 : UARTx_MA2_Type with Volatile_Full_Access => True;
-      C4  : UART0_C4_Type  with Volatile_Full_Access => True;
-      C5  : UART0_C5_Type  with Volatile_Full_Access => True;
+      BDH : UARTx_BDH_Type with Volatile => True, Full_Access_Only => True;
+      BDL : UARTx_BDL_Type with Volatile => True, Full_Access_Only => True;
+      C1  : UARTx_C1_Type  with Volatile => True, Full_Access_Only => True;
+      C2  : UARTx_C2_Type  with Volatile => True, Full_Access_Only => True;
+      S1  : UARTx_S1_Type  with Volatile => True, Full_Access_Only => True;
+      S2  : UARTx_S2_Type  with Volatile => True, Full_Access_Only => True;
+      C3  : UARTx_C3_Type  with Volatile => True, Full_Access_Only => True;
+      D   : UARTx_D_Type   with Volatile => True, Full_Access_Only => True;
+      MA1 : UARTx_MA1_Type with Volatile => True, Full_Access_Only => True;
+      MA2 : UARTx_MA2_Type with Volatile => True, Full_Access_Only => True;
+      C4  : UART0_C4_Type  with Volatile => True, Full_Access_Only => True;
+      C5  : UART0_C5_Type  with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#C# * 8,
            Volatile    => True;
@@ -6206,15 +6370,15 @@ is
    -- 40.2 Register definition
 
    type UART_12_Type is record
-      BDH : UARTx_BDH_Type with Volatile_Full_Access => True;
-      BDL : UARTx_BDL_Type with Volatile_Full_Access => True;
-      C1  : UARTx_C1_Type  with Volatile_Full_Access => True;
-      C2  : UARTx_C2_Type  with Volatile_Full_Access => True;
-      S1  : UARTx_S1_Type  with Volatile_Full_Access => True;
-      S2  : UARTx_S2_Type  with Volatile_Full_Access => True;
-      C3  : UARTx_C3_Type  with Volatile_Full_Access => True;
-      D   : UARTx_D_Type   with Volatile_Full_Access => True;
-      C4  : UART12_C4_Type with Volatile_Full_Access => True;
+      BDH : UARTx_BDH_Type with Volatile => True, Full_Access_Only => True;
+      BDL : UARTx_BDL_Type with Volatile => True, Full_Access_Only => True;
+      C1  : UARTx_C1_Type  with Volatile => True, Full_Access_Only => True;
+      C2  : UARTx_C2_Type  with Volatile => True, Full_Access_Only => True;
+      S1  : UARTx_S1_Type  with Volatile => True, Full_Access_Only => True;
+      S2  : UARTx_S2_Type  with Volatile => True, Full_Access_Only => True;
+      C3  : UARTx_C3_Type  with Volatile => True, Full_Access_Only => True;
+      D   : UARTx_D_Type   with Volatile => True, Full_Access_Only => True;
+      C4  : UART12_C4_Type with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 9 * 8,
            Volatile    => True;
@@ -6302,10 +6466,11 @@ is
    I2S0_TCSR_ADDRESS : constant := 16#4002_F000#;
 
    I2S0_TCSR : aliased I2Sx_TCSR_Type
-      with Address              => System'To_Address (I2S0_TCSR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TCSR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.2 SAI Transmit Configuration 2 Register (I2Sx_TCR2)
 
@@ -6364,10 +6529,11 @@ is
    I2S0_TCR2_ADDRESS : constant := 16#4002_F008#;
 
    I2S0_TCR2 : aliased I2Sx_TCR2_Type
-      with Address              => System'To_Address (I2S0_TCR2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TCR2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.3 SAI Transmit Configuration 3 Register (I2Sx_TCR3)
 
@@ -6391,10 +6557,11 @@ is
    I2S0_TCR3_ADDRESS : constant := 16#4002_F00C#;
 
    I2S0_TCR3 : aliased I2Sx_TCR3_Type
-      with Address              => System'To_Address (I2S0_TCR3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TCR3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.4 SAI Transmit Configuration 4 Register (I2Sx_TCR4)
 
@@ -6448,10 +6615,11 @@ is
    I2S0_TCR4_ADDRESS : constant := 16#4002_F010#;
 
    I2S0_TCR4 : aliased I2Sx_TCR4_Type
-      with Address              => System'To_Address (I2S0_TCR4_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TCR4_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.5 SAI Transmit Configuration 5 Register (I2Sx_TCR5)
 
@@ -6479,10 +6647,11 @@ is
    I2S0_TCR5_ADDRESS : constant := 16#4002_F014#;
 
    I2S0_TCR5 : aliased I2Sx_TCR5_Type
-      with Address              => System'To_Address (I2S0_TCR5_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TCR5_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.6 SAI Transmit Data Register (I2Sx_TDRn)
 
@@ -6498,10 +6667,11 @@ is
    I2S0_TDR0_ADDRESS : constant := 16#4002_F020#;
 
    I2S0_TDR0 : aliased I2Sx_TDRn_Type
-      with Address              => System'To_Address (I2S0_TDR0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TDR0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.7 SAI Transmit Mask Register (I2Sx_TMR)
 
@@ -6519,10 +6689,11 @@ is
    I2S0_TMR_ADDRESS : constant := 16#4002_F060#;
 
    I2S0_TMR : aliased I2Sx_TMR_Type
-      with Address              => System'To_Address (I2S0_TMR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_TMR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.8 SAI Receive Control Register (I2Sx_RCSR)
 
@@ -6582,10 +6753,11 @@ is
    I2S0_RCSR_ADDRESS : constant := 16#4002_F080#;
 
    I2S0_RCSR : aliased I2Sx_RCSR_Type
-      with Address              => System'To_Address (I2S0_RCSR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RCSR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.9 SAI Receive Configuration 2 Register (I2Sx_RCR2)
 
@@ -6623,10 +6795,11 @@ is
    I2S0_RCR2_ADDRESS : constant := 16#4002_F088#;
 
    I2S0_RCR2 : aliased I2Sx_RCR2_Type
-      with Address              => System'To_Address (I2S0_RCR2_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RCR2_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.10 SAI Receive Configuration 3 Register (I2Sx_RCR3)
 
@@ -6650,10 +6823,11 @@ is
    I2S0_RCR3_ADDRESS : constant := 16#4002_F08C#;
 
    I2S0_RCR3 : aliased I2Sx_RCR3_Type
-      with Address              => System'To_Address (I2S0_RCR3_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RCR3_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.11 SAI Receive Configuration 4 Register (I2Sx_RCR4)
 
@@ -6700,10 +6874,11 @@ is
    I2S0_RCR4_ADDRESS : constant := 16#4002_F090#;
 
    I2S0_RCR4 : aliased I2Sx_RCR4_Type
-      with Address              => System'To_Address (I2S0_RCR4_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RCR4_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.12 SAI Receive Configuration 5 Register (I2Sx_RCR5)
 
@@ -6731,10 +6906,11 @@ is
    I2S0_RCR5_ADDRESS : constant := 16#4002_F094#;
 
    I2S0_RCR5 : aliased I2Sx_RCR5_Type
-      with Address              => System'To_Address (I2S0_RCR5_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RCR5_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.13 SAI Receive Data Register (I2Sx_RDRn)
 
@@ -6750,10 +6926,11 @@ is
    I2S0_RDR0_ADDRESS : constant := 16#4002_F0A0#;
 
    I2S0_RDR0 : aliased I2Sx_RDRn_Type
-      with Address              => System'To_Address (I2S0_RDR0_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RDR0_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.14 SAI Receive Mask Register (I2Sx_RMR)
 
@@ -6771,10 +6948,11 @@ is
    I2S0_RMR_ADDRESS : constant := 16#4002_F0E0#;
 
    I2S0_RMR : aliased I2Sx_RMR_Type
-      with Address              => System'To_Address (I2S0_RMR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_RMR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.15 SAI MCLK Control Register (I2Sx_MCR)
 
@@ -6803,10 +6981,11 @@ is
    I2S0_MCR_ADDRESS : constant := 16#4002_F100#;
 
    I2S0_MCR : aliased I2Sx_MCR_Type
-      with Address              => System'To_Address (I2S0_MCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_MCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 41.3.16 SAI MCLK Divide Register (I2Sx_MDR)
 
@@ -6826,10 +7005,11 @@ is
    I2S0_MDR_ADDRESS : constant := 16#4002_F104#;
 
    I2S0_MDR : aliased I2Sx_MDR_Type
-      with Address              => System'To_Address (I2S0_MDR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (I2S0_MDR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 42 General-Purpose Input/Output (GPIO)
@@ -6845,12 +7025,12 @@ is
    -- 42.2.6 Port Data Direction Register (GPIOx_PDDR)
 
    type GPIO_PORT_Type is record
-      PDOR : Bitmap_32 with Volatile_Full_Access => True;
-      PSOR : Bitmap_32 with Volatile_Full_Access => True;
-      PCOR : Bitmap_32 with Volatile_Full_Access => True;
-      PTOR : Bitmap_32 with Volatile_Full_Access => True;
-      PDIR : Bitmap_32 with Volatile_Full_Access => True;
-      PDDR : Bitmap_32 with Volatile_Full_Access => True;
+      PDOR : Bitmap_32 with Volatile => True, Full_Access_Only => True;
+      PSOR : Bitmap_32 with Volatile => True, Full_Access_Only => True;
+      PCOR : Bitmap_32 with Volatile => True, Full_Access_Only => True;
+      PTOR : Bitmap_32 with Volatile => True, Full_Access_Only => True;
+      PDIR : Bitmap_32 with Volatile => True, Full_Access_Only => True;
+      PDDR : Bitmap_32 with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#18# * 8,
            Volatile    => True;
@@ -7013,10 +7193,11 @@ is
    TSIx_GENCS_ADDRESS : constant := 16#4004_5000#;
 
    TSIx_GENCS : aliased TSIx_GENCS_Type
-      with Address              => System'To_Address (TSIx_GENCS_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (TSIx_GENCS_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 43.3.2 TSI DATA Register (TSIx_DATA )
 
@@ -7059,10 +7240,11 @@ is
    TSIx_DATA_ADDRESS : constant := 16#4004_5004#;
 
    TSIx_DATA : aliased TSIx_DATA_Type
-      with Address              => System'To_Address (TSIx_DATA_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (TSIx_DATA_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 43.3.3 TSI Threshold Register (TSIx_TSHD)
 
@@ -7080,10 +7262,11 @@ is
    TSIx_TSHD_ADDRESS : constant := 16#4004_5008#;
 
    TSIx_TSHD : aliased TSIx_TSHD_Type
-      with Address              => System'To_Address (TSIx_TSHD_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (TSIx_TSHD_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- Chapter 44 LCD Controller (SLCD)
@@ -7186,10 +7369,11 @@ is
    LCD_GCR_ADDRESS : constant := 16#4005_3000#;
 
    LCD_GCR : aliased LCD_GCR_Type
-      with Address              => System'To_Address (LCD_GCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_GCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 44.3.2 LCD Auxiliary Register (LCD_AR)
 
@@ -7233,10 +7417,11 @@ is
    LCD_AR_ADDRESS : constant := 16#4005_3004#;
 
    LCD_AR : aliased LCD_AR_Type
-      with Address              => System'To_Address (LCD_AR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_AR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 44.3.3 LCD Fault Detect Control Register (LCD_FDCR)
 
@@ -7284,10 +7469,11 @@ is
    LCD_FDCR_ADDRESS : constant := 16#4005_3008#;
 
    LCD_FDCR : aliased LCD_FDCR_Type
-      with Address              => System'To_Address (LCD_FDCR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_FDCR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 44.3.4 LCD Fault Detect Status Register (LCD_FDSR)
 
@@ -7309,10 +7495,11 @@ is
    LCD_FDSR_ADDRESS : constant := 16#4005_300C#;
 
    LCD_FDSR : aliased LCD_FDSR_Type
-      with Address              => System'To_Address (LCD_FDSR_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_FDSR_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- types for LCD_PENn/LCD_BPENn
 
@@ -7338,10 +7525,11 @@ is
    LCD_PENL_ADDRESS : constant := 16#4005_3010#;
 
    LCD_PENL : aliased LCD_PENL_Type
-      with Address              => System'To_Address (LCD_PENL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_PENL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type LCD_PENH_Type is record
       PEN : Bitmap_32H := [others => False]; -- LCD Pin Enable
@@ -7355,10 +7543,11 @@ is
    LCD_PENH_ADDRESS : constant := 16#4005_3014#;
 
    LCD_PENH : aliased LCD_PENH_Type
-      with Address              => System'To_Address (LCD_PENH_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_PENH_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 44.3.6 LCD Back Plane Enable register (LCD_BPENn)
 
@@ -7374,10 +7563,11 @@ is
    LCD_BPENL_ADDRESS : constant := 16#4005_3018#;
 
    LCD_BPENL : aliased LCD_BPENL_Type
-      with Address              => System'To_Address (LCD_BPENL_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_BPENL_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type LCD_BPENH_Type is record
       BPEN : Bitmap_32H := [others => False]; -- Back Plane Enable
@@ -7391,10 +7581,11 @@ is
    LCD_BPENH_ADDRESS : constant := 16#4005_301C#;
 
    LCD_BPENH : aliased LCD_BPENH_Type
-      with Address              => System'To_Address (LCD_BPENH_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (LCD_BPENH_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- 44.3.7 LCD Waveform register (LCD_WF3TO0)
    -- 44.3.8 LCD Waveform register (LCD_WF7TO4)
@@ -7428,26 +7619,26 @@ is
 
    type LCD_Waveform_Array_Type is array (0 .. 3) of LCD_Waveform_Type;
    type LCD_Waveform_Register_Type is record
-      WF : LCD_Waveform_Array_Type with Volatile_Full_Access => True;
+      WF : LCD_Waveform_Array_Type with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 32;
 
-   -- LCD_WF3TO0   : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3020#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF7TO4   : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3024#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF11TO8  : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3028#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF15TO12 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_302C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF19TO16 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3030#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF23TO20 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3034#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF27TO24 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3038#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF31TO28 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_303C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF35TO32 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3040#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF39TO36 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3044#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF43TO40 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3048#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF47TO44 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_304C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF51TO48 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3050#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF55TO52 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3054#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF59TO56 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3058#), Volatile_Full_Access => True, Import => True, Convention => Ada;
-   -- LCD_WF63TO60 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_305C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+   -- LCD_WF3TO0   : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3020#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF7TO4   : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3024#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF11TO8  : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3028#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF15TO12 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_302C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF19TO16 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3030#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF23TO20 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3034#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF27TO24 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3038#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF31TO28 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_303C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF35TO32 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3040#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF39TO36 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3044#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF43TO40 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3048#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF47TO44 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_304C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF51TO48 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3050#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF55TO52 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3054#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF59TO56 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_3058#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
+   -- LCD_WF63TO60 : aliased LCD_Waveform_Array_Type with Address => System'To_Address (16#4005_305C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
 
    type LCD_Waveform_Register_Array_Type is array (0 .. 15) of LCD_Waveform_Register_Type
       with Object_Size => 16 * 32;
