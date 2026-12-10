@@ -187,9 +187,9 @@ is
       RMD3 at 6 range 0 .. 15;
    end record;
 
-   type Receive_Ring_Type is array (Natural range <>) of Receive_Message_Descriptor_Type
-      with Pack                    => True,
-           Suppress_Initialization => True;
+   type Receive_Ring_Type is
+      array (Natural range <>) of Receive_Message_Descriptor_Type
+         with Pack => True;
 
    ----------------------------------------------------------------------------
    -- Transmit Message Descriptor
@@ -278,9 +278,9 @@ is
       TMD3 at 6 range 0 .. 15;
    end record;
 
-   type Transmit_Ring_Type is array (Natural range <>) of Transmit_Message_Descriptor_Type
-      with Pack                    => True,
-           Suppress_Initialization => True;
+   type Transmit_Ring_Type is
+      array (Natural range <>) of Transmit_Message_Descriptor_Type
+         with Pack => True;
 
    ----------------------------------------------------------------------------
    -- Initialization Block
@@ -379,8 +379,10 @@ is
       null;
    end record;
 
-   type Port_Read_16_Ptr is access function (Port : Address) return Unsigned_16;
-   type Port_Write_16_Ptr is access procedure (Port : in Address; Value : in Unsigned_16);
+   type Port_Read_16_Ptr is
+      access function (Port : Address) return Unsigned_16;
+   type Port_Write_16_Ptr is
+      access procedure (Port : in Address; Value : in Unsigned_16);
 
    type Descriptor_Type is record
       Base_Address  : Address;
