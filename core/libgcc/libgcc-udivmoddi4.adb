@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+with Ada.Unchecked_Conversion;
+
 separate (LibGCC)
 function UDivModDI4
    (N : in     GCC.Types.UDI_Type;
@@ -26,11 +28,13 @@ is
    Den   : GCC.Types.UDI_Type := D;
    Q     : GCC.Types.UDI_Type;
    Qaddp : GCC.Types.UDI_Type;
+   function To_DI is new
+      Ada.Unchecked_Conversion (GCC.Types.UDI_Type, GCC.Types.DI_Type);
    function Is_Negative
       (Value : GCC.Types.UDI_Type)
       return Boolean
    is
-      ((Value and 16#8000_0000_0000_0000#) /= 0)
+      ((To_DI (Value) < 0))
       with Inline => True;
 begin
    Q := 0;
