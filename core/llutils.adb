@@ -181,7 +181,7 @@ is
       return U8BCD_2
    is
    begin
-      return Interfaces.Unsigned_8 (Value.L) +
+      return Interfaces.Unsigned_8 (Value.L)      +
              Interfaces.Unsigned_8 (Value.H) * 10;
    end To_U8;
 
