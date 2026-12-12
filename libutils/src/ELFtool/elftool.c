@@ -269,7 +269,7 @@ fprintf_tab2spaces(FILE *fp, const char *input_string)
                                         snprintf(tmp, ncharacters + 1, "%s", input_string + idx);
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
-                                        /* win/MinGW bug */
+                                        /* _snprintf() does not terminate the string */
                                         tmp[ncharacters] = '\0';
 #endif
                                         fprintf(fp, "%s", tmp);
@@ -334,15 +334,15 @@ elf_read(Elf_t *pelf, void *buffer, long offset, size_t length)
                 fseek(pelf->fp, offset, SEEK_SET);
                 if (ftell(pelf->fp) != offset)
                 {
-                        // ERROR_IO
+                        /* ERROR_IO */
                 }
                 else if ((t_buffer = buffer) == NULL && (t_buffer = lib_malloc(length)) == NULL)
                 {
-                        // ERROR_NOMEM
+                        /* ERROR_NOMEM */
                 }
                 else if (data_read(pelf->fp, t_buffer, length) < 0)
                 {
-                        // ERROR_IO
+                        /* ERROR_IO */
                         if (t_buffer != buffer)
                         {
                                 lib_free((void *)t_buffer);
@@ -371,7 +371,7 @@ elf_begin(FILE *fp)
 
         if (fseek(fp, 0, SEEK_END) == -1)
         {
-                // ERROR_IO
+                /* ERROR_IO */
                 return NULL;
         }
         size = (size_t)ftell(fp);
@@ -379,7 +379,7 @@ elf_begin(FILE *fp)
         pelf = lib_malloc(sizeof(Elf_t));
         if (pelf == NULL)
         {
-                // ERROR_NOMEM
+                /* ERROR_NOMEM */
                 return NULL;
         }
         pelf->fp = fp;
@@ -388,7 +388,7 @@ elf_begin(FILE *fp)
         pelf->data = elf_read(pelf, NULL, 0, size);
         if (pelf->data == NULL)
         {
-                // ERROR_IO
+                /* ERROR_IO */
                 lib_free((void *)pelf);
                 pelf = NULL;
                 return NULL;
@@ -406,8 +406,8 @@ elf_begin(FILE *fp)
                 pelf->encoding = pelf->data[EI_DATA];
                 pelf->version = pelf->data[EI_VERSION];
                 /*
-                 * ELFDATA2LSB == 1 2's complement, little endian
-                 * ELFDATA2MSB == 2 2's complement, big endian
+                 * ELFDATA2LSB == 1 -> 2's complement, little endian
+                 * ELFDATA2MSB == 2 -> 2's complement, big endian
                  */
                 endian_detect = endianness_detect();
                 if (

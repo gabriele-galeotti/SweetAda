@@ -267,7 +267,7 @@ env_get(const char *envvarname)
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
                 char string[1024];
-                //string[0] = '\0'; defensive programming
+                /* string[0] = '\0'; defensive programming */
                 DWORD string_length;
                 if ((string_length = GetEnvironmentVariable((LPCSTR)envvarname, (LPSTR)string, 1024)) > 0)
                 {
@@ -292,7 +292,7 @@ env_get(const char *envvarname)
                         }
                         else
                         {
-                                //log_printf(LOG_STDERR, "env_get(): GetEnvironmentVariable().");
+                                /* log_printf(LOG_STDERR, "env_get(): GetEnvironmentVariable()."); */
                         }
                 }
 #elif defined(__APPLE__) || defined(__FreeBSD__) || defined(__linux__) || defined(__OpenBSD__)
@@ -1710,11 +1710,13 @@ execute_exec(execute_t this)
                                          * signal to the child so that we can
                                          * restart the waitpid() again.
                                          */
-                                        //log_printf(
-                                        //        LOG_STDERR,
-                                        //        "execute(): waitpid(): EINTR on PID %"PID_FORMAT".",
-                                        //        pid
-                                        //        );
+                                        /*
+                                        log_printf(
+                                                LOG_STDERR,
+                                                "execute(): waitpid(): EINTR on PID %"PID_FORMAT".",
+                                                pid
+                                                );
+                                        */
                                         continue;
                                 }
                                 log_printf(

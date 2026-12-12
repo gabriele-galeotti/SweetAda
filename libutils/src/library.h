@@ -109,7 +109,6 @@
 
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
-//# define OEMRESOURCE
 # if defined(_WIN64)
 #  define SIZET_FORMAT PRIu64
 #  define PID_FORMAT "lld"
@@ -125,9 +124,6 @@
 # define PID_FORMAT "d"
 # define PATH_SEPARATOR PATH_SEPARATOR_UNIX
 #endif
-
-#define NORETURN __attribute__((noreturn))
-#define PACKED   __attribute__((packed))
 
 #define PID_INVALID ((pid_t)-1)
 
