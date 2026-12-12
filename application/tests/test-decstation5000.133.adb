@@ -1,12 +1,5 @@
 
-with System.Storage_Elements;
-with Interfaces;
-with Configure;
-with MMIO;
-with MIPS;
-with R3000;
 with CPU;
-with KN02BA;
 with MC146818A;
 with BSP;
 with Console;
@@ -22,12 +15,6 @@ package body Application
    --                                                                        --
    --                                                                        --
    --========================================================================--
-
-   use System.Storage_Elements;
-   use Interfaces;
-   use MIPS;
-   use R3000;
-   use KN02BA;
 
    --========================================================================--
    --                                                                        --
