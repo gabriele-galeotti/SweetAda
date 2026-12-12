@@ -133,7 +133,7 @@ typedef struct {
         uint8_t       st_info;                  /* type and binding */
         uint8_t       st_other;                 /* visibility */
         Elf64_Section st_shndx;                 /* index */
-        Elf64_Addr    st_value;                 /* valu */
+        Elf64_Addr    st_value;                 /* value */
         Elf64_Xword   st_size;                  /* size */
         } Elf64_Sym;
 
