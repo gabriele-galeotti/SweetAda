@@ -15,8 +15,6 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
-with System;
-with Definitions;
 with Bits;
 with Veecom;
 with Console;
@@ -33,7 +31,6 @@ is
    --========================================================================--
 
    use Interfaces;
-   use Definitions;
    use Bits;
    use Veecom;
 
