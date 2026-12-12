@@ -17,6 +17,7 @@
 
 pragma Restrictions (No_Elaboration_Code);
 
+with System;
 with LLutils;
 
 package Mutex
@@ -34,7 +35,8 @@ is
    type Semaphore_Binary is record
       Lock : aliased LLutils.Atomic_Type;
    end record
-      with Volatile => True;
+      with Alignment => System.Word_Size / System.Storage_Unit,
+           Volatile  => True;
 
    SEMAPHORE_UNLOCKED : constant Semaphore_Binary := (Lock => 0);
 
