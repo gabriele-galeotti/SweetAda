@@ -144,7 +144,7 @@ while ($argsindex -lt $args.Length)
   }
   else
   {
-    if ($alis_filename -eq "")
+    if ([string]::IsNullOrEmpty($alis_filename))
     {
       $alis_filename = $args[$argsindex]
     }

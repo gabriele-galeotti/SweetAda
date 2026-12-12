@@ -150,7 +150,7 @@ foreach ($textline in Get-Content "$($gnatadc_filename_template)")
   $textlinearray = $textline -Split "--"
   $pragma = $textlinearray[0].Trim(" ")
   $profiles = $textlinearray[1]
-  if (($pragma -eq "") -or ($profiles -eq ""))
+  if (([string]::IsNullOrEmpty($pragma)) -or ([string]::IsNullOrEmpty($profiles)))
   {
     continue
   }

@@ -101,7 +101,7 @@ while ($argsindex -lt $args.Length)
   }
   else
   {
-    if ($depfile_filename -eq "")
+    if ([string]::IsNullOrEmpty($depfile_filename))
     {
       $depfile_filename = $args[$argsindex]
     }
@@ -114,7 +114,7 @@ while ($argsindex -lt $args.Length)
   $argsindex++
 }
 
-if ($depfile_filename -eq "")
+if ([string]::IsNullOrEmpty($depfile_filename))
 {
   Write-Stderr "$($scriptname): *** Error: no input filename specified."
   ExitWithCode 1

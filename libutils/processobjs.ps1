@@ -176,7 +176,7 @@ while ($argsindex -lt $args.Length)
   }
   else
   {
-    if ($objs_filename -eq "")
+    if ([string]::IsNullOrEmpty($objs_filename))
     {
       $objs_filename = $args[$argsindex]
     }
