@@ -15,7 +15,9 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
-with System;
+pragma Warnings (Off, "* is not referenced");
+
+with Bits;
 
 package body LibGCC
 is
@@ -28,29 +30,25 @@ is
    --                                                                        --
    --========================================================================--
 
-   use type System.Bit_Order;
    use type GCC.Types.SI_Type;
    use type GCC.Types.USI_Type;
    use type GCC.Types.DI_Type;
    use type GCC.Types.UDI_Type;
 
+   BigEndian    renames Bits.BigEndian;
+   LittleEndian renames Bits.LittleEndian;
+   BE_ByteOrder renames Bits.BE_ByteOrder;
+   LE_ByteOrder renames Bits.LE_ByteOrder;
+   HI64         renames Bits.H64_32_IDX;
+   LO64         renames Bits.L64_32_IDX;
+
    type UHI_2 is array (0 .. 1) of GCC.Types.UHI_Type
-      with Alignment => GCC.Types.USI_Type'Alignment,
-           Pack      => True;
+      with Alignment   => GCC.Types.USI_Type'Alignment,
+           Object_Size => GCC.Types.USI_Type'Object_Size;
 
    type USI_2 is array (0 .. 1) of GCC.Types.USI_Type
-      with Alignment => GCC.Types.UDI_Type'Alignment,
-           Pack      => True;
-
-   BigEndian    : constant Boolean := System.Default_Bit_Order = System.High_Order_First;
-   LittleEndian : constant Boolean := System.Default_Bit_Order = System.Low_Order_First;
-   -- BE_ByteOrder is 1 if target has big-endian bit order, else 0
-   -- LE_ByteOrder is 1 if target has little-endian bit order, else 0
-   BE_ByteOrder : constant := Boolean'Pos (BigEndian);
-   LE_ByteOrder : constant := Boolean'Pos (LittleEndian);
-   -- index offsets of 32-bit vector values
-   HI64 : constant := BE_ByteOrder * 0 + LE_ByteOrder * 1;
-   LO64 : constant := BE_ByteOrder * 1 + LE_ByteOrder * 0;
+      with Alignment   => GCC.Types.UDI_Type'Alignment,
+           Object_Size => GCC.Types.UDI_Type'Object_Size;
 
    procedure UMul32x32
       (M1 : in     GCC.Types.USI_Type;
