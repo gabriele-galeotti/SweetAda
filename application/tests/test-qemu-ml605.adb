@@ -1,7 +1,4 @@
 
-with System.Storage_Elements;
-with Interfaces;
-with ML605;
 with CPU;
 with BSP;
 with Console;
@@ -16,10 +13,6 @@ package body Application
    --                                                                        --
    --                                                                        --
    --========================================================================--
-
-   use System.Storage_Elements;
-   use Interfaces;
-   use ML605;
 
    --========================================================================--
    --                                                                        --
