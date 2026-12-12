@@ -24,7 +24,7 @@ with Ethernet;
 with PCI;
 
 package BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -53,11 +53,15 @@ package BSP
    QEMU : Boolean := False;
 
    procedure Tclk_Init;
+
    procedure Console_Putchar
       (C : in Character);
+
    procedure Console_Getchar
       (C : out Character);
+
    procedure Setup;
+
    procedure Reset;
 
 end BSP;

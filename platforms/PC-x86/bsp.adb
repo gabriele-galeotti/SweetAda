@@ -38,7 +38,7 @@ with VGA;
 with Console;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -67,6 +67,7 @@ package body BSP
    function PCI_Read_32
       (Addr : Address)
       return Unsigned_32;
+
    procedure PCI_Write_32
       (Addr  : in Address;
        Value : in Unsigned_32);
@@ -86,7 +87,7 @@ package body BSP
    ----------------------------------------------------------------------------
    function Number_Of_CPUs
       return Interfaces.C.int
-      is
+   is
    begin
       return 1;
    end Number_Of_CPUs;
@@ -98,7 +99,7 @@ package body BSP
    function PCI_Read_32
       (Addr : Address)
       return Unsigned_32
-      is
+   is
    begin
       return CPU.IO.PortIn (Unsigned_16 (To_Integer (Addr) and 16#0000_FFFF#));
    end PCI_Read_32;
@@ -106,7 +107,7 @@ package body BSP
    procedure PCI_Write_32
       (Addr  : in Address;
        Value : in Unsigned_32)
-      is
+   is
    begin
       CPU.IO.PortOut (Unsigned_16 (To_Integer (Addr) and 16#0000_FFFF#), Value);
    end PCI_Write_32;
@@ -115,7 +116,7 @@ package body BSP
    -- Tclk_Init
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
       Count : Unsigned_16;
    begin
       Count := Unsigned_16 ((PC.PIT_CLK + Configure.TICK_FREQUENCY / 2) / Configure.TICK_FREQUENCY);
@@ -128,7 +129,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       UART16x50.TX (UART_Descriptors (1), To_U8 (C));
    end Console_Putchar;
@@ -146,7 +147,7 @@ package body BSP
    -- Board_Init
    ----------------------------------------------------------------------------
    procedure Board_Init
-      is
+   is
    separate;
 
    ----------------------------------------------------------------------------
@@ -155,7 +156,7 @@ package body BSP
    -- System is in protected-mode, DPL0 flat linear address space.
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
    begin
       -------------------------------------------------------------------------
       Secondary_Stack.Init;
