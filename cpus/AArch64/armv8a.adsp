@@ -116,6 +116,7 @@ is
    function ALLINT_Read
       return ALLINT_Type
       with Inline => True;
+
    procedure ALLINT_Write
       (Value : in ALLINT_Type)
       with Inline => True;
@@ -171,6 +172,7 @@ is
    function DAIF_Read
       return DAIF_Type
       with Inline => True;
+
    procedure DAIF_Write
       (Value : in DAIF_Type)
       with Inline => True;
@@ -194,6 +196,7 @@ is
    function DIT_Read
       return DIT_Type
       with Inline => True;
+
    procedure DIT_Write
       (Value : in DIT_Type)
       with Inline => True;
@@ -204,6 +207,7 @@ is
    function ELR_EL1_Read
       return Unsigned_64
       with Inline => True;
+
    procedure ELR_EL1_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -212,6 +216,7 @@ is
    function ELR_EL12_Read
       return Unsigned_64
       with Inline => True;
+
    procedure ELR_EL12_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -222,6 +227,7 @@ is
    function ELR_EL2_Read
       return Unsigned_64
       with Inline => True;
+
    procedure ELR_EL2_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -231,6 +237,7 @@ is
    function ELR_EL3_Read
       return Unsigned_64
       with Inline => True;
+
    procedure ELR_EL3_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -292,6 +299,7 @@ is
    function FPCR_Read
       return FPCR_Type
       with Inline => True;
+
    procedure FPCR_Write
       (Value : in FPCR_Type)
       with Inline => True;
@@ -336,6 +344,7 @@ is
    function FPSR_Read
       return FPSR_Type
       with Inline => True;
+
    procedure FPSR_Write
       (Value : in FPSR_Type)
       with Inline => True;
@@ -364,6 +373,7 @@ is
    function NZCV_Read
       return NZCV_Type
       with Inline => True;
+
    procedure NZCV_Write
       (Value : in NZCV_Type)
       with Inline => True;
@@ -387,6 +397,7 @@ is
    function PAN_Read
       return PAN_Type
       with Inline => True;
+
    procedure PAN_Write
       (Value : in PAN_Type)
       with Inline => True;
@@ -412,6 +423,7 @@ is
    function ACCDATA_EL1_Read
       return ACCDATA_EL1_Type
       with Inline => True;
+
    procedure ACCDATA_EL1_Write
       (Value : in ACCDATA_EL1_Type)
       with Inline => True;
@@ -432,6 +444,7 @@ is
    function ACTLR_EL1_Read
       return ACTLR_EL1_Type
       with Inline => True;
+
    procedure ACTLR_EL1_Write
       (Value : in ACTLR_EL1_Type)
       with Inline => True;
@@ -448,6 +461,7 @@ is
    function ACTLR_EL2_Read
       return ACTLR_EL2_Type
       with Inline => True;
+
    procedure ACTLR_EL2_Write
       (Value : in ACTLR_EL2_Type)
       with Inline => True;
@@ -464,6 +478,7 @@ is
    function ACTLR_EL3_Read
       return ACTLR_EL3_Type
       with Inline => True;
+
    procedure ACTLR_EL3_Write
       (Value : in ACTLR_EL3_Type)
       with Inline => True;
@@ -484,6 +499,7 @@ is
    function AFSR0_EL1_Read
       return AFSR0_EL1_Type
       with Inline => True;
+
    procedure AFSR0_EL1_Write
       (Value : in AFSR0_EL1_Type)
       with Inline => True;
@@ -500,6 +516,7 @@ is
    function AFSR0_EL2_Read
       return AFSR0_EL2_Type
       with Inline => True;
+
    procedure AFSR0_EL2_Write
       (Value : in AFSR0_EL2_Type)
       with Inline => True;
@@ -516,6 +533,7 @@ is
    function AFSR0_EL3_Read
       return AFSR0_EL3_Type
       with Inline => True;
+
    procedure AFSR0_EL3_Write
       (Value : in AFSR0_EL3_Type)
       with Inline => True;
@@ -536,6 +554,7 @@ is
    function AFSR1_EL1_Read
       return AFSR1_EL1_Type
       with Inline => True;
+
    procedure AFSR1_EL1_Write
       (Value : in AFSR1_EL1_Type)
       with Inline => True;
@@ -552,6 +571,7 @@ is
    function AFSR1_EL2_Read
       return AFSR1_EL2_Type
       with Inline => True;
+
    procedure AFSR1_EL2_Write
       (Value : in AFSR1_EL2_Type)
       with Inline => True;
@@ -568,6 +588,7 @@ is
    function AFSR1_EL3_Read
       return AFSR1_EL3_Type
       with Inline => True;
+
    procedure AFSR1_EL3_Write
       (Value : in AFSR1_EL3_Type)
       with Inline => True;
@@ -764,6 +785,7 @@ is
    function CPACR_EL1_Read
       return CPACR_EL1_Type
       with Inline => True;
+
    procedure CPACR_EL1_Write
       (Value : in CPACR_EL1_Type)
       with Inline => True;
@@ -772,6 +794,7 @@ is
    function CPACR_EL12_Read
       return CPACR_EL1_Type
       with Inline => True;
+
    procedure CPACR_EL12_Write
       (Value : in CPACR_EL1_Type)
       with Inline => True;
@@ -792,6 +815,7 @@ is
    function FAR_EL1_Read
       return Unsigned_64
       with Inline => True;
+
    procedure FAR_EL1_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -800,6 +824,7 @@ is
    function FAR_EL12_Read
       return Unsigned_64
       with Inline => True;
+
    procedure FAR_EL12_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -810,6 +835,7 @@ is
    function FAR_EL2_Read
       return Unsigned_64
       with Inline => True;
+
    procedure FAR_EL2_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -819,6 +845,7 @@ is
    function FAR_EL3_Read
       return Unsigned_64
       with Inline => True;
+
    procedure FAR_EL3_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -867,6 +894,7 @@ is
    function FPEXC32_EL2_Read
       return FPEXC32_EL2_Type
       with Inline => True;
+
    procedure FPEXC32_EL2_Write
       (Value : in FPEXC32_EL2_Type)
       with Inline => True;
@@ -909,7 +937,7 @@ is
       TDZ       : Boolean;      -- Trap DC ZVA instructions.
       HCD       : Boolean;      -- HVC instruction disable.
       TRVM      : Boolean;      -- Trap Reads of Virtual Memory controls.
-      RV        : Boolean;      -- Execution state control for lower Exception levels
+      RW        : Boolean;      -- Execution state control for lower Exception levels
       CD        : Boolean;      -- Stage 2 Data access cacheability disable.
       ID        : Boolean;      -- Stage 2 Instruction access cacheability disable.
       E2H       : Boolean;      -- EL2 Host.
@@ -973,7 +1001,7 @@ is
       TDZ       at 0 range 28 .. 28;
       HCD       at 0 range 29 .. 29;
       TRVM      at 0 range 30 .. 30;
-      RV        at 0 range 31 .. 31;
+      RW        at 0 range 31 .. 31;
       CD        at 0 range 32 .. 32;
       ID        at 0 range 33 .. 33;
       E2H       at 0 range 34 .. 34;
@@ -1008,6 +1036,7 @@ is
    function HCR_EL2_Read
       return HCR_EL2_Type
       with Inline => True;
+
    procedure HCR_EL2_Write
       (Value : in HCR_EL2_Type)
       with Inline => True;
@@ -1093,6 +1122,7 @@ is
    function HCRX_EL2_Read
       return HCRX_EL2_Type
       with Inline => True;
+
    procedure HCRX_EL2_Write
       (Value : in HCRX_EL2_Type)
       with Inline => True;
@@ -2142,18 +2172,23 @@ is
    function MAIR_EL1_Read
       return MAIR_ELx_Type
       with Inline => True;
+
    procedure MAIR_EL1_Write
       (Value : in MAIR_ELx_Type)
       with Inline => True;
+
    function MAIR_EL2_Read
       return MAIR_ELx_Type
       with Inline => True;
+
    procedure MAIR_EL2_Write
       (Value : in MAIR_ELx_Type)
       with Inline => True;
+
    function MAIR_EL3_Read
       return MAIR_ELx_Type
       with Inline => True;
+
    procedure MAIR_EL3_Write
       (Value : in MAIR_ELx_Type)
       with Inline => True;
@@ -2301,6 +2336,7 @@ is
    function RMR_EL1_Read
       return RMR_EL1_Type
       with Inline => True;
+
    procedure RMR_EL1_Write
       (Value : in RMR_EL1_Type)
       with Inline => True;
@@ -2321,6 +2357,7 @@ is
    function RMR_EL2_Read
       return RMR_EL2_Type
       with Inline => True;
+
    procedure RMR_EL2_Write
       (Value : in RMR_EL2_Type)
       with Inline => True;
@@ -2341,6 +2378,7 @@ is
    function RMR_EL3_Read
       return RMR_EL3_Type
       with Inline => True;
+
    procedure RMR_EL3_Write
       (Value : in RMR_EL3_Type)
       with Inline => True;
@@ -2422,6 +2460,7 @@ is
    function CPUECTLR_EL1_Read
       return CPUECTLR_EL1_Type
       with Inline => True;
+
    procedure CPUECTLR_EL1_Write
       (Value : in CPUECTLR_EL1_Type)
       with Inline => True;
@@ -2539,6 +2578,7 @@ is
    function SCR_EL3_Read
       return SCR_EL3_Type
       with Inline => True;
+
    procedure SCR_EL3_Write
       (Value : in SCR_EL3_Type)
       with Inline => True;
@@ -2689,6 +2729,7 @@ is
    function SCTLR_EL1_Read
       return SCTLR_EL1_Type
       with Inline => True;
+
    procedure SCTLR_EL1_Write
       (Value : in SCTLR_EL1_Type)
       with Inline => True;
@@ -2821,6 +2862,7 @@ is
    function SCTLR_EL2_Read
       return SCTLR_EL2_Type
       with Inline => True;
+
    procedure SCTLR_EL2_Write
       (Value : in SCTLR_EL2_Type)
       with Inline => True;
@@ -2921,6 +2963,7 @@ is
    function SCTLR_EL3_Read
       return SCTLR_EL3_Type
       with Inline => True;
+
    procedure SCTLR_EL3_Write
       (Value : in SCTLR_EL3_Type)
       with Inline => True;
@@ -2944,6 +2987,7 @@ is
    function TCR2_EL1_Read
       return TCR2_EL1_Type
       with Inline => True;
+
    procedure TCR2_EL1_Write
       (Value : in TCR2_EL1_Type)
       with Inline => True;
@@ -2957,6 +3001,7 @@ is
    function TCR2_EL2_Read
       return TCR2_EL2_Type
       with Inline => True;
+
    procedure TCR2_EL2_Write
       (Value : in TCR2_EL2_Type)
       with Inline => True;
@@ -3098,6 +3143,7 @@ is
    function TCR_EL1_Read
       return TCR_EL1_Type
       with Inline => True;
+
    procedure TCR_EL1_Write
       (Value : in TCR_EL1_Type)
       with Inline => True;
@@ -3156,6 +3202,7 @@ is
    function TCR_EL2_Read
       return TCR_EL2_Type
       with Inline => True;
+
    procedure TCR_EL2_Write
       (Value : in TCR_EL2_Type)
       with Inline => True;
@@ -3214,6 +3261,7 @@ is
    function TCR_EL3_Read
       return TCR_EL3_Type
       with Inline => True;
+
    procedure TCR_EL3_Write
       (Value : in TCR_EL3_Type)
       with Inline => True;
@@ -3254,6 +3302,7 @@ is
    function TTBR0_EL1_Read
       return TTBR0_EL1_Type
       with Inline => True;
+
    procedure TTBR0_EL1_Write
       (Value : in TTBR0_EL1_Type)
       with Inline => True;
@@ -3263,6 +3312,7 @@ is
    function TTBR0_EL2_Read
       return TTBR0_EL2_Type
       with Inline => True;
+
    procedure TTBR0_EL2_Write
       (Value : in TTBR0_EL2_Type)
       with Inline => True;
@@ -3283,6 +3333,7 @@ is
    function TTBR0_EL3_Read
       return TTBR0_EL3_Type
       with Inline => True;
+
    procedure TTBR0_EL3_Write
       (Value : in TTBR0_EL3_Type)
       with Inline => True;
@@ -3292,6 +3343,7 @@ is
    function TTBR1_EL1_Read
       return TTBR1_EL1_Type
       with Inline => True;
+
    procedure TTBR1_EL1_Write
       (Value : in TTBR1_EL1_Type)
       with Inline => True;
@@ -3302,6 +3354,7 @@ is
    function TTBR1_EL2_Read
       return TTBR1_EL2_Type
       with Inline => True;
+
    procedure TTBR1_EL2_Write
       (Value : in TTBR1_EL2_Type)
       with Inline => True;
@@ -3314,18 +3367,23 @@ is
    function VBAR_EL1_Read
       return Unsigned_64
       with Inline => True;
+
    procedure VBAR_EL1_Write
       (Value : in Unsigned_64)
       with Inline => True;
+
    function VBAR_EL2_Read
       return Unsigned_64
       with Inline => True;
+
    procedure VBAR_EL2_Write
       (Value : in Unsigned_64)
       with Inline => True;
+
    function VBAR_EL3_Read
       return Unsigned_64
       with Inline => True;
+
    procedure VBAR_EL3_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -3399,6 +3457,7 @@ is
    function CNTP_CTL_EL0_Read
       return CNTP_CTL_EL0_Type
       with Inline => True;
+
    procedure CNTP_CTL_EL0_Write
       (Value : in CNTP_CTL_EL0_Type)
       with Inline => True;
@@ -3408,6 +3467,7 @@ is
    function CNTP_CVAL_EL0_Read
       return Unsigned_64
       with Inline => True;
+
    procedure CNTP_CVAL_EL0_Write
       (Value : in Unsigned_64)
       with Inline => True;
@@ -3428,6 +3488,7 @@ is
    function CNTP_TVAL_EL0_Read
       return CNTP_TVAL_EL0_Type
       with Inline => True;
+
    procedure CNTP_TVAL_EL0_Write
       (Value : in CNTP_TVAL_EL0_Type)
       with Inline => True;
@@ -3464,6 +3525,7 @@ is
    function CNTPS_CTL_EL1_Read
       return CNTPS_CTL_EL1_Type
       with Inline => True;
+
    procedure CNTPS_CTL_EL1_Write
       (Value : in CNTPS_CTL_EL1_Type)
       with Inline => True;
@@ -3484,8 +3546,10 @@ is
 
    procedure NOP
       with Inline => True;
+
    procedure BREAKPOINT
       with Inline => True;
+
    procedure Asm_Call
       (Target_Address : in Address)
       with Inline => True;
@@ -3496,10 +3560,13 @@ is
 
    procedure WFE
       with Inline => True;
+
    procedure WFI
       with Inline => True;
+
    procedure DSB
       with Inline => True;
+
    procedure ISB
       with Inline => True;
 
@@ -3509,6 +3576,7 @@ is
 
    procedure Irq_Enable
       with Inline => True;
+
    procedure Irq_Disable
       with Inline => True;
 
