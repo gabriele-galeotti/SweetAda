@@ -139,8 +139,8 @@ is
 
    SREG : aliased SREG_Type
       with Address          => System'To_Address (SREG_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -179,8 +179,8 @@ is
 
    MCUCR : aliased MCUCR_Type
       with Address          => System'To_Address (MCUCR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -194,8 +194,8 @@ is
 
    EEARL : aliased Unsigned_8
       with Address          => System'To_Address (EEARL_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -205,8 +205,8 @@ is
 
    EEARH : aliased Unsigned_8
       with Address          => System'To_Address (EEARH_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -216,8 +216,8 @@ is
 
    EEDR : aliased Unsigned_8
       with Address          => System'To_Address (EEDR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -244,8 +244,8 @@ is
 
    EECR : aliased EECR_Type
       with Address          => System'To_Address (EECR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -274,8 +274,8 @@ is
 
    XMCRA : aliased XMCRA_Type
       with Address          => System'To_Address (XMCRA_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -298,8 +298,8 @@ is
 
    XMCRB : aliased XMCRB_Type
       with Address          => System'To_Address (XMCRB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -324,8 +324,8 @@ is
 
    XDIV : aliased XDIV_Type
       with Address          => System'To_Address (XDIV_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -335,8 +335,8 @@ is
 
    OSCCAL : aliased Unsigned_8
       with Address          => System'To_Address (OSCCAL_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -369,8 +369,8 @@ is
 
    MCUCSR : aliased MCUCSR_Type
       with Address          => System'To_Address (MCUCSR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -404,8 +404,8 @@ is
 
    WDTCR : aliased WDTCR_Type
       with Address          => System'To_Address (WDTCR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -439,8 +439,8 @@ is
 
    EICRA : aliased EICRA_Type
       with Address          => System'To_Address (EICRA_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -454,8 +454,8 @@ is
 
    PORTA : aliased Bitmap_8
       with Address          => System'To_Address (PORTA_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -465,8 +465,8 @@ is
 
    DDRA : aliased Bitmap_8
       with Address          => System'To_Address (DDRA_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -476,8 +476,8 @@ is
 
    PINA : aliased Bitmap_8
       with Address          => System'To_Address (PINA_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -487,8 +487,8 @@ is
 
    PORTB : aliased Bitmap_8
       with Address          => System'To_Address (PORTB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -498,8 +498,8 @@ is
 
    DDRB : aliased Bitmap_8
       with Address          => System'To_Address (DDRB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -509,8 +509,8 @@ is
 
    PINB : aliased Bitmap_8
       with Address          => System'To_Address (PINB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -520,8 +520,8 @@ is
 
    PORTC : aliased Bitmap_8
       with Address          => System'To_Address (PORTC_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -531,8 +531,8 @@ is
 
    DDRC : aliased Bitmap_8
       with Address          => System'To_Address (DDRC_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -542,8 +542,8 @@ is
 
    PINC : aliased Bitmap_8
       with Address          => System'To_Address (PINC_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -553,8 +553,8 @@ is
 
    PORTD : aliased Bitmap_8
       with Address          => System'To_Address (PORTD_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -564,8 +564,8 @@ is
 
    DDRD : aliased Bitmap_8
       with Address          => System'To_Address (DDRD_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -575,8 +575,8 @@ is
 
    PIND : aliased Bitmap_8
       with Address          => System'To_Address (PIND_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 

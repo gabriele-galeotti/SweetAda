@@ -76,8 +76,8 @@ is
 
    SREG : aliased SREG_Type
       with Address          => System'To_Address (SREG_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -110,8 +110,8 @@ is
 
    EECR : aliased EECR_Type
       with Address          => System'To_Address (EECR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -121,8 +121,8 @@ is
 
    EEDR : aliased Unsigned_8
       with Address          => System'To_Address (EEDR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -132,8 +132,8 @@ is
 
    EEARL : aliased Unsigned_8
       with Address          => System'To_Address (EEARL_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -141,8 +141,8 @@ is
 
    EEARH : aliased Unsigned_8
       with Address          => System'To_Address (EEARH_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -152,8 +152,8 @@ is
 
    GPIOR0 : aliased Unsigned_8
       with Address          => System'To_Address (GPIOR0_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -163,8 +163,8 @@ is
 
    GPIOR1 : aliased Unsigned_8
       with Address          => System'To_Address (GPIOR1_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -174,8 +174,8 @@ is
 
    GPIOR2 : aliased Unsigned_8
       with Address          => System'To_Address (GPIOR2_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -189,8 +189,8 @@ is
 
    OSCCAL : Unsigned_8
       with Address          => System'To_Address (OSCCAL_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -223,8 +223,8 @@ is
 
    CLKPR : aliased CLKPR_Type
       with Address          => System'To_Address (CLKPR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -258,8 +258,8 @@ is
 
    SMCR : aliased SMCR_Type
       with Address          => System'To_Address (SMCR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -291,8 +291,8 @@ is
 
    MCUCR : aliased MCUCR_Type
       with Address          => System'To_Address (MCUCR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -325,8 +325,8 @@ is
 
    PRR : aliased PRR_Type
       with Address          => System'To_Address (PRR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -357,8 +357,8 @@ is
 
    MCUSR : aliased MCUSR_Type
       with Address          => System'To_Address (MCUSR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -403,8 +403,8 @@ is
 
    WDTCSR : aliased WDTCSR_Type
       with Address          => System'To_Address (WDTCSR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -418,8 +418,8 @@ is
 
    PORTB : aliased Bitmap_8
       with Address          => System'To_Address (PORTB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -429,8 +429,8 @@ is
 
    DDRB : aliased Bitmap_8
       with Address          => System'To_Address (DDRB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -440,8 +440,8 @@ is
 
    PINB : aliased Bitmap_8
       with Address          => System'To_Address (PINB_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -451,8 +451,8 @@ is
 
    PORTC : aliased Bitmap_8
       with Address          => System'To_Address (PORTC_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -462,8 +462,8 @@ is
 
    DDRC : aliased Bitmap_8
       with Address          => System'To_Address (DDRC_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -473,8 +473,8 @@ is
 
    PINC : aliased Bitmap_8
       with Address          => System'To_Address (PINC_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -484,8 +484,8 @@ is
 
    PORTD : aliased Bitmap_8
       with Address          => System'To_Address (PORTD_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -495,8 +495,8 @@ is
 
    DDRD : aliased Bitmap_8
       with Address          => System'To_Address (DDRD_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -506,8 +506,8 @@ is
 
    PIND : aliased Bitmap_8
       with Address          => System'To_Address (PIND_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -552,8 +552,8 @@ is
 
    TCCR0A : aliased TCCR0A_Type
       with Address          => System'To_Address (TCCR0A_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -589,8 +589,8 @@ is
 
    TCCR0B : aliased TCCR0B_Type
       with Address          => System'To_Address (TCCR0B_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -600,8 +600,8 @@ is
 
    TCNT0 : aliased Unsigned_8
       with Address          => System'To_Address (TCNT0_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -611,8 +611,8 @@ is
 
    OCR0A : aliased Unsigned_8
       with Address          => System'To_Address (OCR0A_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -622,8 +622,8 @@ is
 
    OCR0B : aliased Unsigned_8
       with Address          => System'To_Address (OCR0B_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -648,8 +648,8 @@ is
 
    TIMSK0 : aliased TIMSK0_Type
       with Address          => System'To_Address (TIMSK0_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -674,8 +674,8 @@ is
 
    TIFR0 : aliased TIFR0_Type
       with Address          => System'To_Address (TIFR0_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -729,8 +729,8 @@ is
 
    TCCR1A : aliased TCCR1A_Type
       with Address          => System'To_Address (TCCR1A_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -766,8 +766,8 @@ is
 
    TCCR1B : aliased TCCR1B_Type
       with Address          => System'To_Address (TCCR1B_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -790,8 +790,8 @@ is
 
    TCCR1C : aliased TCCR1C_Type
       with Address          => System'To_Address (TCCR1C_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -801,8 +801,8 @@ is
 
    TCNT1L : aliased Unsigned_8
       with Address          => System'To_Address (TCNT1L_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -810,8 +810,8 @@ is
 
    TCNT1H : aliased Unsigned_8
       with Address          => System'To_Address (TCNT1H_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -821,8 +821,8 @@ is
 
    OCR1AL : aliased Unsigned_8
       with Address          => System'To_Address (OCR1AL_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -830,8 +830,8 @@ is
 
    OCR1AH : aliased Unsigned_8
       with Address          => System'To_Address (OCR1AH_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -841,8 +841,8 @@ is
 
    OCR1BL : aliased Unsigned_8
       with Address          => System'To_Address (OCR1BL_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -850,8 +850,8 @@ is
 
    OCR1BH : aliased Unsigned_8
       with Address          => System'To_Address (OCR1BH_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -861,8 +861,8 @@ is
 
    ICR1L : aliased Unsigned_8
       with Address          => System'To_Address (ICR1L_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -870,8 +870,8 @@ is
 
    ICR1H : aliased Unsigned_8
       with Address          => System'To_Address (ICR1H_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -900,8 +900,8 @@ is
 
    TIMSK1 : aliased TIMSK1_Type
       with Address          => System'To_Address (TIMSK1_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -930,8 +930,8 @@ is
 
    TIFR1 : aliased TIFR1_Type
       with Address          => System'To_Address (TIFR1_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -976,8 +976,8 @@ is
 
    TCCR2A : aliased TCCR2A_Type
       with Address          => System'To_Address (TCCR2A_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1013,8 +1013,8 @@ is
 
    TCCR2B : aliased TCCR2B_Type
       with Address          => System'To_Address (TCCR2B_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1024,8 +1024,8 @@ is
 
    TCNT2 : aliased Unsigned_8
       with Address          => System'To_Address (TCNT2_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1035,8 +1035,8 @@ is
 
    OCR2A : aliased Unsigned_8
       with Address          => System'To_Address (OCR2A_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1046,8 +1046,8 @@ is
 
    OCR2B : aliased Unsigned_8
       with Address          => System'To_Address (OCR2B_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1072,8 +1072,8 @@ is
 
    TIMSK2 : aliased TIMSK2_Type
       with Address          => System'To_Address (TIMSK2_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1098,8 +1098,8 @@ is
 
    TIFR2 : aliased TIFR2_Type
       with Address          => System'To_Address (TIFR2_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1132,8 +1132,8 @@ is
 
    ASSR : aliased ASSR_Type
       with Address          => System'To_Address (ASSR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1158,8 +1158,8 @@ is
 
    GTCCR : aliased GTCCR_Type
       with Address          => System'To_Address (GTCCR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1211,8 +1211,8 @@ is
 
    SPCR : aliased SPCR_Type
       with Address          => System'To_Address (SPCR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1237,8 +1237,8 @@ is
 
    SPSR : aliased SPSR_Type
       with Address          => System'To_Address (SPSR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1248,8 +1248,8 @@ is
 
    SPDR : aliased Unsigned_8
       with Address              => System'To_Address (SPDR_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import               => True,
            Convention           => Ada;
 
@@ -1313,8 +1313,8 @@ is
 
    UCSR0A : aliased UCSR0A_Type
       with Address          => System'To_Address (UCSR0A_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1347,8 +1347,8 @@ is
 
    UCSR0B : aliased UCSR0B_Type
       with Address          => System'To_Address (UCSR0B_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1375,8 +1375,8 @@ is
 
    UCSR0C : aliased UCSR0C_Type
       with Address          => System'To_Address (UCSR0C_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1386,8 +1386,8 @@ is
 
    UBRR0L : aliased Unsigned_8
       with Address          => System'To_Address (UBRR0L_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1395,8 +1395,8 @@ is
 
    UBRR0H : aliased Unsigned_8
       with Address          => System'To_Address (UBRR0H_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
@@ -1406,8 +1406,8 @@ is
 
    UDR0 : aliased Unsigned_8
       with Address          => System'To_Address (UDR0_ADDRESS),
-           Full_Access_Only => True,
            Volatile         => True,
+           Full_Access_Only => True,
            Import           => True,
            Convention       => Ada;
 
