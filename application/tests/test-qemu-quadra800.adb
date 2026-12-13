@@ -1,11 +1,9 @@
 
-with System.Storage_Elements;
-with Interfaces;
 with CPU;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -14,9 +12,6 @@ package body Application
    --                                                                        --
    --                                                                        --
    --========================================================================--
-
-   use System.Storage_Elements;
-   use Interfaces;
 
    --========================================================================--
    --                                                                        --
@@ -30,7 +25,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then
@@ -38,7 +33,7 @@ package body Application
             Delay_Count : constant := 100_000_000;
          begin
             loop
-               Console.Print (Character'('.'));
+               Console.Print ("hello, SweetAda", NL => True);
                for Delay_Loop_Count in 1 .. Delay_Count loop CPU.NOP; end loop;
             end loop;
          end;
