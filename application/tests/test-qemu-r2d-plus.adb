@@ -1,6 +1,4 @@
 
-with System.Storage_Elements;
-with Interfaces;
 with CPU;
 with Console;
 
@@ -14,9 +12,6 @@ package body Application
    --                                                                        --
    --                                                                        --
    --========================================================================--
-
-   use System.Storage_Elements;
-   use Interfaces;
 
    --========================================================================--
    --                                                                        --
