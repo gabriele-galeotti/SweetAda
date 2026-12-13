@@ -19,7 +19,8 @@ SECTIONS
                 *(.text.*)
                 *(.rodata)
                 *(.rodata.*)
-                . = ALIGN(0x10);
+                /* . = ALIGN(0x10); */
+                . = ALIGN(0x10000);
                 _etext = .;
         } > RAM
         /**********************************************************************
@@ -42,6 +43,7 @@ SECTIONS
         .bss ADDR(.data) + SIZEOF(.data) (NOLOAD) :
         {
                 _sbss = .;
+                *(.bss_threadstacks)
                 *(.bss)
                 *(.bss.*)
                 *(COMMON)

@@ -75,10 +75,11 @@ is
    end record;
 
    AUXENB : aliased AUXENB_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#04#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#04#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_IO
 
@@ -94,10 +95,11 @@ is
    end record;
 
    AUX_MU_IO_REG : aliased AUX_MU_IO_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#40#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#40#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_IER
 
@@ -117,10 +119,11 @@ is
    end record;
 
    AUX_MU_IER_REG : aliased AUX_MU_IER_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#44#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#44#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_IIR
 
@@ -155,10 +158,11 @@ is
    end record;
 
    AUX_MU_IIR_REG : aliased AUX_MU_IIR_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#48#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#48#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_LCR
 
@@ -183,10 +187,11 @@ is
    end record;
 
    AUX_MU_LCR_REG : aliased AUX_MU_LCR_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#4C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#4C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_MCR
 
@@ -206,10 +211,11 @@ is
    end record;
 
    AUX_MU_MCR_REG : aliased AUX_MU_MCR_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#50#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#50#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_LSR
 
@@ -235,10 +241,11 @@ is
    end record;
 
    AUX_MU_LSR_REG : aliased AUX_MU_LSR_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#54#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#54#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_MSR
 
@@ -258,10 +265,11 @@ is
    end record;
 
    AUX_MU_MSR_REG : aliased AUX_MU_MSR_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#58#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#58#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_SCRATCH
 
@@ -277,10 +285,11 @@ is
    end record;
 
    AUX_MU_SCRATCH_REG : aliased AUX_MU_SCRATCH_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#5C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#5C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_CNTL
 
@@ -298,9 +307,9 @@ is
    type AUX_MU_CNTL_Type is record
       Receiver_Enable    : Boolean;      -- If this bit is set the mini UART receiver is enabled.
       Transmitter_Enable : Boolean;      -- If this bit is set the mini UART transmitter is enabled.
-      RTS_RX_Autoflow    : Boolean;      -- If ... the RTS line will de-assert if thereceive FIFO reaches it 'auto flow' level.
-      CTS_TX_Autoflow    : Boolean;      -- If this bit is set the transmitter will stop if the CTS line is de-asserted.
-      RTS_Autoflow_Level : Bits_2;       -- These ..  at what receiver FIFO level the RTS line is de-asserted in auto-flow mode.
+      RTS_RX_Autoflow    : Boolean;      -- If this bit is set the RTS line will de-assert if the receive FIFO reaches it 'auto flow' level. In fact the RTS line will behave as an RTR (Ready To Receive) line. If this bit is clear the RTS line is controlled by the AUX_MU_MCR_REG register bit 1.
+      CTS_TX_Autoflow    : Boolean;      -- If this bit is set the transmitter will stop if the CTS line is de-asserted. If this bit is clear the transmitter will ignore the status of the CTS line
+      RTS_Autoflow_Level : Bits_2;       -- These two bits specify at what receiver FIFO level the RTS line is de-asserted in auto-flow mode.
       RTS_Assert_Level   : Bits_1;       -- This bit allows one to invert the RTS auto flow operation polarity.
       CTS_Assert_Level   : Bits_1;       -- This bit allows one to invert the CTS auto flow operation polarity.
       Reserved           : Bits_24 := 0;
@@ -319,10 +328,11 @@ is
    end record;
 
    AUX_MU_CNTL_REG : aliased AUX_MU_CNTL_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#60#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#60#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_STAT
 
@@ -364,10 +374,11 @@ is
    end record;
 
    AUX_MU_STAT_REG : aliased AUX_MU_STAT_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#64#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#64#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- AUX_MU_BAUD
 
@@ -383,10 +394,11 @@ is
    end record;
 
    AUX_MU_BAUD : aliased AUX_MU_BAUD_Type
-      with Address              => System'To_Address (AUX_BASEADDRESS + 16#68#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (AUX_BASEADDRESS + 16#68#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- 6 General Purpose I/O (GPIO)
@@ -431,10 +443,11 @@ is
    end record;
 
    GPFSEL0 : aliased GPFSEL0_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#00#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#00#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPFSEL1_Type is record
       FSEL10   : Bits_3;
@@ -466,10 +479,11 @@ is
    end record;
 
    GPFSEL1 : aliased GPFSEL1_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#04#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#04#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPFSEL2_Type is record
       FSEL20   : Bits_3;
@@ -501,10 +515,11 @@ is
    end record;
 
    GPFSEL2 : aliased GPFSEL2_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#08#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#08#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPFSEL3_Type is record
       FSEL30   : Bits_3;
@@ -536,10 +551,11 @@ is
    end record;
 
    GPFSEL3 : aliased GPFSEL3_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#0C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#0C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPFSEL4_Type is record
       FSEL40   : Bits_3;
@@ -571,10 +587,11 @@ is
    end record;
 
    GPFSEL4 : aliased GPFSEL4_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#10#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#10#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPFSEL5_Type is record
       FSEL50   : Bits_3;
@@ -594,10 +611,11 @@ is
    end record;
 
    GPFSEL5 : aliased GPFSEL5_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#14#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#14#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPSET0_Type is record
       SET0  : Boolean;
@@ -671,10 +689,11 @@ is
    end record;
 
    GPSET0 : aliased GPSET0_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#1C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#1C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPSET1_Type is record
       SET32    : Boolean;
@@ -730,10 +749,11 @@ is
    end record;
 
    GPSET1 : aliased GPSET1_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#20#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#20#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPCLR0_Type is record
       CLR0  : Boolean;
@@ -807,10 +827,11 @@ is
    end record;
 
    GPCLR0 : aliased GPCLR0_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#28#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#28#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    type GPCLR1_Type is record
       CLR32    : Boolean;
@@ -866,10 +887,11 @@ is
    end record;
 
    GPCLR1 : aliased GPCLR1_Type
-      with Address              => System'To_Address (GPIO_BASEADDRESS + 16#2C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (GPIO_BASEADDRESS + 16#2C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- 7 Interrupts
@@ -919,55 +941,65 @@ is
    uart_int        : constant := 57 - 32;
 
    IRQ_basic_pending  : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#200#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#200#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    IRQ_pending_1      : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#204#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#204#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    IRQ_pending_2      : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#208#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#208#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    FIQ_control        : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#20C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#20C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    Enable_IRQs_1      : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#210#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#210#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    Enable_IRQs_2      : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#214#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#214#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    Enable_Basic_IRQs  : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#218#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#218#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    Disable_IRQs_1     : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#21C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#21C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    Disable_IRQs_2     : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#220#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#220#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    Disable_Basic_IRQs : aliased Bitmap_32
-      with Address              => System'To_Address (INTERRUPTS_BASEADDRESS + 16#224#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (INTERRUPTS_BASEADDRESS + 16#224#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- 12.1 System Timer Registers
@@ -991,13 +1023,13 @@ is
    end record;
 
    type System_Timer_Type is record
-      CS  : CS_Type     with Volatile_Full_Access => True; -- System Timer Control/Status
-      CLO : Unsigned_32 with Volatile_Full_Access => True; -- System Timer Counter Lower 32 bits
-      CHI : Unsigned_32 with Volatile_Full_Access => True; -- System Timer Counter Higher 32 bits
-      C0  : Unsigned_32 with Volatile_Full_Access => True; -- System Timer Compare 0
-      C1  : Unsigned_32 with Volatile_Full_Access => True; -- System Timer Compare 1
-      C2  : Unsigned_32 with Volatile_Full_Access => True; -- System Timer Compare 2
-      C3  : Unsigned_32 with Volatile_Full_Access => True; -- System Timer Compare 3
+      CS  : CS_Type     with Volatile => True, Full_Access_Only => True; -- System Timer Control/Status
+      CLO : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- System Timer Counter Lower 32 bits
+      CHI : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- System Timer Counter Higher 32 bits
+      C0  : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- System Timer Compare 0
+      C1  : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- System Timer Compare 1
+      C2  : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- System Timer Compare 2
+      C3  : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- System Timer Compare 3
    end record
       with Object_Size => 7 * 32;
    for System_Timer_Type use record
@@ -1023,50 +1055,59 @@ is
    -- ARM SP804
 
    ARMTIMER_Load       : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#00#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#00#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_Value      : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#04#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#04#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_Control    : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#08#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#08#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_IRQ_ClrAck : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#0C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#0C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_RAW_IRQ    : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#10#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#10#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_Masked_IRQ : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#14#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#14#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_Reload     : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#18#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#18#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_Pre_div    : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#1C#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#1C#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    ARMTIMER_FreeRunCnt : aliased Unsigned_32
-      with Address              => System'To_Address (ARMTIMER_BASEADDRESS + 16#20#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (ARMTIMER_BASEADDRESS + 16#20#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    ----------------------------------------------------------------------------
    -- MAILBOX
@@ -1100,20 +1141,23 @@ is
    -- SENDER @ 0x14
    -- CONFIG @ 0x1C
    MAIL0_Read   : aliased Message_Type
-      with Address              => System'To_Address (MAILBOX_BASEADDRESS + 16#00#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MAILBOX_BASEADDRESS + 16#00#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    MAIL0_Status : aliased Message_Status_Type
-      with Address              => System'To_Address (MAILBOX_BASEADDRESS + 16#18#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MAILBOX_BASEADDRESS + 16#18#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
    MAIL0_Write  : aliased Message_Type
-      with Address              => System'To_Address (MAILBOX_BASEADDRESS + 16#20#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (MAILBOX_BASEADDRESS + 16#20#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    PROPERTY_CHANNEL_ID : constant := 8;
 
@@ -1151,5 +1195,23 @@ is
    -- TEMPERATURE
    TAG_GET_TEMPERATURE : constant := TAG_HW + TAG_GET + TAG_TEMPERATURE;
    TEMPERATURE_ID      : constant := 16#0#;
+
+   -- subprograms
+
+   function Clock_Get
+      (Id : Unsigned_32)
+      return Integer;
+
+   procedure Clock_Set
+      (Id    : in Unsigned_32;
+       Value : in Unsigned_32);
+
+   function Voltage_Get
+      (Id : Unsigned_32)
+      return Integer;
+
+   function Temperature_Get
+      (Id : Unsigned_32)
+      return Integer;
 
 end RPI3;

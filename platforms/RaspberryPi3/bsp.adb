@@ -22,6 +22,7 @@ with Bits;
 with Secondary_Stack;
 with ARMv8A;
 with RPI3;
+with Clocks;
 with Exceptions;
 with Console;
 
@@ -102,13 +103,14 @@ is
    ----------------------------------------------------------------------------
    procedure Setup
    is
-      System_Clock : constant := 250 * MHz1;
-      Baud_Rate    : constant := Baud_Rate_Type'Enum_Rep (BR_115200);
+      Baud_Rate : constant := Baud_Rate_Type'Enum_Rep (BR_115200);
    begin
       -------------------------------------------------------------------------
       Secondary_Stack.Init;
       -------------------------------------------------------------------------
+      Clocks.Init;
       Exceptions.Init;
+      -------------------------------------------------------------------------
       -- GPIOs 5/6 (header pins 29/31) are output -----------------------------
       RPI3.GPFSEL0.FSEL5 := RPI3.GPIO_OUTPUT;
       RPI3.GPFSEL0.FSEL6 := RPI3.GPIO_OUTPUT;
@@ -117,10 +119,10 @@ is
       RPI3.GPFSEL1.FSEL15 := RPI3.GPIO_ALT5;
       -- mini-UART (UART1) ----------------------------------------------------
       RPI3.AUXENB.MiniUART_Enable := True;
-      -- baud_rate_reg = SYSTEM_CLK / 8 * baud_rate - 1
       RPI3.AUX_MU_BAUD.Baudrate := Unsigned_16 (
-         (System_Clock + (Baud_Rate * 8 / 2)) / (Baud_Rate * 8) - 1
+         (Clocks.CORE_Clock + (Baud_Rate * 8 / 2)) / (Baud_Rate * 8) - 1
          );
+      -------------------------------------------------------------------------
       RPI3.AUX_MU_LCR_REG := (
          Data_Size   => RPI3.UART_8BIT,
          Break       => False,
@@ -163,8 +165,8 @@ is
          end;
       end if;
       -- Timer IRQ ------------------------------------------------------------
-      RPI3.Enable_IRQs_1 (RPI3.system_timer_match_1) := True;
       Tick_Count := 0;
+      RPI3.Enable_IRQs_1 (RPI3.system_timer_match_1) := True;
       Timer_Reload;
       ARMv8A.Irq_Enable;
       -------------------------------------------------------------------------

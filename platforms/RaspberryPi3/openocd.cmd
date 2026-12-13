@@ -1,7 +1,8 @@
 
 debug_level 1
 
-puts stdout "reset or power-cycle the board, then press <ENTER>: "
+puts stdout "Note: reset or power-cycle the board ***before*** sending this command"
+puts stdout "press <ENTER>: "
 gets stdin
 
 puts stdout ""

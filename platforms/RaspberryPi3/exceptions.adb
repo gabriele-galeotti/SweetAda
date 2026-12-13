@@ -67,8 +67,7 @@ is
    procedure Exception_Process
    is
    begin
-      Console.Print ("*** EXCEPTION", NL => True);
-      -- Console.Print (Prefix => "ELR_EL2: ", Value => ARMv8A.ELR_EL2Read, NL => True);
+      Console.Print ("*** EXCEPTION: ", NL => True);
       Abort_Library.System_Abort;
    end Exception_Process;
 
@@ -100,10 +99,12 @@ is
       if ARMv8A.CurrentEL_Read.EL = 3 then
          ARMv8A.VBAR_EL3_Write (To_U64 (EL3_Table'Address));
       end if;
-      if ARMv8A.CurrentEL_Read.EL = 2 then
+      if ARMv8A.CurrentEL_Read.EL >= 2 then
          ARMv8A.VBAR_EL2_Write (To_U64 (EL2_Table'Address));
       end if;
-      ARMv8A.VBAR_EL1_Write (To_U64 (EL1_Table'Address));
+      if ARMv8A.CurrentEL_Read.EL >= 1 then
+         ARMv8A.VBAR_EL1_Write (To_U64 (EL1_Table'Address));
+      end if;
    end Init;
 
 end Exceptions;

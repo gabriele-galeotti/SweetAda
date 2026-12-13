@@ -11,11 +11,38 @@
 #define __ASSEMBLER__ 1
 
 #include <armv8.h>
-#include "mmu.h"
 
 ////////////////////////////////////////////////////////////////////////////////
 
                 .arch   armv8-a
+
+////////////////////////////////////////////////////////////////////////////////
+
+                .macro EL3_TO_EL2
+                ldr     x0,=HCR_EL2_RW
+                msr     hcr_el2,x0
+                ldr     x0,=(SPSR_EL3_MASK_ALL|SPSR_EL3_EL2h)
+                msr     spsr_el3,x0
+                adr     x0,1f
+                msr     elr_el3,x0
+                isb
+                eret
+1:
+                .endm
+
+                .macro EL2_TO_EL1
+                ldr     x0,=HCR_EL2_RW
+                msr     hcr_el2,x0
+                ldr     x0,=(SPSR_EL2_MASK_ALL|SPSR_EL2_EL1h)
+                msr     spsr_el2,x0
+                adr     x0,1f
+                msr     elr_el2,x0
+                isb
+                eret
+1:
+                .endm
+
+////////////////////////////////////////////////////////////////////////////////
 
                 .sect   .startup,"ax"
 
@@ -39,6 +66,19 @@ _start:
 1:
 
                 //
+                // Enable AArch64 & Non-secure on lower exception levels.
+                //
+                ldr     x0,=(SCR_EL3_RESERVED|SCR_EL3_RW|SCR_EL3_NS)
+                msr     scr_el3,x0
+
+                //
+                // CPACR_EL1/FPEN Advanced SIMD and floating-point registers.
+                //
+                mrs     x1,cpacr_el1
+                orr     x0,x1,#CPACR_EL1_FPEN_NOTRAP
+                msr     cpacr_el1,x0
+
+                //
                 // Enable CPUECTLR_EL1.
                 // The CPUECTLR_EL1 is write accessible in EL1 if
                 // - ACTLR_EL3.CPUECTLR is 1, and
@@ -47,77 +87,59 @@ _start:
                 // - ACTLR_EL3.CPUECTLR is 1 and SCR.NS is 0.
                 //
                 mrs     x1,actlr_el3
-                orr     x0,x1,#ACTLR_CPUECTLR
+                orr     x0,x1,#ACTLR_EL3_CPUECTLR
                 msr     actlr_el3,x0
                 mrs     x1,actlr_el2
-                orr     x0,x1,#ACTLR_CPUECTLR
+                orr     x0,x1,#ACTLR_EL2_CPUECTLR
                 msr     actlr_el2,x0
 
                 //
                 // Enable CPUECTLR_EL1.SMPEN.
                 //
-#define cpuectlr_el1 s3_1_c15_c2_1
                 mrs     x1,cpuectlr_el1
-                orr     x0,x1,#CPUECTLR_SMPEN
+                orr     x0,x1,#CPUECTLR_EL1_SMPEN
                 msr     cpuectlr_el1,x0
+
+                //
+                // Enable EL1 access to physical/virtual timers.
+                //
+                mrs     x0,cnthctl_el2
+                orr     x0,x0,#(CNTHCTL_EL2_EL1PCEN|CNTHCTL_EL2_EL1PCTEN)
+                msr     cnthctl_el2,x0
+                msr     cntvoff_el2,xzr
+
                 isb
 
-                //
-                // CPACR_EL1/FPEN Advanced SIMD and floating-point registers.
-                //
-                mrs     x1,cpacr_el1
-                orr     x0,x1,#CPACR_CP10
-                msr     cpacr_el1,x0
+                EL3_TO_EL2
 
                 //
-                // EL3 -> EL2
-                //
-#define SCTLR_VALUE_MMU_DISABLED (SCTLR_RESERVED)
-#define SCTLR_VALUE_MMU_ENABLED  (SCTLR_RESERVED|SCTLR_I|SCTLR_C|SCTLR_M)
-#define HCR_VALUE                HCR_RW
-#define SCR_VALUE                (SCR_RESERVED|SCR_RW|SCR_NS)
-#define SPSR_VALUE_EL1h          (SPSR_MASK_ALL|SPSR_EL1h)
-#define SPSR_VALUE_EL2h          (SPSR_MASK_ALL|SPSR_EL2h)
-                ldr     x0,=SCTLR_VALUE_MMU_DISABLED
-                msr     sctlr_el1,x0
-                ldr     x0,=HCR_VALUE
-                msr     hcr_el2,x0
-                ldr     x0,=SCR_VALUE
-                msr     scr_el3,x0
-                ldr     x0,=SPSR_VALUE_EL2h
-                msr     spsr_el3,x0
-                adr     x0,1f
-                msr     elr_el3,x0
-                eret
-1:
-
-                //
-                // Enable MMU.
+                // MMU setup (EL2).
                 //
                 .extern mmu_l1
                 .extern mmu_l2
+                .extern mmu_l2_2
                 tlbi    alle2
                 dsb     ish
                 isb
-                movz    x0,#(0<<8|0xEE<<0)
+                movz    x0,#(DEVICE_nGnRnE<<MAIR_INDEX1|MEMORY_NOWBnTRAWANIWBnTRAWA<<MAIR_INDEX0)
                 msr     mair_el2,x0
+                ldr     x0,=(TCR_EL2_SH0_IS|TCR_EL2_ORGN0_NMOWBRAWAC|TCR_EL2_IRGN0_NMIWBRAWAC|TCR_EL2_T0SZ_2GB)
+                msr     tcr_el2,x0
                 adrp    x0,mmu_l1
                 adrp    x1,mmu_l2
                 orr     x1,x1,#MMU_TABLE_DESCRIPTOR
                 str     x1,[x0]
                 msr     ttbr0_el2,x0
-                ldr     x0,=(TCR_T0SZ_31|TCR_IRGN0|TCR_ORGN0|TCR_SH0)
-                msr     tcr_el2,x0
-                isb
 
                 //
-                // Enable cache.
+                // Enable MMU & cache (EL2).
                 //
                 mrs     x0,sctlr_el2
-                bic     x0,x0,#SCTLR_WXN
-                movz    x1,#(SCTLR_M|SCTLR_C|SCTLR_I)
+                bic     x0,x0,#SCTLR_EL2_WXN
+                movz    x1,#(SCTLR_EL2_I|SCTLR_EL2_C|SCTLR_EL2_M)
                 orr     x0,x0,x1
                 msr     sctlr_el2,x0
+
                 isb
 
                 //
@@ -187,7 +209,7 @@ core_is_ap:
 
                 .sect   .bss
 
-                .align  4
+                .align  8
                 .space  4096
 kernel_stack:
 
