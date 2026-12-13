@@ -91,7 +91,6 @@ is
       OCS_Print ("Press mouse-MB to un-grab the pointer." & CRLF);
       OCS_Print ("F12+D to activate the debugger." & CRLF);
       OCS_Print ("Close this window to shutdown the emulator." & CRLF);
-      MMU.Amiga.Setup;
       -- Serialport -----------------------------------------------------------
       Serialport_Init;
       -- Console --------------------------------------------------------------
@@ -161,6 +160,8 @@ is
          -- disable IDE interrupts
          Gayle.IDE_Devcon.IRQDISABLE := True;
       end if;
+      -- MMU ------------------------------------------------------------------
+      MMU.Amiga.Setup;
       -- system timer initialization ------------------------------------------
       Tick_Count := 0;
       Tclk_Init;

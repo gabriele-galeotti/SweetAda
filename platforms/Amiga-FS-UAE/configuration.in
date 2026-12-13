@@ -73,6 +73,7 @@ EXTRA_INCLUDE_DIRECTORIES += $(PLATFORM_DIRECTORY)/mmu/$(CPU_MODEL)
 ################################################################################
 
 # FS-UAE parameters
+export AMIGA_MODEL := A500
 #export AMIGA_MODEL := A1000
 export AMIGA_MODEL := A4000/040
 export CPU_FSUAE := $(CPU_MODEL:M%=%)

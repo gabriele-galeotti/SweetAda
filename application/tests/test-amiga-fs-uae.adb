@@ -1,14 +1,10 @@
 
-with Ada.Unchecked_Conversion;
 with Interfaces;
 with CPU;
-with Amiga;
 with RTC;
 with BSP;
-with PBUF;
 with Ethernet;
 with A2065;
-with IDE;
 with BlockDevices;
 with MBR;
 with FATFS;
@@ -35,7 +31,8 @@ is
       (Flash_Count : Unsigned_32;
        Timeout     : Unsigned_32)
       return Boolean;
-   procedure Handle_Ethernet;
+
+   -- procedure Handle_Ethernet;
 
    --========================================================================--
    --                                                                        --
@@ -60,17 +57,17 @@ is
    ----------------------------------------------------------------------------
    -- Handle_Ethernet
    ----------------------------------------------------------------------------
-   procedure Handle_Ethernet
-   is
-      P       : PBUF.Pbuf_Ptr;
-      Success : Boolean;
-   begin
-      Ethernet.Dequeue (Ethernet.Packet_Queue'Access, P, Success);
-      if Success then
-         Ethernet.Packet_Handler (P);
-         PBUF.Free (P);
-      end if;
-   end Handle_Ethernet;
+   -- procedure Handle_Ethernet
+   -- is
+   --    P       : PBUF.Pbuf_Ptr;
+   --    Success : Boolean;
+   -- begin
+   --    Ethernet.Dequeue (Ethernet.Packet_Queue'Access, P, Success);
+   --    if Success then
+   --       Ethernet.Packet_Handler (P);
+   --       PBUF.Free (P);
+   --    end if;
+   -- end Handle_Ethernet;
 
    ----------------------------------------------------------------------------
    -- Run
@@ -116,10 +113,28 @@ is
       -------------------------------------------------------------------------
       if True then
          declare
+            Delay_Count : constant := 200_000;
+            TM          : Time.TM_Time;
+         begin
+            loop
+               RTC.Time_Read (TM);
+               Console.Print (Prefix => "",  Value => Natural (TM.Year) + 1_900);
+               Console.Print (Prefix => "-", Value => Natural (TM.Mon) + 1);
+               Console.Print (Prefix => "-", Value => Natural (TM.MDay));
+               Console.Print (Prefix => " ", Value => Natural (TM.Hour));
+               Console.Print (Prefix => ":", Value => Natural (TM.Min));
+               Console.Print (Prefix => ":", Value => Natural (TM.Sec));
+               Console.Print_NewLine;
+               for Delay_Loop_Count in 1 .. Delay_Count loop CPU.NOP; end loop;
+            end loop;
+         end;
+      end if;
+      -------------------------------------------------------------------------
+      if False then
+         declare
             -- TC1 : Unsigned_32 := BSP.Tick_Count;
             -- TC2 : Unsigned_32 := BSP.Tick_Count;
             TC3 : Unsigned_32 := BSP.Tick_Count;
-            TM  : Time.TM_Time;
          begin
             loop
                -- if Tick_Count_Expired (TC1, 50) then
@@ -130,14 +145,6 @@ is
                --    TC2 := BSP.Tick_Count;
                -- end if;
                if Tick_Count_Expired (TC3, 1000) then
-                  RTC.Time_Read (TM);
-                  Console.Print (Prefix => "",  Value => Natural (TM.Year) + 1_900);
-                  Console.Print (Prefix => "-", Value => Natural (TM.Mon));
-                  Console.Print (Prefix => "-", Value => Natural (TM.MDay));
-                  Console.Print (Prefix => " ", Value => Natural (TM.Hour));
-                  Console.Print (Prefix => ":", Value => Natural (TM.Min));
-                  Console.Print (Prefix => ":", Value => Natural (TM.Sec));
-                  Console.Print_NewLine;
                   TC3 := BSP.Tick_Count;
                end if;
             end loop;

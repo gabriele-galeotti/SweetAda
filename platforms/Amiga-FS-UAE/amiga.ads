@@ -49,7 +49,7 @@ is
    -- THIRD EDITION
    ----------------------------------------------------------------------------
 
-   -- chipset clocks are 1/4 XTAL base frequency
+   -- chipset clock is 1/4 XTAL base frequency
    -- NTSC 28.63636 MHz --> CHIPSET_CLOCK = 28.63636 MHz / 4 = 7.15909 MHz
    -- PAL  28.37516 MHz --> CHIPSET_CLOCK = 28.37516 MHz / 4 = 7.09379 MHz
    CHIPSET_CLOCK_NTSC : constant := CLK_NTSCx2;
@@ -107,27 +107,27 @@ is
    -- CUSTOM
 
    type CUSTOM_Type is record
-      SERDATR : SERDATR_Type with Volatile_Full_Access => True;
-      INTENAR : Unsigned_16  with Volatile_Full_Access => True;
-      INTREQR : Unsigned_16  with Volatile_Full_Access => True;
-      SERDAT  : SERDAT_Type  with Volatile_Full_Access => True;
-      SERPER  : SERPER_Type  with Volatile_Full_Access => True;
-      COP1LCH : Unsigned_32  with Volatile_Full_Access => True;
-      COPJMP1 : Unsigned_16  with Volatile_Full_Access => True;
-      DIWSTRT : Unsigned_16  with Volatile_Full_Access => True;
-      DIWSTOP : Unsigned_16  with Volatile_Full_Access => True;
-      DDFSTRT : Unsigned_16  with Volatile_Full_Access => True;
-      DDFSTOP : Unsigned_16  with Volatile_Full_Access => True;
-      DMACON  : Unsigned_16  with Volatile_Full_Access => True;
-      INTENA  : Unsigned_16  with Volatile_Full_Access => True;
-      INTREQ  : Unsigned_16  with Volatile_Full_Access => True;
-      BPLCON0 : Unsigned_16  with Volatile_Full_Access => True;
-      BPLCON1 : Unsigned_16  with Volatile_Full_Access => True;
-      BPL1MOD : Unsigned_16  with Volatile_Full_Access => True;
-      BPL2MOD : Unsigned_16  with Volatile_Full_Access => True;
-      COLOR00 : Unsigned_16  with Volatile_Full_Access => True;
-      COLOR01 : Unsigned_16  with Volatile_Full_Access => True;
-      COLOR02 : Unsigned_16  with Volatile_Full_Access => True;
+      SERDATR : SERDATR_Type with Volatile => True, Full_Access_Only => True;
+      INTENAR : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      INTREQR : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      SERDAT  : SERDAT_Type  with Volatile => True, Full_Access_Only => True;
+      SERPER  : SERPER_Type  with Volatile => True, Full_Access_Only => True;
+      COP1LCH : Unsigned_32  with Volatile => True, Full_Access_Only => True;
+      COPJMP1 : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      DIWSTRT : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      DIWSTOP : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      DDFSTRT : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      DDFSTOP : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      DMACON  : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      INTENA  : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      INTREQ  : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      BPLCON0 : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      BPLCON1 : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      BPL1MOD : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      BPL2MOD : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      COLOR00 : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      COLOR01 : Unsigned_16  with Volatile => True, Full_Access_Only => True;
+      COLOR02 : Unsigned_16  with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#0186# * 8;
    for CUSTOM_Type use record
@@ -396,22 +396,22 @@ is
    end record;
 
    type CIA_Type is record
-      PRA      : CIA_PRA_Type  with Volatile_Full_Access => True;
-      PRB      : CIA_PRB_Type  with Volatile_Full_Access => True;
-      DDRA     : CIA_DDRA_Type with Volatile_Full_Access => True;
-      DDRB     : CIA_DDRA_Type with Volatile_Full_Access => True;
-      TALO     : Unsigned_8    with Volatile_Full_Access => True;
-      TAHI     : Unsigned_8    with Volatile_Full_Access => True;
-      TBLO     : Unsigned_8    with Volatile_Full_Access => True;
-      TBHI     : Unsigned_8    with Volatile_Full_Access => True;
-      TOD10THS : Unsigned_8    with Volatile_Full_Access => True; -- TOD Counter Low Byte
-      TODSEC   : Unsigned_8    with Volatile_Full_Access => True; -- TOD Counter Mid Byte
-      TODMIN   : Unsigned_8    with Volatile_Full_Access => True; -- TOD Counter High Byte
-      TODHR    : Unsigned_8    with Volatile_Full_Access => True; -- not connected
-      SDR      : Unsigned_8    with Volatile_Full_Access => True; -- Serial Data Register
-      ICR      : Unsigned_8    with Volatile_Full_Access => True;
-      CRA      : CIA_CRA_Type  with Volatile_Full_Access => True;
-      CRB      : Unsigned_8    with Volatile_Full_Access => True;
+      PRA      : CIA_PRA_Type  with Volatile => True, Full_Access_Only => True;
+      PRB      : CIA_PRB_Type  with Volatile => True, Full_Access_Only => True;
+      DDRA     : CIA_DDRA_Type with Volatile => True, Full_Access_Only => True;
+      DDRB     : CIA_DDRA_Type with Volatile => True, Full_Access_Only => True;
+      TALO     : Unsigned_8    with Volatile => True, Full_Access_Only => True;
+      TAHI     : Unsigned_8    with Volatile => True, Full_Access_Only => True;
+      TBLO     : Unsigned_8    with Volatile => True, Full_Access_Only => True;
+      TBHI     : Unsigned_8    with Volatile => True, Full_Access_Only => True;
+      TOD10THS : Unsigned_8    with Volatile => True, Full_Access_Only => True; -- TOD Counter Low Byte
+      TODSEC   : Unsigned_8    with Volatile => True, Full_Access_Only => True; -- TOD Counter Mid Byte
+      TODMIN   : Unsigned_8    with Volatile => True, Full_Access_Only => True; -- TOD Counter High Byte
+      TODHR    : Unsigned_8    with Volatile => True, Full_Access_Only => True; -- not connected
+      SDR      : Unsigned_8    with Volatile => True, Full_Access_Only => True; -- Serial Data Register
+      ICR      : Unsigned_8    with Volatile => True, Full_Access_Only => True;
+      CRA      : CIA_CRA_Type  with Volatile => True, Full_Access_Only => True;
+      CRB      : Unsigned_8    with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#0F01# * 8;
    for CIA_Type use record
@@ -573,7 +573,7 @@ pragma Warnings (On);
    procedure Serialport_Init;
 
    function OpenLibrary
-      (Library_Name : aliased char_array)
+      (Library_Name : char_array)
       return Integer_Address;
 
    procedure CloseLibrary

@@ -22,11 +22,10 @@ with Bits;
 with MMIO;
 with LLutils;
 with Memory_Functions;
-with Amiga;
 with Console;
 
 package body A2065
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -106,7 +105,7 @@ package body A2065
    -- Initialization block
    ----------------------------------------------------------------------------
 
-   Initialization_Block : Initialization_Block_Type
+   Initialization_Block : aliased Initialization_Block_Type
       with Address    => To_Address (A2065_BASEADDRESS + A2065_RAM_OFFSET),
            Volatile   => True,
            Import     => True,
@@ -292,9 +291,8 @@ package body A2065
    ----------------------------------------------------------------------------
    procedure Init
    is
-      RDRA                : Ring_Descriptor_Pointer_Type;
-      TDRA                : Ring_Descriptor_Pointer_Type;
-      Ethernet_Descriptor : Ethernet.Descriptor_Type := Ethernet.DESCRIPTOR_INVALID;
+      RDRA : Ring_Descriptor_Pointer_Type;
+      TDRA : Ring_Descriptor_Pointer_Type;
       function To_U16 is new Ada.Unchecked_Conversion (CSR0_Type, Unsigned_16);
       function To_U16 is new Ada.Unchecked_Conversion (CSR3_Type, Unsigned_16);
       function To_R_RDP is new Ada.Unchecked_Conversion (Unsigned_32, Ring_Descriptor_Pointer_Type);

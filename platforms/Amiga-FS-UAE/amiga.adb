@@ -172,10 +172,10 @@ is
          end if;
       end Y_Increment;
    begin
-      if C = ISO88591.CR then
+      if C = ASCII.CR then
          Cursor.X := 0;
          return;
-      elsif C = ISO88591.LF then
+      elsif C = ASCII.LF then
          Y_Increment;
          return;
       end if;
@@ -370,7 +370,7 @@ is
    -- OpenLibrary
    ----------------------------------------------------------------------------
    function OpenLibrary
-      (Library_Name : aliased char_array)
+      (Library_Name : char_array)
       return Integer_Address
    is
       Library_Address : Integer_Address;
