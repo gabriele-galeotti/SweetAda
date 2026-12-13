@@ -409,6 +409,12 @@ pragma Style_Checks (Off);
    function VBAR_EL3_Read return Unsigned_64 is function MRS_Read is new MRS ("vbar_el3", Unsigned_64); begin return MRS_Read; end VBAR_EL3_Read;
    procedure VBAR_EL3_Write (Value : in Unsigned_64) is procedure MSR_Write is new MSR ("vbar_el3", Unsigned_64); begin MSR_Write (Value); end VBAR_EL3_Write;
 
+   function VTCR_EL2_Read return VTCR_EL2_Type is function MRS_Read is new MRS ("vtcr_el2", VTCR_EL2_Type); begin return MRS_Read; end VTCR_EL2_Read;
+   procedure VTCR_EL2_Write (Value : in VTCR_EL2_Type) is procedure MSR_Write is new MSR ("vtcr_el2", VTCR_EL2_Type); begin MSR_Write (Value); end VTCR_EL2_Write;
+
+   function VTTBR_EL2_Read return VTTBR_EL2_Type is function MRS_Read is new MRS ("vttbr_el2", VTTBR_EL2_Type); begin return MRS_Read; end VTTBR_EL2_Read;
+   procedure VTTBR_EL2_Write (Value : in VTTBR_EL2_Type) is procedure MSR_Write is new MSR ("vttbr_el2", VTTBR_EL2_Type); begin MSR_Write (Value); end VTTBR_EL2_Write;
+
    function CNTFRQ_EL0_Read return CNTFRQ_EL0_Type is function MRS_Read is new MRS ("cntfrq_el0", CNTFRQ_EL0_Type); begin return MRS_Read; end CNTFRQ_EL0_Read;
 
    function CNTP_CTL_EL0_Read return CNTP_CTL_EL0_Type is function MRS_Read is new MRS ("cntp_ctl_el0", CNTP_CTL_EL0_Type); begin return MRS_Read; end CNTP_CTL_EL0_Read;

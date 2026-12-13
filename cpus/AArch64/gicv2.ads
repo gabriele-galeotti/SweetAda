@@ -264,9 +264,9 @@ is
    -- 4.1.2 Distributor register map
 
    type GICD_Type is record
-      GICD_CTLR       : GICD_CTLR_Type                  with Volatile_Full_Access => True;
-      GICD_TYPER      : GICD_TYPER_Type                 with Volatile_Full_Access => True;
-      GICD_IIDR       : GICD_IIDR_Type                  with Volatile_Full_Access => True;
+      GICD_CTLR       : GICD_CTLR_Type                  with Volatile => True, Full_Access_Only => True;
+      GICD_TYPER      : GICD_TYPER_Type                 with Volatile => True, Full_Access_Only => True;
+      GICD_IIDR       : GICD_IIDR_Type                  with Volatile => True, Full_Access_Only => True;
       GICD_IGROUPR    : GICD_IGROUPRn_Type (0 .. 31);
       GICD_ISENABLER  : GICD_ISENABLERn_Type (0 .. 31);
       GICD_ICENABLER  : GICD_ICENABLERn_Type (0 .. 31);
@@ -278,10 +278,10 @@ is
       GICD_ITARGETSR  : GICD_ITARGETSRn_Type (0 .. 7);
       GICD_ICFGR      : GICD_ICFGRn_Type (0 .. 63);
       GICD_NSACR      : GICD_NSACRn_Type (0 .. 63);
-      GICD_SGIR       : GICD_SGIR_Type                  with Volatile_Full_Access => True;
+      GICD_SGIR       : GICD_SGIR_Type                  with Volatile => True, Full_Access_Only => True;
       GICD_CPENDSGIR  : GICD_CPENDSGIRn_Type (0 .. 1);
       GICD_SPENDSGIR  : GICD_SPENDSGIRn_Type (0 .. 1);
-      GICD_ICPIDR2    : GICD_ICPIDR2_Type               with Volatile_Full_Access => True;
+      GICD_ICPIDR2    : GICD_ICPIDR2_Type               with Volatile => True, Full_Access_Only => True;
       Unused          : Pad_Bytes_20;
    end record
       with Object_Size => 16#1000# * 8;
@@ -497,27 +497,27 @@ is
    -- 4.1.3 CPU interface register map
 
    type GICC_Type is record
-      GICC_CTLR   : GICC_CTLR_Type   with Volatile_Full_Access => True;
-      GICC_PMR    : GICC_PMR_Type    with Volatile_Full_Access => True;
-      GICC_BPR    : GICC_BPR_Type    with Volatile_Full_Access => True;
-      GICC_IAR    : GICC_IAR_Type    with Volatile_Full_Access => True;
-      GICC_EOIR   : GICC_EOIR_Type   with Volatile_Full_Access => True;
-      GICC_RPR    : GICC_RPR_Type    with Volatile_Full_Access => True;
-      GICC_HPPIR  : GICC_HPPIR_Type  with Volatile_Full_Access => True;
-      GICC_ABPR   : GICC_ABPR_Type   with Volatile_Full_Access => True;
-      GICC_AIAR   : GICC_AIAR_Type   with Volatile_Full_Access => True;
-      GICC_AEOIR  : GICC_AEOIR_Type  with Volatile_Full_Access => True;
-      GICC_AHPPIR : GICC_AHPPIR_Type with Volatile_Full_Access => True;
-      GICC_APR0   : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_APR1   : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_APR2   : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_APR3   : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_NSAPR0 : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_NSAPR1 : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_NSAPR2 : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_NSAPR3 : Unsigned_32      with Volatile_Full_Access => True;
-      GICC_IIDR   : GICC_IIDR_Type   with Volatile_Full_Access => True;
-      GICC_DIR    : GICC_DIR_Type    with Volatile_Full_Access => True;
+      GICC_CTLR   : GICC_CTLR_Type   with Volatile => True, Full_Access_Only => True;
+      GICC_PMR    : GICC_PMR_Type    with Volatile => True, Full_Access_Only => True;
+      GICC_BPR    : GICC_BPR_Type    with Volatile => True, Full_Access_Only => True;
+      GICC_IAR    : GICC_IAR_Type    with Volatile => True, Full_Access_Only => True;
+      GICC_EOIR   : GICC_EOIR_Type   with Volatile => True, Full_Access_Only => True;
+      GICC_RPR    : GICC_RPR_Type    with Volatile => True, Full_Access_Only => True;
+      GICC_HPPIR  : GICC_HPPIR_Type  with Volatile => True, Full_Access_Only => True;
+      GICC_ABPR   : GICC_ABPR_Type   with Volatile => True, Full_Access_Only => True;
+      GICC_AIAR   : GICC_AIAR_Type   with Volatile => True, Full_Access_Only => True;
+      GICC_AEOIR  : GICC_AEOIR_Type  with Volatile => True, Full_Access_Only => True;
+      GICC_AHPPIR : GICC_AHPPIR_Type with Volatile => True, Full_Access_Only => True;
+      GICC_APR0   : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_APR1   : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_APR2   : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_APR3   : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_NSAPR0 : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_NSAPR1 : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_NSAPR2 : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_NSAPR3 : Unsigned_32      with Volatile => True, Full_Access_Only => True;
+      GICC_IIDR   : GICC_IIDR_Type   with Volatile => True, Full_Access_Only => True;
+      GICC_DIR    : GICC_DIR_Type    with Volatile => True, Full_Access_Only => True;
    end record
       with Object_Size => 16#1004# * 8;
    for GICC_Type use record

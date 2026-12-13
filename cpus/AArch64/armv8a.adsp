@@ -3393,8 +3393,102 @@ is
    -- D19.2.162 VPIDR_EL2, Virtualization Processor ID Register
    -- D19.2.163 VSTCR_EL2, Virtualization Secure Translation Control Register
    -- D19.2.164 VSTTBR_EL2, Virtualization Secure Translation Table Base Register
+
    -- D19.2.165 VTCR_EL2, Virtualization Translation Control Register
+
+   -- IRGN_* already defined at D19.2.139
+   -- ORGN_* already defined at D19.2.139
+   -- SH_* already defined at D19.2.139
+   -- TG_* already defined at D19.2.139
+   -- PS_* already defined at D19.2.139
+
+   VS_8  : constant := 0; -- 8-bit VMID.
+   VS_16 : constant := 1; -- 16-bit VMID.
+
+   type VTCR_EL2_Type is record
+      T0SZ      : Bits_6  := 0;          -- The size offset of the memory region addressed by VTTBR0_EL2.
+      SL0       : Bits_2  := 0;          -- Starting level of the stage 2 translation lookup, controlled by VTCR_EL2.
+      IRGN0     : Bits_2  := IRGN_NM;    -- Inner cacheability attribute for memory associated with translation table walks using VTTBR_EL2 or VSTTBR_EL2.
+      ORGN0     : Bits_2  := ORGN_NM;    -- Outer cacheability attribute for memory associated with translation table walks using VTTBR_EL2 or VSTTBR_EL2.
+      SH0       : Bits_2  := SH_NOSHARE; -- Shareability attribute for memory associated with translation table walks using VTTBR_EL2 or VSTTBR_EL2.
+      TG0       : Bits_2  := TG_4;       -- Granule size for the VTTBR_EL2.
+      PS        : Bits_3  := PS_GB4;     -- Physical address Size for the second stage of translation.
+      VS        : Bits_1  := VS_8;       -- VMID Size.
+      Reserved1 : Bits_1  := 0;
+      HA        : Boolean := False;      -- Hardware Access flag update in stage 2 translations when EL2 is enabled in the current Security state.
+      HD        : Boolean := False;      -- Hardware management of dirty state in stage 2 translations when EL2 is enabled in the current Security state.
+      Reserved2 : Bits_2  := 0;
+      HWU59     : Boolean := False;      -- Hardware Use.
+      HWU60     : Boolean := False;      -- Hardware Use.
+      HWU61     : Boolean := False;      -- Hardware Use.
+      HWU62     : Boolean := False;      -- Hardware Use.
+      NSW       : Boolean := False;      -- Non-secure stage 2 translation table address space for the Secure EL1&0 translation regime.
+      NSA       : Boolean := False;      -- Non-secure stage 2 translation output address space for the Secure EL1&0 translation regime.
+      Reserved3 : Bits_1  := 0;
+      DS        : Boolean := False;      -- This field affects whether a 52-bit output address can be described by the translation tables of the 4KB or 16KB translation granules.
+      SL2       : Bits_1  := 0;          -- Starting level of the stage 2 translation lookup controlled by VTCR_EL2.
+      Reserved4 : Bits_30 := 0;
+   end record
+      with Bit_Order => Low_Order_First,
+           Size      => 64;
+   for VTCR_EL2_Type use record
+      T0SZ      at 0 range  0 ..  5;
+      SL0       at 0 range  6 ..  7;
+      IRGN0     at 0 range  8 ..  9;
+      ORGN0     at 0 range 10 .. 11;
+      SH0       at 0 range 12 .. 13;
+      TG0       at 0 range 14 .. 15;
+      PS        at 0 range 16 .. 18;
+      VS        at 0 range 19 .. 19;
+      Reserved1 at 0 range 20 .. 20;
+      HA        at 0 range 21 .. 21;
+      HD        at 0 range 22 .. 22;
+      Reserved2 at 0 range 23 .. 24;
+      HWU59     at 0 range 25 .. 25;
+      HWU60     at 0 range 26 .. 26;
+      HWU61     at 0 range 27 .. 27;
+      HWU62     at 0 range 28 .. 28;
+      NSW       at 0 range 29 .. 29;
+      NSA       at 0 range 30 .. 30;
+      Reserved3 at 0 range 31 .. 31;
+      DS        at 0 range 32 .. 32;
+      SL2       at 0 range 33 .. 33;
+      Reserved4 at 0 range 34 .. 63;
+   end record;
+
+   function VTCR_EL2_Read
+      return VTCR_EL2_Type
+      with Inline => True;
+
+   procedure VTCR_EL2_Write
+      (Value : in VTCR_EL2_Type)
+      with Inline => True;
+
    -- D19.2.166 VTTBR_EL2, Virtualization Translation Table Base Register
+
+   -- CnP_* already defined at D19.2.152
+
+   type VTTBR_EL2_Type is record
+      CnP   : Bits_1;  -- Common not Private.
+      BADDR : Bits_47; -- Translation table base address, A[47:x] or A[51:x], bits[47:1].
+      VMID  : Bits_16; -- The VMID for the translation table.
+   end record
+      with Bit_Order => Low_Order_First,
+           Size      => 64;
+   for VTTBR_EL2_Type use record
+      CnP   at 0 range  0 ..  0;
+      BADDR at 0 range  1 .. 47;
+      VMID  at 0 range 48 .. 63;
+   end record;
+
+   function VTTBR_EL2_Read
+      return VTTBR_EL2_Type
+      with Inline => True;
+
+   procedure VTTBR_EL2_Write
+      (Value : in VTTBR_EL2_Type)
+      with Inline => True;
+
    -- D19.2.167 ZCR_EL1, SVE Control Register (EL1)
    -- D19.2.168 ZCR_EL2, SVE Control Register (EL2)
    -- D19.2.169 ZCR_EL3, SVE Control Register (EL3)
