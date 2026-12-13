@@ -5,7 +5,7 @@ with DE10Lite;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -30,7 +30,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -- GPIO test ------------------------------------------------------------
       if True then
