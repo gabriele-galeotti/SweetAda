@@ -23,5 +23,10 @@
 # error "__riscv_xlen: value not recognized"
 #endif
 
+#define mstatus_MPP_U 0
+#define mstatus_MPP_S (0x1 << 11)
+#define mstatus_MPP_R (0x2 << 11)
+#define mstatus_MPP_M (0x3 << 11)
+
 #endif /* _RISCV_H */
 
