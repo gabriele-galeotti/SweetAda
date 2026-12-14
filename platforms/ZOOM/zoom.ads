@@ -96,9 +96,10 @@ is
            Unchecked_Union => True;
 
    LATCH_U7 : aliased LATCH_U7_Type
-      with Address              => System'To_Address (16#1008_0000#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (16#1008_0000#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
 end ZOOM;
