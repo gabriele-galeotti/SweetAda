@@ -263,40 +263,46 @@ is
       end record;
 
       hfrosccfg : aliased hfrosccfg_Type
-         with Address              => System'To_Address (PRCI_BASEADDRESS + 16#00#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PRCI_BASEADDRESS + 16#00#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       hfxosccfg : aliased hfxosccfg_Type
-         with Address              => System'To_Address (PRCI_BASEADDRESS + 16#04#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PRCI_BASEADDRESS + 16#04#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       pllcfg : aliased pllcfg_Type
-         with Address              => System'To_Address (PRCI_BASEADDRESS + 16#08#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PRCI_BASEADDRESS + 16#08#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       plloutdiv : aliased plloutdiv_Type
-         with Address              => System'To_Address (PRCI_BASEADDRESS + 16#0C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PRCI_BASEADDRESS + 16#0C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       lfrosccfg : aliased lfrosccfg_Type
-         with Address              => System'To_Address (PRCI_BASEADDRESS + 16#70#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PRCI_BASEADDRESS + 16#70#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       lfclkmux : aliased lfclkmux_Type
-         with Address              => System'To_Address (PRCI_BASEADDRESS + 16#7C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PRCI_BASEADDRESS + 16#7C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
    end PRCI;
 
@@ -323,10 +329,11 @@ is
       msip_ADDRESS : constant := 16#0200_0000#;
 
       msip : aliased msip_Type
-         with Address              => System'To_Address (msip_ADDRESS),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (msip_ADDRESS),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- 9.3 Timer Registers
 
@@ -415,9 +422,10 @@ is
          Priority : Bits_3;       -- Sets the priority for a given global interrupt.
          Reserved : Bits_29 := 0;
       end record
-         with Bit_Order            => Low_Order_First,
-              Object_Size          => 32,
-              Volatile_Full_Access => True;
+         with Bit_Order        => Low_Order_First,
+              Object_Size      => 32,
+              Volatile         => True,
+              Full_Access_Only => True;
       for priority_Type use record
          Priority at 0 range 0 ..  2;
          Reserved at 0 range 3 .. 31;
@@ -471,19 +479,21 @@ is
       end record;
 
       threshold : aliased threshold_Type
-         with Address              => System'To_Address (PLIC_BASEADDRESS + 16#0020_0000#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PLIC_BASEADDRESS + 16#0020_0000#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- 10.7 Interrupt Claim Process
       -- 10.8 Interrupt Completion
 
       claim : aliased Unsigned_32
-         with Address              => System'To_Address (PLIC_BASEADDRESS + 16#0020_0004#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (PLIC_BASEADDRESS + 16#0020_0004#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
    end PLIC;
 
@@ -527,33 +537,33 @@ is
       -- 12.1 Memory Map
 
       -- Programmed-I/O lock register
-      lock   : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#00#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      lock   : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#00#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device output-enable signal
-      ck     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#04#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      ck     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#04#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device output-enable signal
-      oe     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#08#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      oe     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#08#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device chip-select signal
-      sel    : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#0C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      sel    : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#0C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device write-enable signal
-      we     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#10#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      we     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#10#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device mode register
-      mr     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#14#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      mr     : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#14#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP read-voltage regulator control
-      mrr    : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#18#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      mrr    : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#18#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP write-voltage charge pump control
-      mpp    : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#1C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      mpp    : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#1C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP read-voltage enable
-      vrren  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#20#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      vrren  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#20#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP write-voltage enable
-      vppen  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#24#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      vppen  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#24#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device address
-      otp_a  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#28#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      otp_a  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#28#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device data input
-      otp_d  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#2C#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      otp_d  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#2C#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP device data output
-      otp_q  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#30#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      otp_q  : aliased Unsigned_32 with Address => System'To_Address (OTP_BASEADDRESS + 16#30#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
       -- OTP read sequencer control
-      rsctrl : aliased rsctrl_Type with Address => System'To_Address (OTP_BASEADDRESS + 16#34#), Volatile_Full_Access => True, Import => True, Convention => Ada;
+      rsctrl : aliased rsctrl_Type with Address => System'To_Address (OTP_BASEADDRESS + 16#34#), Volatile => True, Full_Access_Only => True, Import => True, Convention => Ada;
 
    end OTP;
 
@@ -569,7 +579,8 @@ is
       -- 13.9 Backup Registers
 
       type backup_Type is new Bits_32
-         with Volatile_Full_Access => True;
+         with Volatile         => True,
+              Full_Access_Only => True;
 
       backup : aliased array (0 .. 15) of backup_Type
          with Address    => System'To_Address (AON.AON_BASEADDRESS + 16#80#),
@@ -649,40 +660,46 @@ is
       end record;
 
       wdogcfg : aliased wdogcfg_Type
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#00#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#00#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       wdogcount : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#08#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#08#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       wdogs : aliased Unsigned_16
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#10#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#10#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       wdogfeed : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#18#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#18#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       wdogkey : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#1C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#1C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       wdogcmp0 : aliased wdogcmp_Type
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#20#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#20#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
    end WDT;
 
@@ -698,10 +715,11 @@ is
       pmukey_Value : constant := 16#0051_F15E#;
 
       pmukey : aliased Bits_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#14C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#14C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- 15.4 PMU Program
 
@@ -714,9 +732,10 @@ is
          isolate      : Boolean;      -- Isolate MOFF-to-AON Power Domains
          Reserved     : Bits_23 := 0;
       end record
-         with Bit_Order            => Low_Order_First,
-              Object_Size          => 32,
-              Volatile_Full_Access => True;
+         with Bit_Order        => Low_Order_First,
+              Object_Size      => 32,
+              Volatile         => True,
+              Full_Access_Only => True;
       for pmu_sleep_wakeup_iX_Type use record
          delaym       at 0 range 0 ..  3;
          pmu_out_0_en at 0 range 4 ..  4;
@@ -742,10 +761,11 @@ is
       -- 15.5 Initiate Sleep Sequence Register (pmusleep)
 
       pmusleep : aliased Bits_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#148#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#148#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- 15.7 PMU Interrupt Enables (pmuie) and Wakeup Cause (pmucause)
 
@@ -765,10 +785,11 @@ is
       end record;
 
       pmuie : aliased pmuie_Type
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#140#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#140#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       type pmucause_Type is record
          reset     : Boolean; -- Reset
@@ -794,10 +815,11 @@ is
       end record;
 
       pmucause : aliased pmucause_Type
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#144#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#144#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
    end PMU;
 
@@ -845,34 +867,39 @@ is
       end record;
 
       rtccfg : aliased rtccfg_Type
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#40#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#40#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       rtccountlo : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#48#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#48#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       rtccounthi : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#4C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#4C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       rtcs : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#50#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#50#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       rtccmp0 : aliased Unsigned_32
-         with Address              => System'To_Address (AON.AON_BASEADDRESS + 16#60#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (AON.AON_BASEADDRESS + 16#60#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
    end RTC;
 
@@ -887,136 +914,155 @@ is
 
       -- Pin value
       input_val : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#00#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#00#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Pin input enable
       input_en : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#04#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#04#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Pin output enable
       output_en : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#08#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#08#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Output value
       output_val : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#0C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#0C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Internal pull-up enable
       pue : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#10#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#10#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Pin drive strength
       ds : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#14#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#14#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Rise interrupt enable
       rise_ie : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#18#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#18#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Rise interrupt pending
       rise_ip : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#1C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#1C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Fall interrupt enable
       fall_ie : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#20#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#20#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Fall interrupt pending
       fall_ip : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#24#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#24#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- High interrupt enable
       high_ie : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#28#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#28#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- High interrupt pending
       high_ip : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#2C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#2C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Low interrupt enable
       low_ie : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#30#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#30#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Low interrupt pending
       low_ip : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#34#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#34#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- I/O function enable
       iof_en : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#38#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#38#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- I/O function select
       iof_sel : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#3C#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#3C#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Output XOR (invert)
       out_xor : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#40#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#40#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Pass-through active-high interrupt enable
       passthru_high_ie : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#44#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#44#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
       -- Pass-through active-low interrupt enable
       passthru_low_ie : aliased Bitmap_32
-         with Address              => System'To_Address (GPIO_BASEADDRESS + 16#48#),
-              Volatile_Full_Access => True,
-              Import               => True,
-              Convention           => Ada;
+         with Address          => System'To_Address (GPIO_BASEADDRESS + 16#48#),
+              Volatile         => True,
+              Full_Access_Only => True,
+              Import           => True,
+              Convention       => Ada;
 
    end GPIO;
 
@@ -1143,13 +1189,13 @@ is
       -- 18.3 Memory Map
 
       type UART_Type is record
-         txdata : txdata_Type with Volatile_Full_Access => True;
-         rxdata : rxdata_Type with Volatile_Full_Access => True;
-         txctrl : txctrl_Type with Volatile_Full_Access => True;
-         rxctrl : rxctrl_Type with Volatile_Full_Access => True;
-         ie     : ie_Type     with Volatile_Full_Access => True;
-         ip     : ip_Type     with Volatile_Full_Access => True;
-         div    : div_Type    with Volatile_Full_Access => True;
+         txdata : txdata_Type with Volatile => True, Full_Access_Only => True;
+         rxdata : rxdata_Type with Volatile => True, Full_Access_Only => True;
+         txctrl : txctrl_Type with Volatile => True, Full_Access_Only => True;
+         rxctrl : rxctrl_Type with Volatile => True, Full_Access_Only => True;
+         ie     : ie_Type     with Volatile => True, Full_Access_Only => True;
+         ip     : ip_Type     with Volatile => True, Full_Access_Only => True;
+         div    : div_Type    with Volatile => True, Full_Access_Only => True;
       end record
          with Object_Size => 7 * 32;
       for UART_Type use record
@@ -1442,22 +1488,22 @@ is
       -- 19.3 Memory Map
 
       type SPI_Type is record
-         sckdiv  : sckdiv_Type  with Volatile_Full_Access => True;
-         sckmode : sckmode_Type with Volatile_Full_Access => True;
-         csid    : Unsigned_32  with Volatile_Full_Access => True;
-         csdef   : Unsigned_32  with Volatile_Full_Access => True;
-         csmode  : csmode_Type  with Volatile_Full_Access => True;
-         delay0  : delay0_Type  with Volatile_Full_Access => True;
-         delay1  : delay1_Type  with Volatile_Full_Access => True;
-         fmt     : fmt_Type     with Volatile_Full_Access => True;
-         txdata  : txdata_Type  with Volatile_Full_Access => True;
-         rxdata  : rxdata_Type  with Volatile_Full_Access => True;
-         txmark  : txmark_Type  with Volatile_Full_Access => True;
-         rxmark  : rxmark_Type  with Volatile_Full_Access => True;
-         fctrl   : fctrl_Type   with Volatile_Full_Access => True;
-         ffmt    : ffmt_Type    with Volatile_Full_Access => True;
-         ie      : ie_Type      with Volatile_Full_Access => True;
-         ip      : ip_Type      with Volatile_Full_Access => True;
+         sckdiv  : sckdiv_Type  with Volatile => True, Full_Access_Only => True;
+         sckmode : sckmode_Type with Volatile => True, Full_Access_Only => True;
+         csid    : Unsigned_32  with Volatile => True, Full_Access_Only => True;
+         csdef   : Unsigned_32  with Volatile => True, Full_Access_Only => True;
+         csmode  : csmode_Type  with Volatile => True, Full_Access_Only => True;
+         delay0  : delay0_Type  with Volatile => True, Full_Access_Only => True;
+         delay1  : delay1_Type  with Volatile => True, Full_Access_Only => True;
+         fmt     : fmt_Type     with Volatile => True, Full_Access_Only => True;
+         txdata  : txdata_Type  with Volatile => True, Full_Access_Only => True;
+         rxdata  : rxdata_Type  with Volatile => True, Full_Access_Only => True;
+         txmark  : txmark_Type  with Volatile => True, Full_Access_Only => True;
+         rxmark  : rxmark_Type  with Volatile => True, Full_Access_Only => True;
+         fctrl   : fctrl_Type   with Volatile => True, Full_Access_Only => True;
+         ffmt    : ffmt_Type    with Volatile => True, Full_Access_Only => True;
+         ie      : ie_Type      with Volatile => True, Full_Access_Only => True;
+         ip      : ip_Type      with Volatile => True, Full_Access_Only => True;
       end record
          with Object_Size => 16#78# * 8;
       for SPI_Type use record
@@ -1644,18 +1690,18 @@ is
       -- 20.3 PWM Memory Map
 
       type pwm_cmpwidth8_Type is record
-         pwmcfg    : pwmcfg_Type    with Volatile_Full_Access => True;
+         pwmcfg    : pwmcfg_Type    with Volatile => True, Full_Access_Only => True;
          Reserved1 : Bits_32;
-         pwmcount  : pwmcount8_Type with Volatile_Full_Access => True;
+         pwmcount  : pwmcount8_Type with Volatile => True, Full_Access_Only => True;
          Reserved2 : Bits_32;
-         pwms      : pwms8_Type     with Volatile_Full_Access => True;
+         pwms      : pwms8_Type     with Volatile => True, Full_Access_Only => True;
          Reserved3 : Bits_32;
          Reserved4 : Bits_32;
          Reserved5 : Bits_32;
-         pwmcmp0   : pwmcmp8_Type   with Volatile_Full_Access => True;
-         pwmcmp1   : pwmcmp8_Type   with Volatile_Full_Access => True;
-         pwmcmp2   : pwmcmp8_Type   with Volatile_Full_Access => True;
-         pwmcmp3   : pwmcmp8_Type   with Volatile_Full_Access => True;
+         pwmcmp0   : pwmcmp8_Type   with Volatile => True, Full_Access_Only => True;
+         pwmcmp1   : pwmcmp8_Type   with Volatile => True, Full_Access_Only => True;
+         pwmcmp2   : pwmcmp8_Type   with Volatile => True, Full_Access_Only => True;
+         pwmcmp3   : pwmcmp8_Type   with Volatile => True, Full_Access_Only => True;
       end record
          with Object_Size => 16#30# * 8;
       for pwm_cmpwidth8_Type use record
@@ -1680,18 +1726,18 @@ is
               Convention => Ada;
 
       type pwm_cmpwidth16_Type is record
-         pwmcfg    : pwmcfg_Type     with Volatile_Full_Access => True;
+         pwmcfg    : pwmcfg_Type     with Volatile => True, Full_Access_Only => True;
          Reserved1 : Bits_32;
-         pwmcount  : pwmcount16_Type with Volatile_Full_Access => True;
+         pwmcount  : pwmcount16_Type with Volatile => True, Full_Access_Only => True;
          Reserved2 : Bits_32;
-         pwms      : pwms16_Type     with Volatile_Full_Access => True;
+         pwms      : pwms16_Type     with Volatile => True, Full_Access_Only => True;
          Reserved3 : Bits_32;
          Reserved4 : Bits_32;
          Reserved5 : Bits_32;
-         pwmcmp0   : pwmcmp16_Type   with Volatile_Full_Access => True;
-         pwmcmp1   : pwmcmp16_Type   with Volatile_Full_Access => True;
-         pwmcmp2   : pwmcmp16_Type   with Volatile_Full_Access => True;
-         pwmcmp3   : pwmcmp16_Type   with Volatile_Full_Access => True;
+         pwmcmp0   : pwmcmp16_Type   with Volatile => True, Full_Access_Only => True;
+         pwmcmp1   : pwmcmp16_Type   with Volatile => True, Full_Access_Only => True;
+         pwmcmp2   : pwmcmp16_Type   with Volatile => True, Full_Access_Only => True;
+         pwmcmp3   : pwmcmp16_Type   with Volatile => True, Full_Access_Only => True;
       end record
          with Object_Size => 16#30# * 8;
       for pwm_cmpwidth16_Type use record
