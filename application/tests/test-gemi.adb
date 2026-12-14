@@ -1,20 +1,14 @@
 
-with System;
-with System.Storage_Elements;
 with Interfaces;
-with Bits;
-with MMIO;
-with UART16x50;
 with uPD4991A;
 with CPU;
-with SH;
 with GEMI;
 with Time;
 with BSP;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -24,10 +18,7 @@ package body Application
    --                                                                        --
    --========================================================================--
 
-   use System;
-   use System.Storage_Elements;
    use Interfaces;
-   use Bits;
    use GEMI;
 
    --========================================================================--
@@ -42,7 +33,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then
@@ -66,12 +57,12 @@ package body Application
                end if;
                -- UART16x50.TX (BSP.UART_Descriptor, To_U8 ('.'));
                uPD4991A.Time_Read (BSP.RTC_Descriptor, TM);
-               Console.Print (Prefix => "",  Value => TM.Year + 1_900);
-               Console.Print (Prefix => "-", Value => TM.Mon + 1);
-               Console.Print (Prefix => "-", Value => TM.MDay);
-               Console.Print (Prefix => " ", Value => TM.Hour);
-               Console.Print (Prefix => ":", Value => TM.Min);
-               Console.Print (Prefix => ":", Value => TM.Sec);
+               Console.Print (Prefix => "",  Value => Natural (TM.Year) + 1_900);
+               Console.Print (Prefix => "-", Value => Natural (TM.Mon) + 1);
+               Console.Print (Prefix => "-", Value => Natural (TM.MDay));
+               Console.Print (Prefix => " ", Value => Natural (TM.Hour));
+               Console.Print (Prefix => ":", Value => Natural (TM.Min));
+               Console.Print (Prefix => ":", Value => Natural (TM.Sec));
                Console.Print_NewLine;
                Console.Print (BSP.Tick_Count, NL => True);
                for Delay_Loop_Count in 1 .. 300_000 loop CPU.NOP; end loop;

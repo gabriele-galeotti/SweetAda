@@ -28,7 +28,7 @@ with Console;
 with Time;
 
 package body BSP
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -68,7 +68,7 @@ package body BSP
    procedure GEMI_Last_Chance_Handler
       (Source_Location : in Address;
        Line            : in Integer)
-      is
+   is
       pragma Unreferenced (Source_Location);
       pragma Unreferenced (Line);
       Delay_Count : constant := 30_000;
@@ -86,7 +86,7 @@ package body BSP
    -- Tclk_Init
    ----------------------------------------------------------------------------
    procedure Tclk_Init
-      is
+   is
    begin
       -- use ITU Channel 2, up-counter, compare with GRA
       TMDR := (@ with delta
@@ -114,7 +114,7 @@ package body BSP
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       -- wait for transmitter available
       loop exit when SCI1.SSR.TDRE; end loop;
@@ -137,7 +137,7 @@ package body BSP
    -- Setup
    ----------------------------------------------------------------------------
    procedure Setup
-      is
+   is
       SCI1_BaudRate : constant := Baud_Rate_Type'Enum_Rep (BR_9600);
    begin
       -------------------------------------------------------------------------
@@ -211,20 +211,17 @@ package body BSP
          Write_8       => MMIO.Write'Access
          );
       uPD4991A.Init (RTC_Descriptor);
-      uPD4991A.Time_Set (
-         RTC_Descriptor,
-         Time.TM_Time'(
-            Sec   => 0,
-            Min   => 0,
-            Hour  => 0,
-            MDay  => 1,
-            Mon   => 0,
-            Year  => 126,
-            WDay  => 0,
-            YDay  => 0,
-            IsDST => 0
-            )
-         );
+      uPD4991A.Time_Set (RTC_Descriptor, Time.TM_Time'(
+         Sec   => 0,
+         Min   => 0,
+         Hour  => 0,
+         MDay  => 1,
+         Mon   => 0,
+         Year  => 126,
+         WDay  => 0,
+         YDay  => 0,
+         IsDST => 0
+         ));
       -------------------------------------------------------------------------
       SH.Irq_Enable;
       -------------------------------------------------------------------------

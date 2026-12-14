@@ -45,6 +45,7 @@ is
 
    function LEDPORT_In
       return Unsigned_8;
+
    procedure LEDPORT_Out
       (Value : in Unsigned_8);
 

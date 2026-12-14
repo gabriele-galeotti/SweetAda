@@ -22,7 +22,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -63,7 +63,7 @@ package body Exceptions
       (Code : in Unsigned_32;
        PC   : in Unsigned_32;
        SR   : in Unsigned_32)
-      is
+   is
    begin
       case Code is
          when 4      => Console.Print ("General illegal instruction", NL => True);
@@ -84,7 +84,7 @@ package body Exceptions
    -- IRQ_Timer_Process
    ----------------------------------------------------------------------------
    procedure IRQ_Timer_Process
-      is
+   is
    begin
       TSR2.IMFA := False;
       BSP.Tick_Count := @ + 1;
@@ -97,7 +97,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
    begin
       IPRD.ITU2 := 2; -- priority level
    end Init;
