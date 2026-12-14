@@ -57,7 +57,7 @@ is
 
    procedure Console_Putchar
       (C : in Character)
-      is
+   is
    begin
       -- Z8530.TX (SCC_Descriptor1, Z8530.CHANNELB, To_U8 (C)); -- SCC0 serial port "2"
       Z8530.TX (SCC_Descriptor2, Z8530.CHANNELB, To_U8 (C)); -- SCC1 serial port "3"
@@ -65,7 +65,7 @@ is
 
    procedure Console_Getchar
       (C : out Character)
-      is
+   is
       Data : Unsigned_8;
    begin
       -- Z8530.RX (SCC_Descriptor1, Z8530.CHANNELB, Data); -- SCC0 serial port "2"
