@@ -49,8 +49,8 @@ is
       Class    : Natural range 0 .. 15; -- Task-Priority Class
       Reserved : Bits_24 := 0;
    end record
-      with Bit_Order => Low_Order_First,
-           Size      => 32;
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 32;
    for TPR_Type use record
       SubClass at 0 range 0 ..  3;
       Class    at 0 range 4 ..  7;
@@ -67,8 +67,8 @@ is
       EOIBS     : Boolean;      -- EOI-Broadcast Suppression
       Reserved2 : Bits_19 := 0;
    end record
-      with Bit_Order => Low_Order_First,
-           Size      => 32;
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 32;
    for SVR_Type use record
       VECTOR    at 0 range  0 ..  7;
       ENABLE    at 0 range  8 ..  8;
@@ -106,8 +106,8 @@ is
       Mask      : Boolean;      -- Mask
       Reserved2 : Bits_15 := 0;
    end record
-      with Bit_Order => Low_Order_First,
-           Size      => 32;
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 32;
    for LVT_Type use record
       VECTOR    at 0 range  0 ..  7;
       DM        at 0 range  8 .. 10;
@@ -134,8 +134,8 @@ is
       Destination_Shorthand : Bits_2;     -- Indicates whether a shorthand notation is used to specify the destination of ...
       Reserved3             : Bits_12;
    end record
-      with Bit_Order => Low_Order_First,
-           Size      => 32;
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 32;
    for ICR_LOW_Type use record
       Vector                at 0 range  0 ..  7;
       Delivery_Mode         at 0 range  8 .. 10;
@@ -153,8 +153,8 @@ is
       Reserved          : Bits_24;
       Destination_Field : Unsigned_8; -- Specifies the target processor or processors.
    end record
-      with Bit_Order => Low_Order_First,
-           Size      => 32;
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 32;
    for ICR_HIGH_Type use record
       Reserved          at 0 range  0 .. 23;
       Destination_Field at 0 range 24 .. 31;
@@ -164,8 +164,8 @@ is
       ICR_LOW  : ICR_LOW_Type;
       ICR_HIGH : ICR_HIGH_Type;
    end record
-      with Bit_Order => Low_Order_First,
-           Size      => 64;
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 64;
    for ICR_Type use record
       ICR_LOW  at 0 range 0 .. 31;
       ICR_HIGH at 4 range 0 .. 31;
@@ -174,11 +174,12 @@ is
    -- LAPIC
 
    type LAPIC_Type is record
-      TPR   : TPR_Type with Volatile_Full_Access => True; -- Task Priority Register
-      SVR   : SVR_Type with Volatile_Full_Access => True; -- Spurious Interrupt Vector Register
-      LINT0 : LVT_Type with Volatile_Full_Access => True; -- LINT0
-      LINT1 : LVT_Type with Volatile_Full_Access => True; -- LINT1
-   end record;
+      TPR   : TPR_Type with Volatile => True, Full_Access_Only => True; -- Task Priority Register
+      SVR   : SVR_Type with Volatile => True, Full_Access_Only => True; -- Spurious Interrupt Vector Register
+      LINT0 : LVT_Type with Volatile => True, Full_Access_Only => True; -- LINT0
+      LINT1 : LVT_Type with Volatile => True, Full_Access_Only => True; -- LINT1
+   end record
+      with Object_Size => 16#364# * 8;
    for LAPIC_Type use record
       TPR   at 16#080# range 0 .. 31;
       SVR   at 16#0F0# range 0 .. 31;
@@ -189,7 +190,7 @@ is
    LAPIC_BASEADDRESS : constant := 16#FEE0_0000#;
 
    LAPIC : aliased LAPIC_Type
-      with Address    => To_Address (LAPIC_BASEADDRESS),
+      with Address    => System'To_Address (LAPIC_BASEADDRESS),
            Volatile   => True,
            Import     => True,
            Convention => Ada;
