@@ -23,7 +23,7 @@ with BSP;
 with Console;
 
 package body Exceptions
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -48,7 +48,7 @@ package body Exceptions
    -- Exception_Fatal
    ----------------------------------------------------------------------------
    procedure Exception_Fatal (Identifier : in Unsigned_32)
-      is
+   is
    begin
       Abort_Library.System_Abort;
    end Exception_Fatal;
@@ -57,7 +57,7 @@ package body Exceptions
    -- Exception_Process
    ----------------------------------------------------------------------------
    procedure Exception_Process (Identifier : in Unsigned_32)
-      is
+   is
    begin
       if    Identifier = PIT_IRQ_ID then
          PPC405.TSR_Write (PPC405.TSR_PIS);
@@ -84,7 +84,7 @@ package body Exceptions
    -- Init
    ----------------------------------------------------------------------------
    procedure Init
-      is
+   is
    begin
       Asm (
            Template => ""                                        & CRLF &
