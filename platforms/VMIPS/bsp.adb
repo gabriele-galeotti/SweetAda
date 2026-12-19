@@ -107,6 +107,7 @@ is
          end case;
       end;
       -------------------------------------------------------------------------
+      Tick_Count := 0;
       R3000.CP0_SR_Write ((R3000.CP0_SR_Read with delta IM7 => True)); -- High-Resolution Clock
       pragma Warnings (Off, "volatile actual passed by copy");
       declare

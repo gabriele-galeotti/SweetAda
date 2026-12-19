@@ -97,15 +97,15 @@ is
    ----------------------------------------------------------------------------
 
    type SPIMCONSOLE_Type is record
-      KEYBOARD1_CONTROL : Device_Control_Type with Volatile_Full_Access => True;
-      KEYBOARD1_DATA    : Device_Data_Type    with Volatile_Full_Access => True;
-      DISPLAY1_CONTROL  : Device_Control_Type with Volatile_Full_Access => True;
-      DISPLAY1_DATA     : Device_Data_Type    with Volatile_Full_Access => True;
-      KEYBOARD2_CONTROL : Device_Control_Type with Volatile_Full_Access => True;
-      KEYBOARD2_DATA    : Device_Data_Type    with Volatile_Full_Access => True;
-      DISPLAY2_CONTROL  : Device_Control_Type with Volatile_Full_Access => True;
-      DISPLAY2_DATA     : Device_Data_Type    with Volatile_Full_Access => True;
-      CLOCK_CONTROL     : Device_Control_Type with Volatile_Full_Access => True;
+      KEYBOARD1_CONTROL : Device_Control_Type with Volatile => True, Full_Access_Only => True;
+      KEYBOARD1_DATA    : Device_Data_Type    with Volatile => True, Full_Access_Only => True;
+      DISPLAY1_CONTROL  : Device_Control_Type with Volatile => True, Full_Access_Only => True;
+      DISPLAY1_DATA     : Device_Data_Type    with Volatile => True, Full_Access_Only => True;
+      KEYBOARD2_CONTROL : Device_Control_Type with Volatile => True, Full_Access_Only => True;
+      KEYBOARD2_DATA    : Device_Data_Type    with Volatile => True, Full_Access_Only => True;
+      DISPLAY2_CONTROL  : Device_Control_Type with Volatile => True, Full_Access_Only => True;
+      DISPLAY2_DATA     : Device_Data_Type    with Volatile => True, Full_Access_Only => True;
+      CLOCK_CONTROL     : Device_Control_Type with Volatile => True, Full_Access_Only => True;
    end record
       with Size => 9 * 32;
    for SPIMCONSOLE_Type use record
@@ -131,11 +131,11 @@ is
    -- 11.2 Standard clock device
 
    type CLOCK_Type is record
-      SECONDS_RT   : Unsigned_32         with Volatile_Full_Access => True;
-      USECONDS_RT  : Unsigned_32         with Volatile_Full_Access => True;
-      SECONDS_ST   : Unsigned_32         with Volatile_Full_Access => True;
-      USECONDS_ST  : Unsigned_32         with Volatile_Full_Access => True;
-      CONTROL_WORD : Device_Control_Type with Volatile_Full_Access => True;
+      SECONDS_RT   : Unsigned_32         with Volatile => True, Full_Access_Only => True;
+      USECONDS_RT  : Unsigned_32         with Volatile => True, Full_Access_Only => True;
+      SECONDS_ST   : Unsigned_32         with Volatile => True, Full_Access_Only => True;
+      USECONDS_ST  : Unsigned_32         with Volatile => True, Full_Access_Only => True;
+      CONTROL_WORD : Device_Control_Type with Volatile => True, Full_Access_Only => True;
    end record
       with Size => 5 * 32;
    for CLOCK_Type use record
