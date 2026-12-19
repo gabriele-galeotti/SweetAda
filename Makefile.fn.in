@@ -168,23 +168,23 @@ list-append = $(eval $$1 := $$($$1) $$2)
 list-delete = $(eval $$1 := $$(filter-out $$2,$$($$1)))
 
 #
-# kernel-parent-path
+# parent-path
 #
-# Usage: $(call kernel-parent-path,<subdirectory_path>)
+# Usage: $(call parent-path,<subdirectory_path>)
 #
-# KERNEL_PARENT_PATH generator function.
+# *_PARENT_PATH generator function.
 #
-kernel-parent-path = $(if $1,$(patsubst %/,%,$(strip \
-                       $(eval __t__ := $(subst $(SPACE),,$1/))\
-                       $(eval \
-                         $$(foreach c,$$(__CHARACTERS_NOSLASH__),\
-                           $$(eval \
-                             __t__ := $$$$(subst $$$$(c),,$$(__t__))\
-                             )\
-                           )\
-                        )\
-                       $(subst /,../,$(__t__))\
-                      )),.)
+parent-path = $(if $1,$(patsubst %/,%,$(strip \
+                $(eval __t__ := $(subst $(SPACE),,$1/))\
+                $(eval \
+                  $$(foreach c,$$(__CHARACTERS_NOSLASH__),\
+                    $$(eval \
+                      __t__ := $$$$(subst $$$$(c),,$$(__t__))\
+                      )\
+                    )\
+                 )\
+                $(subst /,../,$(__t__))\
+               )),.)
 
 # MAKEFILE_FN_IN_INCLUDED
 endif

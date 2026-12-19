@@ -336,9 +336,9 @@ LIBRARY_DIRECTORY       := lib
 RTS_DIRECTORY           := rts
 SHARE_DIRECTORY         := share
 
-KERNEL_PARENT_PATH     := $(call kernel-parent-path,)
-KERNEL_PARENT_PATH_OBJ := $(call kernel-parent-path,$(OBJECT_DIRECTORY))
-KERNEL_PARENT_PATH_RTS := $(call kernel-parent-path,$(RTS_DIRECTORY))
+KERNEL_PARENT_PATH     := $(call parent-path,)
+KERNEL_PARENT_PATH_OBJ := $(call parent-path,$(OBJECT_DIRECTORY))
+KERNEL_PARENT_PATH_RTS := $(call parent-path,$(RTS_DIRECTORY))
 
 # PLATFORMs - CPUs - RTSes
 ifeq ($(OSTYPE),cmd)
@@ -851,29 +851,29 @@ endif
 #                                                                              #
 ################################################################################
 
-MAKE_APPLICATION_ARGS := SHELL="$(SHELL)"                                                       \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(APPLICATION_DIRECTORY)) \
+MAKE_APPLICATION_ARGS := SHELL="$(SHELL)"                                                \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(APPLICATION_DIRECTORY)) \
                          -C $(APPLICATION_DIRECTORY)
-MAKE_CLIBRARY_ARGS    := SHELL="$(SHELL)"                                                    \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(CLIBRARY_DIRECTORY)) \
+MAKE_CLIBRARY_ARGS    := SHELL="$(SHELL)"                                             \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(CLIBRARY_DIRECTORY)) \
                          -C $(CLIBRARY_DIRECTORY)
-MAKE_CORE_ARGS        := SHELL="$(SHELL)"                                                \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(CORE_DIRECTORY)) \
+MAKE_CORE_ARGS        := SHELL="$(SHELL)"                                         \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(CORE_DIRECTORY)) \
                          -C $(CORE_DIRECTORY)
-MAKE_CPU_ARGS         := SHELL="$(SHELL)"                                                           \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(CPU_BASE_DIRECTORY)/$(CPU)) \
+MAKE_CPU_ARGS         := SHELL="$(SHELL)"                                                    \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(CPU_BASE_DIRECTORY)/$(CPU)) \
                          -C $(CPU_BASE_DIRECTORY)/$(CPU)
-MAKE_DRIVERS_ARGS     := SHELL="$(SHELL)"                                                   \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(DRIVERS_DIRECTORY)) \
+MAKE_DRIVERS_ARGS     := SHELL="$(SHELL)"                                            \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(DRIVERS_DIRECTORY)) \
                          -C $(DRIVERS_DIRECTORY)
-MAKE_MODULES_ARGS     := SHELL="$(SHELL)"                                                   \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(MODULES_DIRECTORY)) \
+MAKE_MODULES_ARGS     := SHELL="$(SHELL)"                                            \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(MODULES_DIRECTORY)) \
                          -C $(MODULES_DIRECTORY)
-MAKE_PLATFORM_ARGS    := SHELL="$(SHELL)"                                                                     \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)) \
+MAKE_PLATFORM_ARGS    := SHELL="$(SHELL)"                                                              \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)) \
                          -C $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)
-MAKE_RTS_ARGS         := SHELL="$(SHELL)"                                               \
-                         KERNEL_PARENT_PATH=$(call kernel-parent-path,$(RTS_DIRECTORY)) \
+MAKE_RTS_ARGS         := SHELL="$(SHELL)"                                        \
+                         KERNEL_PARENT_PATH=$(call parent-path,$(RTS_DIRECTORY)) \
                          -C $(RTS_DIRECTORY)
 
 CLEAN_OBJECTS     := $(KERNEL_OBJFILE)       \
