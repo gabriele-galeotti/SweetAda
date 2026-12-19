@@ -118,7 +118,7 @@ is
    ----------------------------------------------------------------------------
    procedure CLINT_MTIMECMP0_Write
       (Value : in Unsigned_64)
-      is
+   is
    begin
       CLINT_MTIMECMPx_Write (Value, HART0);
    end CLINT_MTIMECMP0_Write;
