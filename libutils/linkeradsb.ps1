@@ -147,21 +147,29 @@ if ([string]::IsNullOrEmpty($ada_unit_pathname))
   ExitWithCode 1
 }
 
-$linker_symbols = @()
-foreach ($textline in Get-Content $ldscript_filename)
+try
 {
-  if ($textline.Contains("LINKERADSB:"))
+  $linker_symbols = @()
+  foreach ($textline in Get-Content -ErrorAction Stop $ldscript_filename)
   {
-    $textlinearray = $textline.Split(" ")
-    foreach ($word in $textlinearray)
+    if ($textline.Contains("LINKERADSB:"))
     {
-      if ($word.StartsWith("LINKERADSB:"))
+      $textlinearray = $textline.Split(" ")
+      foreach ($word in $textlinearray)
       {
-        $linker_symbols += $word
-        break
+        if ($word.StartsWith("LINKERADSB:"))
+        {
+          $linker_symbols += $word
+          break
+        }
       }
     }
   }
+}
+catch
+{
+  Write-Stderr "$($scriptname): *** Error: processing $($ldscript_filename)."
+  ExitWithCode 1
 }
 
 if ($linker_symbols.Count -eq 0)

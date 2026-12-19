@@ -10,8 +10,8 @@
 
 #
 # Arguments:
-# optional starting "-c" to not create the file
-# optional starting "-r <reference_filename>"
+# optional "-c" to not create the file
+# optional "-r <reference_filename>"
 # $1 = input filename
 #
 # Environment variables:
@@ -71,6 +71,7 @@ function Write-Stderr
 
 [bool]$createfile = $true
 [bool]$reffile = $false
+$input_filename = ""
 
 #
 # Parse command line arguments.
@@ -104,11 +105,19 @@ while ($argsindex -lt $args.length)
   }
   else
   {
-    break
+    if ([string]::IsNullOrEmpty($input_filename))
+    {
+      $input_filename = $args[$argsindex]
+    }
+    else
+    {
+      Write-Stderr "$($scriptname): *** Error: too many input files."
+      ExitWithCode 1
+    }
   }
   $argsindex++
 }
-$input_filename = $args[$argsindex]
+
 if ([string]::IsNullOrEmpty($input_filename))
 {
   Write-Stderr "$($scriptname): *** Error: no input file specified."
