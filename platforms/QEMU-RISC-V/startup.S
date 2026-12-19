@@ -26,8 +26,7 @@ _start:
                 //
                 // Set mstatus[MPP] = M.
                 //
-#define MPP_M (0x3<<11)
-                li      t0,MPP_M
+                li      t0,mstatus_MPP_M
                 csrw    mstatus,t0
                 la      t0,1f
                 csrw    mepc,t0
