@@ -13,7 +13,7 @@
 RTS     := zfp
 PROFILE := zfp
 
-USE_APPLICATION := tests/test-gemi
+USE_TESTAPPLICATION := tests/test-gemi
 
 ################################################################################
 # CPU.                                                                         #

@@ -37,7 +37,7 @@
 # OPTIMIZATION_LEVEL
 # SUPPRESS_ALL_CHECKS
 # STACK_LIMIT
-# GNATBIND_SECSTACK
+# GNATBIND_SECONDARYSTACK
 # USE_LIBGCC
 # USE_LIBM
 # USE_CLIBRARY
@@ -48,6 +48,7 @@
 # GCC_SWITCHES_LOWLEVEL_PLATFORM
 # INCLUDE_DIRECTORIES
 # IMPLICIT_ALI_UNITS
+# USE_TESTAPPLICATION
 #
 
 # shellcheck disable=SC2086,SC2268
@@ -226,17 +227,19 @@ configuregpr=${configuregpr}$(print_I "GnatTDI_Filename                  := \"${
 configuregpr=${configuregpr}$(print_I "GnatAdc_Filename                  := \"${GNATADC_FILENAME}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Object_Directory                  := \"${OBJECT_DIRECTORY}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Library_Directory                 := \"${LIBRARY_DIRECTORY}\";")${NL}
+configuregpr=${configuregpr}$(print_I "RTS_Directory                     := \"${RTS_DIRECTORY}\";")${NL}
 configuregpr=${configuregpr}$(print_I "RTS                               := \"${RTS}\";")${NL}
+configuregpr=${configuregpr}$(print_I "RTS_Path                          := \"${RTS_PATH}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Profile                           := \"${PROFILE}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Ada_Mode                          := \"${ADA_MODE}\";")${NL}
-configuregpr=${configuregpr}$(print_I "Stack_Limit                       := \"${STACK_LIMIT}\";")${NL}
-configuregpr=${configuregpr}$(print_I "Gnatbind_SecStack                 := \"${GNATBIND_SECSTACK}\";")${NL}
+configuregpr=${configuregpr}$(print_I "Elaboration_Model                 := \"${ELABORATION_MODEL}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Use_LibGCC                        := \"${USE_LIBGCC}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Use_Libm                          := \"${USE_LIBM}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Use_CLibrary                      := \"${USE_CLIBRARY}\";")${NL}
-configuregpr=${configuregpr}$(print_I "Elaboration_Model                 := \"${ELABORATION_MODEL}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Optimization_Level                := \"${OPTIMIZATION_LEVEL}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Suppress_All_Checks               := \"${SUPPRESS_ALL_CHECKS}\";")${NL}
+configuregpr=${configuregpr}$(print_I "Stack_Limit                       := \"${STACK_LIMIT}\";")${NL}
+configuregpr=${configuregpr}$(print_I "Gnatbind_SecondaryStack           := \"${GNATBIND_SECONDARYSTACK}\";")${NL}
 INDENTL="                                      "
 configuregpr=${configuregpr}$(print_I "ADAC_Switches_RTS                 := (")${NL}
 string=$(print_list "${ADAC_SWITCHES_RTS}" "${INDENTATION_LEVEL}" "${INDENTL}")
@@ -250,8 +253,6 @@ configuregpr=${configuregpr}$(print_I "GCC_Switches_Platform             := (")$
 string=$(print_list "${GCC_SWITCHES_PLATFORM}" "${INDENTATION_LEVEL}" "${INDENTL}")
 if [ "x${string}" != "x" ] ; then configuregpr=${configuregpr}${string}${NL} ; fi
 configuregpr=${configuregpr}$(print_I "                                     );")${NL}
-configuregpr=${configuregpr}$(print_I "RTS_Directory                     := \"${RTS_DIRECTORY}\";")${NL}
-configuregpr=${configuregpr}$(print_I "RTS_Path                          := \"${RTS_PATH}\";")${NL}
 configuregpr=${configuregpr}$(print_I "Lowlevel_Files_Platform           := (")${NL}
 string=$(print_list "${LOWLEVEL_FILES_PLATFORM}" "${INDENTATION_LEVEL}" "${INDENTL}")
 if [ "x${string}" != "x" ] ; then configuregpr=${configuregpr}${string}${NL} ; fi
@@ -272,6 +273,12 @@ configuregpr=${configuregpr}$(print_I "Implicit_ALI_Units                := (")$
 string=$(print_list "${IMPLICIT_ALI_UNITS}" "${INDENTATION_LEVEL}" "${INDENTL}")
 if [ "x${string}" != "x" ] ; then configuregpr=${configuregpr}${string}${NL} ; fi
 configuregpr=${configuregpr}$(print_I "                                     );")${NL}
+configuregpr=${configuregpr}$(print_I "Use_Test_Application               := \"${USE_TESTAPPLICATION}\";")${NL}
+TEST_FILENAME=""
+if [ "x${USE_TESTAPPLICATION}" != "x" ] ; then
+    TEST_FILENAME=$(basename ${USE_TESTAPPLICATION})
+fi
+configuregpr=${configuregpr}$(print_I "Use_Test_Filename                  := \"${TEST_FILENAME}\";")${NL}
 
 #
 # Close project.

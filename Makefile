@@ -89,7 +89,6 @@ export VERBOSE
 # help                          S       NP
 # tools-check                   S       NP
 # rts                   R               NP
-# installfiles                          P
 # prebuild                              P
 # configure                             P
 # $(KERNEL_BASENAME)                    P
@@ -139,8 +138,7 @@ NOT_PLATFORM_GOALS := $(SERVICE_GOALS)       \
                       rts
 
 # platform-related goals
-PLATFORM_GOALS := installfiles       \
-                  prebuild           \
+PLATFORM_GOALS := prebuild           \
                   configure          \
                   $(KERNEL_BASENAME) \
                   all                \
@@ -264,7 +262,6 @@ CONFIGURE_DEPS += configuration.in
 # default system parameters
 BUILD_MODE         ?= GNATMAKE
 ADA_MODE           ?= ADA22
-USE_APPLICATION    ?= tests/dummy
 STACK_LIMIT        ?= 4096
 LD_SCRIPT          ?= linker.lds
 KERNEL_ENTRY_POINT ?= _start
@@ -470,14 +467,16 @@ IMPLICIT_CLIBRARY_UNITS   :=
 #
 # Support variables.
 #
-GCCDEFINES_CPU :=
-GPR_CORE_CPU   :=
+GCCDEFINES_CPU      :=
+GNATMAKE_MAPFILE    :=
+GPR_CORE_CPU        :=
+USE_TESTAPPLICATION :=
 
 #
 # Various features.
 #
-GNATBIND_SECSTACK  :=
-ENABLE_SPLIT_DWARF :=
+GNATBIND_SECONDARYSTACK :=
+ENABLE_SPLIT_DWARF      :=
 
 #
 # Platform configuration files.
@@ -511,6 +510,9 @@ endif
 ifneq ($(filter createkernelcfg,$(MAKECMDGOALS)),createkernelcfg)
 -include $(KERNEL_CFGFILE)
 endif
+ifeq ($(SUBPLATFORM),)
+override SUBPLATFORM := .
+endif
 # PLATFORM processing
 ifneq ($(filter $(sort      \
         $(CLEANING_GOALS)   \
@@ -519,28 +521,23 @@ ifneq ($(filter $(sort      \
         rts                 \
         $(PLATFORM_GOALS)), \
         $(MAKECMDGOALS)),)
-ifneq ($(MAKECMDGOALS),installfiles)
 ifneq ($(PLATFORM),)
 # PLATFORM defined
 ifeq ($(filter $(PLATFORM),$(PLATFORMS)),)
 $(error Error: no valid PLATFORM)
 endif
-PLATFORM_DIRECTORY := $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)
+PLATFORM_DIRECTORY    := $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)
+PLATFORM_SUBDIRECTORY := $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)/$(SUBPLATFORM)
 ifeq ($(OSTYPE),cmd)
-PLATFORM_DIRECTORY_CMD := $(PLATFORM_BASE_DIRECTORY)\$(PLATFORM)
+PLATFORM_DIRECTORY_CMD    := $(PLATFORM_BASE_DIRECTORY)\$(PLATFORM)
+PLATFORM_SUBDIRECTORY_CMD := $(PLATFORM_BASE_DIRECTORY)\$(PLATFORM)\$(SUBPLATFORM)
 endif
 ifeq ($(filter distclean,$(MAKECMDGOALS)),distclean)
--include $(PLATFORM_DIRECTORY)/configuration.in
+-include $(PLATFORM_SUBDIRECTORY)/configuration.in
 else
-include $(PLATFORM_DIRECTORY)/configuration.in
+include $(PLATFORM_SUBDIRECTORY)/configuration.in
 endif
-CONFIGURE_DEPS += $(PLATFORM_DIRECTORY)/configuration.in
-else
-# PLATFORM unknown
-ifneq ($(filter $(PLATFORM_GOALS),$(MAKECMDGOALS)),)
-$(error Error: no valid PLATFORM)
-endif
-endif
+CONFIGURE_DEPS += $(PLATFORM_SUBDIRECTORY)/configuration.in
 endif
 endif
 # CPU processing
@@ -586,7 +583,6 @@ CONFIGURE_DEPS += Makefile.tc.in
 
 ifneq ($(filter-out         \
          createkernelcfg    \
-         installfiles       \
          configure-restore, \
          $(MAKECMDGOALS)),)
 include $(APPLICATION_DIRECTORY)/configuration.in
@@ -639,8 +635,11 @@ ifneq ($(CPU_MODEL_DIRECTORY),)
 INCLUDE_DIRECTORIES := $(CPU_MODEL_DIRECTORY) $(INCLUDE_DIRECTORIES)
 endif
 endif
-# head-insert PLATFORM directory
+# head-insert PLATFORM (and SUBPLATFORM) directory
 INCLUDE_DIRECTORIES := $(PLATFORM_DIRECTORY) $(INCLUDE_DIRECTORIES)
+ifneq ($(SUBPLATFORM),.)
+INCLUDE_DIRECTORIES := $(PLATFORM_SUBDIRECTORY) $(INCLUDE_DIRECTORIES)
+endif
 endif
 # head-insert EXTRA_INCLUDE_DIRECTORIES
 ifneq ($(EXTRA_INCLUDE_DIRECTORIES),)
@@ -700,7 +699,9 @@ export                           \
        KERNEL_ROMFILE            \
        PLATFORM_BASE_DIRECTORY   \
        PLATFORM_DIRECTORY        \
+       PLATFORM_SUBDIRECTORY     \
        PLATFORM_DIRECTORY_CMD    \
+       PLATFORM_SUBDIRECTORY_CMD \
        CPUS                      \
        CPU_BASE_DIRECTORY        \
        CPU_DIRECTORY             \
@@ -810,7 +811,6 @@ export                                \
        USE_LIBGCC                     \
        USE_LIBM                       \
        USE_CLIBRARY                   \
-       USE_APPLICATION                \
        CONFIGURE_FILES_PLATFORM       \
        ADAC_SWITCHES_RTS              \
        CC_SWITCHES_RTS                \
@@ -820,7 +820,8 @@ export                                \
        EXTERNAL_OBJECTS               \
        EXTERNAL_ALIS                  \
        STACK_LIMIT                    \
-       GNATBIND_SECSTACK              \
+       GNATBIND_SECONDARYSTACK        \
+       USE_TESTAPPLICATION            \
        KERNEL_ENTRY_POINT             \
        LD_SCRIPT                      \
        PREBUILD_COMMAND               \
@@ -991,12 +992,12 @@ help:
 	@$(call echo-print,"Available Platforms: $(PLATFORMS)")
 	@$(call echo-print,"")
 ifneq ($(PLATFORM),)
+ifneq ($(SUBPLATFORM),.)
+	@$(call echo-print,"Current PLATFORM/SUBPLATFORM: $(PLATFORM)/$(SUBPLATFORM)")
+else
 	@$(call echo-print,"Current PLATFORM: $(PLATFORM)")
-	@$(call echo-print,"")
-ifneq ($(SUBPLATFORM),)
-	@$(call echo-print,"Current SUBPLATFORM: $(SUBPLATFORM)")
-	@$(call echo-print,"")
 endif
+	@$(call echo-print,"")
 endif
 
 #
@@ -1075,6 +1076,7 @@ ifeq      ($(BUILD_MODE),GNATMAKE)
 	$(call brief-command, \
         $(GNATMAKE)                                      \
                     $(GNATMAKE_WRAPPER)                  \
+                    $(GNATMAKE_MAPFILE)                  \
                     --RTS="$(RTS_DIRECTORY)/$(RTS_PATH)" \
                     -gnatec=$(GNATADC_FILENAME)          \
                     -D $(OBJECT_DIRECTORY)               \
@@ -1218,13 +1220,13 @@ endif
 # Linker script management.
 #
 
-$(PLATFORM_DIRECTORY)/$(LD_SCRIPT): FORCE
-	$(MAKE) $(MAKE_PLATFORM_ARGS) $(LD_SCRIPT)
+$(PLATFORM_SUBDIRECTORY)/$(LD_SCRIPT): FORCE
+	$(MAKE) $(MAKE_PLATFORM_ARGS) linker-script
 
 $(CORE_DIRECTORY)/linker.ads  \
-$(CORE_DIRECTORY)/linker.adb: $(CONFIGURE_DEPS) $(PLATFORM_DIRECTORY)/$(LD_SCRIPT)
-	$(LINKERADSB)                                    \
-                      $(PLATFORM_DIRECTORY)/$(LD_SCRIPT) \
+$(CORE_DIRECTORY)/linker.adb: $(CONFIGURE_DEPS) $(PLATFORM_SUBDIRECTORY)/$(LD_SCRIPT)
+	$(LINKERADSB)                                       \
+                      $(PLATFORM_SUBDIRECTORY)/$(LD_SCRIPT) \
                       $(CORE_DIRECTORY)/linker
 
 #
@@ -1257,21 +1259,21 @@ $(KERNEL_OUTFILE): $(KERNEL_OUTFILE_DEPS)
 endif
 	@$(REM) link phase
 	$(call brief-command, \
-        $(LD)                                       \
-              -o $@                                 \
-              -T $(PLATFORM_DIRECTORY)/$(LD_SCRIPT) \
-              --start-group                         \
-              @gnatbind_objs.lst                    \
-              $(OBJECT_DIRECTORY)/b__main.o         \
-              $(EXTERNAL_OBJECTS)                   \
-              $(LIBM_OBJECT)                        \
-              $(CLIBRARY_OBJECT)                    \
-              $(OBJECT_DIRECTORY)/libcore.a         \
-              $(LIBGNARL_OBJECT) $(LIBGNAT_OBJECT)  \
-              $(OBJECT_DIRECTORY)/libcpu.a          \
-              $(OBJECT_DIRECTORY)/libplatform.a     \
-              $(LIBGCC_OBJECT)                      \
-              --end-group                           \
+        $(LD)                                          \
+              -o $@                                    \
+              -T $(PLATFORM_SUBDIRECTORY)/$(LD_SCRIPT) \
+              --start-group                            \
+              @gnatbind_objs.lst                       \
+              $(OBJECT_DIRECTORY)/b__main.o            \
+              $(EXTERNAL_OBJECTS)                      \
+              $(LIBM_OBJECT)                           \
+              $(CLIBRARY_OBJECT)                       \
+              $(OBJECT_DIRECTORY)/libcore.a            \
+              $(LIBGNARL_OBJECT) $(LIBGNAT_OBJECT)     \
+              $(OBJECT_DIRECTORY)/libcpu.a             \
+              $(OBJECT_DIRECTORY)/libplatform.a        \
+              $(LIBGCC_OBJECT)                         \
+              --end-group                              \
         ,[LD],$@ @ $(LD_SCRIPT))
 ifneq ($(OSTYPE),cmd)
 	chmod a-x $@
@@ -1386,73 +1388,63 @@ all: kernel-start       \
 #
 
 ifeq ($(filter createkernelcfg,$(MAKECMDGOALS)),createkernelcfg)
-ifneq ($(SUBPLATFORM),)
-ifeq ($(SUBPLATFORM),.)
-$(error Error: no valid SUBPLATFORM, configuration not created)
-endif
-DOTSUBPLATFORM := $(SUBPLATFORM)
-else
-DOTSUBPLATFORM := .
-endif
 ifeq ($(OSTYPE),cmd)
-PLATFORM_CONFIGURATIONIN := \
-  $(PLATFORM_BASE_DIRECTORY)\$(PLATFORM)\$(DOTSUBPLATFORM)\configuration.in
 PLATFORM_MAKEFILE        := \
   $(PLATFORM_BASE_DIRECTORY)\$(PLATFORM)\Makefile
-else
 PLATFORM_CONFIGURATIONIN := \
-  $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)/$(DOTSUBPLATFORM)/configuration.in
+  $(PLATFORM_BASE_DIRECTORY)\$(PLATFORM)\$(SUBPLATFORM)\configuration.in
+else
 PLATFORM_MAKEFILE        := \
   $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)/Makefile
+PLATFORM_CONFIGURATIONIN := \
+  $(PLATFORM_BASE_DIRECTORY)/$(PLATFORM)/$(SUBPLATFORM)/configuration.in
 endif
 endif
 
-# create KERNEL_CFGFILE file and eventually install subplatform-dependent
-# files (subsequent "configure" phase needs all target files in place)
+# create KERNEL_CFGFILE
 .PHONY: createkernelcfg
 createkernelcfg: kernel-lib-obj-dir
 ifneq ($(filter $(PLATFORM),$(PLATFORMS)),)
 ifeq ($(OSTYPE),cmd)
-	IF NOT EXIST "$(PLATFORM_CONFIGURATIONIN)"        \
-          ECHO *** Error: configuration.in not found.>&2& \
-          EXIT /B 1
 	IF NOT EXIST "$(PLATFORM_MAKEFILE)"       \
           ECHO *** Error: Makefile not found.>&2& \
           EXIT /B 1
+	IF NOT EXIST "$(PLATFORM_CONFIGURATIONIN)"        \
+          ECHO *** Error: configuration.in not found.>&2& \
+          EXIT /B 1
 else
-	if [ ! -e "$(PLATFORM_CONFIGURATIONIN)" ] ; then    \
-          printf "%s\n"                                     \
-            "*** Error: configuration.in not found." 1>&2 ; \
-          exit 1                                          ; \
-        fi
 	if [ ! -e "$(PLATFORM_MAKEFILE)" ] ; then   \
           printf "%s\n"                             \
             "*** Error: Makefile not found." 1>&2 ; \
           exit 1                                  ; \
         fi
+	if [ ! -e "$(PLATFORM_CONFIGURATIONIN)" ] ; then    \
+          printf "%s\n"                                     \
+            "*** Error: configuration.in not found." 1>&2 ; \
+          exit 1                                          ; \
+        fi
 endif
 	$(MAKE) distclean
 ifeq ($(OSTYPE),cmd)
-ifeq ($(SUBPLATFORM),)
-	ECHO PLATFORM := $(PLATFORM)> $(KERNEL_CFGFILE)
-else
+ifneq ($(SUBPLATFORM),.)
 	(ECHO PLATFORM := $(PLATFORM)&ECHO SUBPLATFORM := $(SUBPLATFORM))> $(KERNEL_CFGFILE)
+else
+	(ECHO PLATFORM := $(PLATFORM))> $(KERNEL_CFGFILE)
 endif
 else
-ifeq ($(SUBPLATFORM),)
-	printf "%s\n" "PLATFORM := $(PLATFORM)" > $(KERNEL_CFGFILE)
-else
+ifneq ($(SUBPLATFORM),.)
 	printf "%s\n%s\n" "PLATFORM := $(PLATFORM)" "SUBPLATFORM := $(SUBPLATFORM)" > $(KERNEL_CFGFILE)
-endif
-endif
-	@$(call echo-print,"")
-ifeq ($(SUBPLATFORM),)
-	@$(call echo-print,"$(PLATFORM): $(KERNEL_CFGFILE) created successfully.")
 else
-	@$(call echo-print,"$(PLATFORM)/$(SUBPLATFORM) : $(KERNEL_CFGFILE) created successfully.")
+	printf "%s\n" "PLATFORM := $(PLATFORM)" > $(KERNEL_CFGFILE)
+endif
 endif
 	@$(call echo-print,"")
-	$(MAKE) $(MAKE_PLATFORM_ARGS) installfiles
+ifneq ($(SUBPLATFORM),.)
+	@$(call echo-print,"$(PLATFORM)/$(SUBPLATFORM) : $(KERNEL_CFGFILE) created successfully.")
+else
+	@$(call echo-print,"$(PLATFORM): $(KERNEL_CFGFILE) created successfully.")
+endif
+	@$(call echo-print,"")
 else
 	$(error Error: no valid PLATFORM, configuration not created)
 endif
@@ -1515,13 +1507,21 @@ configure-linkeradsb: $(CORE_DIRECTORY)/linker.ads $(CORE_DIRECTORY)/linker.adb
 .PHONY: configure-start
 configure-start:
 	@$(call echo-print,"")
+ifneq ($(SUBPLATFORM),.)
+	@$(call echo-print,"$(PLATFORM)/$(SUBPLATFORM): start configuration.")
+else
 	@$(call echo-print,"$(PLATFORM): start configuration.")
+endif
 	@$(call echo-print,"")
 
 .PHONY: configure-end
 configure-end:
 	@$(call echo-print,"")
+ifneq ($(SUBPLATFORM),.)
+	@$(call echo-print,"$(PLATFORM)/$(SUBPLATFORM): configuration completed.")
+else
 	@$(call echo-print,"$(PLATFORM): configuration completed.")
+endif
 	@$(call echo-print,"")
 
 .PHONY: configure-aux
@@ -1575,11 +1575,6 @@ endif
 configure-restore: distclean kernel-lib-obj-dir
 ifneq ($(CONFIGURE_RESTORE_COMMAND),)
 	$(CONFIGURE_RESTORE_COMMAND)
-ifeq ($(OSTYPE),cmd)
-	IF EXIST $(KERNEL_CFGFILE) $(MAKE) installfiles
-else
-	if [ -e $(KERNEL_CFGFILE) ] ; then $(MAKE) installfiles ; fi
-endif
 ifeq ($(REBUILD_RTS),Y)
 	$(MAKE) rts
 endif
@@ -1598,9 +1593,7 @@ endif
 infodump:
 	@$(call echo-print,"Configuration parameters:")
 	@$(call echo-print,"PLATFORM:                $(PLATFORM)")
-ifneq ($(SUBPLATFORM),)
 	@$(call echo-print,"SUBPLATFORM:             $(SUBPLATFORM)")
-endif
 	@$(call echo-print,"CPU:                     $(CPU)")
 ifneq ($(CPU_MODEL),)
 	@$(call echo-print,"CPU MODEL:               $(CPU_MODEL)")
@@ -1658,7 +1651,9 @@ endif
 ifneq ($(EXTERNAL_OBJECTS),)
 	@$(call echo-print,"EXTERNAL OBJECTS:        $(EXTERNAL_OBJECTS)")
 endif
-	@$(call echo-print,"USE APPLICATION:         $(USE_APPLICATION)")
+ifneq ($(USE_TESTAPPLICATION),)
+	@$(call echo-print,"USE TEST APPLICATION:    $(USE_TESTAPPLICATION)")
+endif
 	@$(call echo-print,"KERNEL ENTRY POINT:      $(KERNEL_ENTRY_POINT)")
 	@$(call echo-print,"")
 
@@ -1677,10 +1672,6 @@ ifneq ($(OSTYPE),cmd)
 	chmod a-x $(KERNEL_ROMFILE)
 endif
 endif
-
-.PHONY: installfiles
-installfiles: clean clean-configure
-	$(MAKE) $(MAKE_PLATFORM_ARGS) installfiles
 
 .PHONY: prebuild-aux
 prebuild-aux: clean clean-configure

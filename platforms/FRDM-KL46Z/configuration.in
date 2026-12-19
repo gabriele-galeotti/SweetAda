@@ -13,7 +13,7 @@
 RTS     := zfp
 PROFILE := zfp
 
-USE_APPLICATION := tests/test-frdm-kl46z
+USE_TESTAPPLICATION := tests/test-frdm-kl46z
 
 ################################################################################
 # CPU.                                                                         #

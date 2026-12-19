@@ -13,7 +13,7 @@
 RTS     := zfp
 PROFILE := zfp
 
-USE_APPLICATION := tests/test-lpc-p2148
+USE_TESTAPPLICATION := tests/test-lpc-p2148
 
 ################################################################################
 # CPU.                                                                         #

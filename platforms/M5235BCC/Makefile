@@ -41,37 +41,19 @@ endif
 
 LIBRARY_NAME := platform
 
+ifneq ($(SUBPLATFORM),.)
+CONFIGURE_FILES_PLATFORM := $(foreach f,$(CONFIGURE_FILES_PLATFORM),$(SUBPLATFORM)/$(f))
+LD_SCRIPT      := $(SUBPLATFORM)/$(LD_SCRIPT)
+LD_SCRIPT_DEPS := $(foreach f,$(LD_SCRIPT_DEPS),$(SUBPLATFORM)/$(f))
+endif
+
 OBJECTS_XFORM_1 := $(filter %.S %.c,$(LOWLEVEL_FILES_PLATFORM))
 OBJECTS_XFORM_2 := $(OBJECTS_XFORM_1:.S=.o)
 OBJECTS_XFORM_3 := $(OBJECTS_XFORM_2:.c=.o)
 OBJECTS := $(foreach f,$(OBJECTS_XFORM_3),$(OBJ_DIRECTORY)/$(f))
 
-INSTALLED_FILENAMES :=
-ifneq ($(filter cmd msys,$(OSTYPE)),)
-SYMLINK_MODE :=
-endif
-
-MAKEFILE_IF_IN_INCLUDED :=
--include Makefile.if.in
-
 .PHONY: all
 all: $(CONFIGURE_FILES_PLATFORM) $(OBJ_DIRECTORY)/lib$(LIBRARY_NAME).a
-
-.PHONY: installfiles
-installfiles: clean-installed-files
-ifneq ($(SUBPLATFORM),)
-ifeq ($(SUBPLATFORM),.)
-	$(error Error: invalid symlink)
-else
-	@$(call echo-print,"Installing files for subplatform $(SUBPLATFORM):")
-ifneq ($(filter cmd msys,$(OSTYPE)),)
-	$(SYMLINK) -s $(OS_WINDOWS_SYMLINK) -m Makefile.if.in $(SUBPLATFORM) .
-else
-	$(SYMLINK) -m Makefile.if.in $(SUBPLATFORM) .
-endif
-	@$(call echo-print,"")
-endif
-endif
 
 .PHONY: configure
 configure: clean-configure-files $(CONFIGURE_FILES_PLATFORM) $(LD_SCRIPT)
@@ -90,6 +72,9 @@ else
 $(LD_SCRIPT):
 endif
 
+.PHONY: linker-script
+linker-script: $(LD_SCRIPT)
+
 .PHONY: prebuild
 prebuild:
 ifneq ($(PREBUILD_COMMAND),)
@@ -102,24 +87,23 @@ ifneq ($(POSTBUILD_COMMAND),)
 	$(POSTBUILD_COMMAND)
 endif
 
-.PHONY: clean-installed-files
-clean-installed-files:
-ifneq ($(INSTALLED_FILENAMES),)
-ifneq ($(filter cmd msys,$(OSTYPE)),)
-	$(RMSYMLINK) -s $(SYMLINK_MODE) $(INSTALLED_FILENAMES) -o $(ORIGIN_FILENAMES)
-else
-	$(RM) $(INSTALLED_FILENAMES)
-endif
-	$(RM) Makefile.if.in
-endif
-
 .PHONY: clean-configure-files
 clean-configure-files:
 ifneq ($(CONFIGURE_FILES_PLATFORM),)
+ifeq ($(OSTYPE),cmd)
+	$(RM) $(subst /,\,$(CONFIGURE_FILES_PLATFORM))
+else
 	$(RM) $(CONFIGURE_FILES_PLATFORM)
 endif
+endif
+ifeq ($(OSTYPE),cmd)
+ifneq ($(wildcard $(LD_SCRIPT).S),)
+	$(RM) $(subst /,\,$(LD_SCRIPT))
+endif
+else
 ifneq ($(wildcard $(LD_SCRIPT).S),)
 	$(RM) $(LD_SCRIPT)
+endif
 endif
 
 .PHONY: clean
@@ -127,7 +111,7 @@ clean:
 	$(RM) $(CLEAN_OBJECTS_COMMON)
 
 .PHONY: distclean
-distclean: clean-installed-files clean-configure-files clean
+distclean: clean-configure-files clean
 	$(RM) $(DISTCLEAN_OBJECTS_COMMON)
 
 include $(KERNEL_PARENT_PATH)/Makefile.lb.in

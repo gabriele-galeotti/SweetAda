@@ -110,14 +110,18 @@ abstract project Gprbuild_Tc is
    Elaboration_Model_Switches := ();
 
    case Configure.Elaboration_Model is
-      when "DYNAMIC"      => Elaboration_Model_Switches := ("-gnatE"); -- "-gnatel", "-gnateL"
-      when "SPARK"        => Elaboration_Model_Switches := ("-gnatd.v");
-      when "STATIC" | ""  => null;
-      when others         => Elaboration_Model_Switches := (
-                                Configure.Elaboration_Model &
-                                ": "                        &
-                                "ELABORATION_MODEL UNKNOWN"
-                                );
+      when "DYNAMIC"      =>
+         Elaboration_Model_Switches := ("-gnatE"); -- "-gnatel", "-gnateL"
+      when "SPARK"        =>
+         Elaboration_Model_Switches := ("-gnatd.v");
+      when "STATIC" | ""  =>
+         null;
+      when others         =>
+         Elaboration_Model_Switches := (
+            Configure.Elaboration_Model &
+            ": "                        &
+            "ELABORATION_MODEL UNKNOWN"
+            );
    end case;
 
    Suppress_All_Checks_Switches := ();
@@ -208,12 +212,12 @@ abstract project Gprbuild_Tc is
 
    Binder_Switches := ();
 
-   case Configure.Gnatbind_SecStack is
+   case Configure.Gnatbind_SecondaryStack is
       when ""     =>
          null;
       when others =>
          Binder_Switches := (
-            "-D" & Configure.Gnatbind_SecStack
+            "-D" & Configure.Gnatbind_SecondaryStack
             )            &
          Binder_Switches;
    end case;

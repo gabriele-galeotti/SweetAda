@@ -13,7 +13,7 @@
 RTS     := sfp
 PROFILE := sfp
 
-USE_APPLICATION := tests/test-qemu-avr
+USE_TESTAPPLICATION := tests/test-qemu-avr
 
 ################################################################################
 # CPU.                                                                         #

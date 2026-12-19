@@ -5,10 +5,8 @@
 # IBM® ESA/390
 #
 
-ifneq ($(filter configure,$(MAKECMDGOALS)),)
 ifneq ($(BUILD_MODE),GNATMAKE)
 $(warning *** Warning: this platform is supported only when BUILD_MODE = GNATMAKE.)
-endif
 endif
 
 ################################################################################
@@ -19,7 +17,7 @@ endif
 RTS     := sfp
 PROFILE := sfp
 
-USE_APPLICATION := tests/test-system390
+USE_TESTAPPLICATION := tests/test-system390
 
 ################################################################################
 # CPU.                                                                         #

@@ -13,7 +13,7 @@
 RTS     := sfp
 PROFILE := sfp
 
-USE_APPLICATION := tests/test-ref405ep
+USE_TESTAPPLICATION := tests/test-ref405ep
 
 ################################################################################
 # CPU.                                                                         #

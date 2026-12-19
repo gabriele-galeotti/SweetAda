@@ -1,0 +1,58 @@
+
+#
+# ATmega128 "MinimalDevelopmentBoard"
+#
+# AVR® ATmega128A
+#
+
+################################################################################
+# Basic system parameters.                                                     #
+#                                                                              #
+################################################################################
+
+RTS     := zfp
+PROFILE := zfp
+
+USE_TESTAPPLICATION := tests/dummy
+
+################################################################################
+# CPU.                                                                         #
+#                                                                              #
+################################################################################
+
+CPU       := AVR
+CPU_MODEL := ATMEGA128A
+
+################################################################################
+# Build system parameters.                                                     #
+#                                                                              #
+################################################################################
+
+GCC_SWITCHES_PLATFORM     := -mmcu=atmega128a -Wa,-mmcu=atmega128a
+LD_SWITCHES_PLATFORM      := -m avr51
+OBJDUMP_SWITCHES_PLATFORM :=
+#OBJCOPY_SWITCHES_PLATFORM := -O srec -R .eeprom
+OBJCOPY_SWITCHES_PLATFORM := -O ihex -R .eeprom
+POSTBUILD_ROMFILE         := Y
+# override default filename
+KERNEL_ROMFILE            := $(KERNEL_BASENAME).hex
+
+CONFIGURE_FILES_PLATFORM := configure.ads configure.h
+LOWLEVEL_FILES_PLATFORM  := startup.S llkernel.S
+
+################################################################################
+# User parameters.                                                             #
+#                                                                              #
+################################################################################
+
+################################################################################
+# Run/debug interface.                                                         #
+#                                                                              #
+################################################################################
+
+SESSION_START_COMMAND :=
+SESSION_END_COMMAND   :=
+
+RUN_COMMAND   := "$(SWEETADA_PATH)"/$(PLATFORM_DIRECTORY)/avrdude.sh
+DEBUG_COMMAND :=
+

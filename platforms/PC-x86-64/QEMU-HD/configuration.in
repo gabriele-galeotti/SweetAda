@@ -11,7 +11,7 @@
 RTS     := sfp
 PROFILE := sfp
 
-USE_APPLICATION := tests/test-pc-x86-64
+USE_TESTAPPLICATION := tests/test-pc-x86-64
 
 ################################################################################
 # CPU.                                                                         #

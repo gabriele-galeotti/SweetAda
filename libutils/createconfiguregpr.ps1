@@ -36,7 +36,7 @@
 # OPTIMIZATION_LEVEL
 # SUPPRESS_ALL_CHECKS
 # STACK_LIMIT
-# GNATBIND_SECSTACK
+# GNATBIND_SECONDARYSTACK
 # USE_LIBGCC
 # USE_LIBM
 # USE_CLIBRARY
@@ -46,6 +46,7 @@
 # GCC_SWITCHES_STARTUP
 # INCLUDE_DIRECTORIES
 # IMPLICIT_ALI_UNITS
+# USE_TESTAPPLICATION
 #
 
 ################################################################################
@@ -300,17 +301,19 @@ $configuregpr += $(print_I "GnatTDI_Filename                  := `"$(GetEnvVar G
 $configuregpr += $(print_I "GnatAdc_Filename                  := `"$(GetEnvVar GNATADC_FILENAME)`";") + $nl
 $configuregpr += $(print_I "Object_Directory                  := `"$(GetEnvVar OBJECT_DIRECTORY)`";") + $nl
 $configuregpr += $(print_I "Library_Directory                 := `"$(GetEnvVar LIBRARY_DIRECTORY)`";") + $nl
+$configuregpr += $(print_I "RTS_Directory                     := `"$(GetEnvVar RTS_DIRECTORY)`";") + $nl
 $configuregpr += $(print_I "RTS                               := `"$(GetEnvVar RTS)`";") + $nl
+$configuregpr += $(print_I "RTS_Path                          := `"$(GetEnvVar RTS_PATH)`";") + $nl
 $configuregpr += $(print_I "Profile                           := `"$(GetEnvVar PROFILE)`";") + $nl
 $configuregpr += $(print_I "Ada_Mode                          := `"$(GetEnvVar ADA_MODE)`";") + $nl
-$configuregpr += $(print_I "Stack_Limit                       := `"$(GetEnvVar STACK_LIMIT)`";") + $nl
-$configuregpr += $(print_I "Gnatbind_SecStack                 := `"$(GetEnvVar GNATBIND_SECSTACK)`";") + $nl
+$configuregpr += $(print_I "Elaboration_Model                 := `"$(GetEnvVar ELABORATION_MODEL)`";") + $nl
 $configuregpr += $(print_I "Use_LibGCC                        := `"$(GetEnvVar USE_LIBGCC)`";") + $nl
 $configuregpr += $(print_I "Use_Libm                          := `"$(GetEnvVar USE_LIBM)`";") + $nl
 $configuregpr += $(print_I "Use_CLibrary                      := `"$(GetEnvVar USE_CLIBRARY)`";") + $nl
-$configuregpr += $(print_I "Elaboration_Model                 := `"$(GetEnvVar ELABORATION_MODEL)`";") + $nl
 $configuregpr += $(print_I "Optimization_Level                := `"$(GetEnvVar OPTIMIZATION_LEVEL)`";") + $nl
 $configuregpr += $(print_I "Suppress_All_Checks               := `"$(GetEnvVar SUPPRESS_ALL_CHECKS)`";") + $nl
+$configuregpr += $(print_I "Stack_Limit                       := `"$(GetEnvVar STACK_LIMIT)`";") + $nl
+$configuregpr += $(print_I "Gnatbind_SecondaryStack           := `"$(GetEnvVar GNATBIND_SECONDARYSTACK)`";") + $nl
 $indentl =                  "                                      "
 $configuregpr += $(print_I "ADAC_Switches_RTS                 := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar ADAC_SWITCHES_RTS).Trim(" ") $indentation_level $indentl)
@@ -321,8 +324,6 @@ $configuregpr += $(print_I "                                     );") + $nl
 $configuregpr += $(print_I "GCC_Switches_Platform             := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar GCC_SWITCHES_PLATFORM).Trim(" ") $indentation_level $indentl)
 $configuregpr += $(print_I "                                     );") + $nl
-$configuregpr += $(print_I "RTS_Directory                     := `"$(GetEnvVar RTS_DIRECTORY)`";") + $nl
-$configuregpr += $(print_I "RTS_Path                          := `"$(GetEnvVar RTS_PATH)`";") + $nl
 $configuregpr += $(print_I "Lowlevel_Files_Platform           := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar LOWLEVEL_FILES_PLATFORM).Trim(" ") $indentation_level $indentl)
 $configuregpr += $(print_I "                                     );") + $nl
@@ -338,6 +339,14 @@ $configuregpr += $(print_I "                                     );") + $nl
 $configuregpr += $(print_I "Implicit_ALI_Units                := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar IMPLICIT_ALI_UNITS).Trim(" ") $indentation_level $indentl)
 $configuregpr += $(print_I "                                     );") + $nl
+$use_testapplication = GetEnvVar USE_TESTAPPLICATION
+$configuregpr += $(print_I "Use_Test_Application              := `"$($use_testapplication)`";") + $nl
+$test_filename = "";
+if (-not [string]::IsNullOrEmpty($use_testapplication))
+{
+  $test_filename = Split-Path $use_testapplication -LeafBase
+}
+$configuregpr += $(print_I "Use_Test_FileName                 := `"$($test_filename)`";") + $nl
 $configuregpr += $(print_V) + $nl
 
 #

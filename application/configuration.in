@@ -10,3 +10,14 @@
 
 INCLUDE_DIRECTORIES += $(APPLICATION_DIRECTORY)
 
+ifneq ($(USE_TESTAPPLICATION),)
+ifeq ($(dir $(USE_TESTAPPLICATION)),tests/)
+INCLUDE_DIRECTORIES += $(APPLICATION_DIRECTORY)/tests
+ifeq ($(BUILD_MODE),GNATMAKE)
+GNATMAKE_MAPFILE := -gnatem=gnatmake.map
+endif
+else
+$(warning *** Warning: $(USE_TESTAPPLICATION) could be an invalid filename.)
+endif
+endif
+

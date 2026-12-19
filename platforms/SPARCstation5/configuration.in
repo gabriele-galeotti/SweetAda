@@ -53,10 +53,11 @@ APPLICATION_TYPE := QEMU
 #                                                                              #
 ################################################################################
 
+###################################
 ifeq      ($(APPLICATION_TYPE),ROM)
 
-USE_APPLICATION := tests/test-sparcstation5
-LD_SCRIPT       := linker-ROM.lds
+USE_TESTAPPLICATION := tests/test-sparcstation5
+LD_SCRIPT           := linker-ROM.lds
 
 GCC_SWITCHES_LOWLEVEL_PLATFORM += -DRELOCATE_DATA=1
 
@@ -65,10 +66,11 @@ SESSION_END_COMMAND   :=
 RUN_COMMAND   := $(SHELL_EXEC) $(PLATFORM_DIRECTORY)/boot-rom.sh
 DEBUG_COMMAND := $(RUN_COMMAND)
 
+###################################
 else ifeq ($(APPLICATION_TYPE),RAM)
 
-USE_APPLICATION := tests/test-sparcstation5
-LD_SCRIPT       := linker-RAM.lds
+USE_TESTAPPLICATION := tests/test-sparcstation5
+LD_SCRIPT           := linker-RAM.lds
 
 GCC_SWITCHES_LOWLEVEL_PLATFORM += -DRELOCATE_DATA=0
 
@@ -80,10 +82,11 @@ RUN_COMMAND   := "$(TCLSH)"                                          \
                    /dev/ttyUSB0 9600
 DEBUG_COMMAND :=
 
+####################################
 else ifeq ($(APPLICATION_TYPE),QEMU)
 
 LD_SCRIPT            := linker-ROM.lds
-USE_APPLICATION      := tests/test-sparcstation5
+USE_TESTAPPLICATION  := tests/test-sparcstation5
 
 GCC_SWITCHES_LOWLEVEL_PLATFORM += -DRELOCATE_DATA=1
 
@@ -94,10 +97,11 @@ SESSION_END_COMMAND   :=
 RUN_COMMAND   := "$(SWEETADA_PATH)"/$(PLATFORM_DIRECTORY)/qemu$(SCREXT)
 DEBUG_COMMAND := "$(SWEETADA_PATH)"/$(PLATFORM_DIRECTORY)/qemu$(SCREXT) -debug
 
+###########################################
 else ifeq ($(APPLICATION_TYPE),networkboot)
 
 LD_SCRIPT            := linker-networkboot.lds
-USE_APPLICATION      := tests/test-sparcstation5
+USE_TESTAPPLICATION  := tests/test-sparcstation5
 
 GCC_SWITCHES_LOWLEVEL_PLATFORM += -DRELOCATE_DATA=0
 
@@ -108,10 +112,12 @@ export ELFTOAOUT := /usr/local/bin/elftoaout
 export TFTP_DIRECTORY := /home/tftpboot
 export TFTP_FILENAME := C0A80202.SUN4M
 
+#######################################
 else ifeq ($(APPLICATION_TYPE),srecord)
 
 LD_SCRIPT            := linker-srecord.lds
-USE_APPLICATION      := test-srecord
+USE_TESTAPPLICATION  := test-srecord
+
 POSTBUILD_COMMAND := $(SHELL_EXEC) postbuild-srecord$(SCREXT)
 
 GCC_SWITCHES_LOWLEVEL_PLATFORM += -DRELOCATE_DATA=1

@@ -13,7 +13,7 @@
 RTS     := zfp
 PROFILE := zfp
 
-USE_APPLICATION := tests/test-veecom
+USE_TESTAPPLICATION := tests/test-veecom
 
 ################################################################################
 # CPU.                                                                         #

@@ -32,7 +32,15 @@ project SweetAda is
    -- Naming
    ----------------------------------------------------------------------------
 
-   package Naming renames Gprbuild_Tc.Naming;
+   package Naming extends Gprbuild_Tc.Naming is
+      case Configure.Use_Test_Application is
+         when ""     =>
+            null;
+         when others =>
+            for Spec ("Application") use Configure.Use_Test_FileName & ".ads";
+            for Body ("Application") use Configure.Use_Test_FileName & ".adb";
+      end case;
+   end Naming;
 
    ----------------------------------------------------------------------------
    -- Builder

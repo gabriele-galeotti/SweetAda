@@ -11,7 +11,7 @@
 RTS     := sfp
 PROFILE := sfp
 
-USE_APPLICATION := tests/test-qemu-aarch64
+USE_TESTAPPLICATION := tests/test-qemu-aarch64
 
 ################################################################################
 # CPU.                                                                         #

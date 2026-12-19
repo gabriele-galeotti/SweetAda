@@ -5,7 +5,9 @@
 # Nios® II MAX10 10M50DAF484C7G
 #
 
+ifneq ($(MAKECMDGOALS),distclean)
 $(warning *** Warning: this platform is not supported.)
+endif
 
 ################################################################################
 # Basic system parameters.                                                     #
@@ -15,7 +17,7 @@ $(warning *** Warning: this platform is not supported.)
 RTS     := zfp
 PROFILE := zfp
 
-USE_APPLICATION := tests/test-de10-lite
+USE_TESTAPPLICATION := tests/test-de10-lite
 
 ################################################################################
 # CPU.                                                                         #

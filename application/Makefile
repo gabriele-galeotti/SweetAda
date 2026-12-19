@@ -23,42 +23,29 @@ include $(KERNEL_PARENT_PATH)/Makefile.os.in
 include $(KERNEL_PARENT_PATH)/Makefile.ut.in
 include $(KERNEL_PARENT_PATH)/Makefile.fn.in
 
-ifneq ($(filter cmd msys,$(OSTYPE)),)
-SYMLINK_MODE :=
-endif
-
-MAKEFILE_IF_IN_INCLUDED :=
--include Makefile.if.in
-
 .PHONY: configure
-configure: clean-installed-files
-ifneq ($(USE_APPLICATION),)
-ifneq ($(filter cmd msys,$(OSTYPE)),)
-	$(SYMLINK)                                        \
-                   -s $(OS_WINDOWS_SYMLINK)               \
-                   -m Makefile.if.in                      \
-                   $(USE_APPLICATION).ads application.ads \
-                   $(USE_APPLICATION).adb application.adb
+configure:
+ifneq ($(USE_TESTAPPLICATION),)
+ifeq ($(BUILD_MODE),GNATMAKE)
+ifeq ($(OSTYPE),cmd)
+	(ECHO application%s&                                       ^ \
+         ECHO $(notdir $(USE_TESTAPPLICATION)).ads&                ^ \
+         ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).ads& ^ \
+         ECHO application%b&                                       ^ \
+         ECHO $(notdir $(USE_TESTAPPLICATION)).adb&                ^ \
+         ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb) ^ \
+         > $(KERNEL_PARENT_PATH)\gnatmake.map
 else
-	$(SYMLINK)                                        \
-                   -m Makefile.if.in                      \
-                   $(USE_APPLICATION).ads application.ads \
-                   $(USE_APPLICATION).adb application.adb
+	printf "%s\n%s\n%s\n%s\n%s\n%s\n"                       \
+          "application%s"                                       \
+          "$(notdir $(USE_TESTAPPLICATION)).ads"                \
+          "$(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).ads" \
+          "application%b"                                       \
+          "$(notdir $(USE_TESTAPPLICATION)).adb"                \
+          "$(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb" \
+          > $(KERNEL_PARENT_PATH)/gnatmake.map
 endif
 endif
-
-.PHONY: clean-installed-files
-clean-installed-files:
-ifeq ($(MAKEFILE_IF_IN_INCLUDED),Y)
-ifneq ($(filter cmd msys,$(OSTYPE)),)
-	$(RMSYMLINK)                        \
-                     -s $(SYMLINK_MODE)     \
-                     $(INSTALLED_FILENAMES) \
-                     -o $(ORIGIN_FILENAMES)
-else
-	$(RM) $(INSTALLED_FILENAMES)
-endif
-	$(RM) Makefile.if.in
 endif
 
 .PHONY: clean
@@ -66,6 +53,6 @@ clean:
 	$(RM) $(CLEAN_OBJECTS_COMMON)
 
 .PHONY: distclean
-distclean: clean-installed-files clean
+distclean: clean
 	$(RM) $(DISTCLEAN_OBJECTS_COMMON)
 
