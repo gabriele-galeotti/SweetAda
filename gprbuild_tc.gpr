@@ -195,6 +195,7 @@ abstract project Gprbuild_Tc is
          -- "-gnatd.b",
          -- "-gnatd.j",
          "-gnatVa",
+         "-gnatW8",
          No_DOS_LT_Switch
          )                                 &
          EXE_Wrapper_Switches              &

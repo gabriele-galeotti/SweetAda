@@ -42,6 +42,7 @@ ADAC_SWITCHES_DEFAULT     += -gnatf  # Full error reporting.
 ADAC_SWITCHES_DEFAULT     += -gnatU  # Tag all error messages with the unique string "error:"
 #ADAC_SWITCHES_DEFAULT     += -gnatu  # List units for this compilation.
 ADAC_SWITCHES_DEFAULT     += -fverbose-asm
+ADAC_SWITCHES_DEFAULT     += -gnatW8
 
 # CC
 CC_SWITCHES_DEFAULT       += -std=c99
