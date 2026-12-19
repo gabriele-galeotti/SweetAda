@@ -18,7 +18,6 @@
 pragma Restrictions (No_Elaboration_Code);
 
 with System;
-with System.Storage_Elements;
 with Interfaces;
 with Bits;
 
@@ -34,7 +33,6 @@ is
    --========================================================================--
 
    use System;
-   use System.Storage_Elements;
    use Interfaces;
    use Bits;
 

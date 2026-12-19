@@ -15,8 +15,6 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
-pragma Restrictions (No_Elaboration_Code);
-
 with System.Storage_Elements;
 with x86;
 
@@ -111,11 +109,10 @@ is
    end record;
 
    Gdbstub_Data_Area : aliased CPU_Context_Type
-      with Volatile                => True,
-           Suppress_Initialization => True,
-           Export                  => True,
-           Convention              => Asm,
-           External_Name           => "gdbstub_data_area";
+      with Volatile      => True,
+           Export        => True,
+           Convention    => Asm,
+           External_Name => "gdbstub_data_area";
 
    type Register_Descriptor is record
       Offset : Storage_Offset;

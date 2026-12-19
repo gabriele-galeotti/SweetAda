@@ -17,10 +17,21 @@
 
 pragma Restrictions (No_Elaboration_Code);
 
+with System.Storage_Elements;
 with MMIO;
 
 package body APIC
 is
+
+   --========================================================================--
+   --                                                                        --
+   --                                                                        --
+   --                           Local declarations                           --
+   --                                                                        --
+   --                                                                        --
+   --========================================================================--
+
+   use System.Storage_Elements;
 
    --========================================================================--
    --                                                                        --
@@ -76,7 +87,10 @@ is
       return Unsigned_32
    is
    begin
-      MMIO.Write (To_Address (IOAPIC_BASEADDRESS) + IOREGSEL, Unsigned_32 (Register_Number));
+      MMIO.Write (
+         To_Address (IOAPIC_BASEADDRESS) + IOREGSEL,
+         Unsigned_32 (Register_Number)
+         );
       return MMIO.Read (To_Address (IOAPIC_BASEADDRESS) + IOWIN);
    end IOAPIC_Read;
 
@@ -88,7 +102,10 @@ is
        Value           : in Unsigned_32)
    is
    begin
-      MMIO.Write (To_Address (IOAPIC_BASEADDRESS) + IOREGSEL, Unsigned_32 (Register_Number));
+      MMIO.Write (
+         To_Address (IOAPIC_BASEADDRESS) + IOREGSEL,
+         Unsigned_32 (Register_Number)
+         );
       MMIO.Write (To_Address (IOAPIC_BASEADDRESS) + IOWIN, Value);
    end IOAPIC_Write;
 
