@@ -32,9 +32,10 @@ is
    use Interfaces;
 
    PA0 : aliased Unsigned_8
-      with Address              => System'To_Address (16#0000_FFF8#),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (16#0000_FFF8#),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
 end Veecom;
