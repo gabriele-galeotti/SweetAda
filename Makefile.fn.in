@@ -33,6 +33,16 @@ __CHARACTERS__ += p  q  r  s  t  u  v  w  x  y  z  {  |  }  ~
 __CHARACTERS_NOSLASH__ := $(subst /,,$(__CHARACTERS__))
 
 #
+# fs2bs
+#
+# Usage:
+# $(call fs2bs,list)
+#
+# Convert forward slashes to backward slashes in each item of a list.
+#
+fs2bs = $(foreach p,$1,$(subst /,\,$(p)))
+
+#
 # substring
 #
 # Usage:
@@ -170,7 +180,8 @@ list-delete = $(eval $$1 := $$(filter-out $$2,$$($$1)))
 #
 # parent-path
 #
-# Usage: $(call parent-path,<subdirectory_path>)
+# Usage:
+# $(call parent-path,<subdirectory_path>)
 #
 # *_PARENT_PATH generator function.
 #
