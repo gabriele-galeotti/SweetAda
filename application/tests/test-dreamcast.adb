@@ -1,13 +1,9 @@
 
-with Interfaces;
-with Configure;
 with CPU;
-with Dreamcast;
-with BSP;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -17,12 +13,11 @@ package body Application
    --                                                                        --
    --========================================================================--
 
-   use Interfaces;
-
    procedure Video
       with Import        => True,
            Convention    => Asm,
            External_Name => "video";
+
    procedure Roto
       with Import        => True,
            Convention    => Asm,
@@ -40,7 +35,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then

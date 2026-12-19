@@ -6,7 +6,7 @@ with Switch;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -19,9 +19,13 @@ package body Application
    use Interfaces;
 
    procedure SETR;
-   procedure SETW;
+
+   -- procedure SETW;
+
    procedure SETACK;
+
    procedure SETNOACK;
+
    procedure TX
       (Code : in Unsigned_8);
 
@@ -34,32 +38,32 @@ package body Application
    --========================================================================--
 
    procedure SETR
-      is
+   is
    begin
       MPC83xx.I2C.CR.MTX := MPC83xx.MTX_Receive;
    end SETR;
 
-   procedure SETW
-      is
-   begin
-      MPC83xx.I2C.CR.MTX := MPC83xx.MTX_Transmit;
-   end SETW;
+   -- procedure SETW
+   --    is
+   -- begin
+   --    MPC83xx.I2C.CR.MTX := MPC83xx.MTX_Transmit;
+   -- end SETW;
 
    procedure SETACK
-      is
+   is
    begin
       MPC83xx.I2C.CR.TXAK := False;
    end SETACK;
 
    procedure SETNOACK
-      is
+   is
    begin
       MPC83xx.I2C.CR.TXAK := True;
    end SETNOACK;
 
    procedure TX
       (Code : in Unsigned_8)
-      is
+   is
    begin
       MPC83xx.I2C.DR := Code;
       loop
@@ -75,7 +79,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -- GPIO test ------------------------------------------------------------
       if False then

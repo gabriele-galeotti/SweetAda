@@ -3,7 +3,7 @@ with CPU;
 with Spartan3A;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -24,15 +24,15 @@ package body Application
    -- far-end and with a BIG-endian numbering, so alias this layout with those
    -- bit indexes:
    LEDD5 : constant := 28;
-   LEDD4 : constant := 29;
-   LEDD3 : constant := 30;
+   -- LEDD4 : constant := 29;
+   -- LEDD3 : constant := 30;
    LEDD2 : constant := 31;
 
    ----------------------------------------------------------------------------
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then

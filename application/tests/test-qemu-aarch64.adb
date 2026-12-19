@@ -9,7 +9,7 @@ with Console;
 with Mutex;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -67,7 +67,7 @@ package body Application
    -- StartAP
    ----------------------------------------------------------------------------
    procedure StartAP
-      is
+   is
       CoreID      : Unsigned_8;
       C           : Character;
       Delay_Count : Integer;
@@ -98,7 +98,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -- start "application" cores --------------------------------------------
       if True then

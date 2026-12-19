@@ -7,7 +7,7 @@ with AVR;
 with ATmega328P;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -49,7 +49,7 @@ package body Application
    ----------------------------------------------------------------------------
    procedure Delay_Simple
       (NLoops : in Natural)
-      is
+   is
    begin
       for L in 1 .. NLoops loop
          for Delay_Loop_Count in Integer'First .. Integer'Last loop
@@ -62,7 +62,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       -- GPIO PIN 13 startup blink test, to verify .data relocation -----------

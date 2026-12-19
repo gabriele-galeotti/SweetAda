@@ -5,7 +5,7 @@ with CPU;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -30,7 +30,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
       Delay_Count : constant := 3_000_000;
       Dummy       : Unsigned_8;
    begin

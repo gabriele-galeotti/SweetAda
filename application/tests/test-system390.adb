@@ -5,7 +5,7 @@ with Time;
 with X3270;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -19,7 +19,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
       T  : Interfaces.Unsigned_64;
       TM : Time.TM_Time;
    begin

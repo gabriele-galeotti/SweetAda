@@ -1,6 +1,5 @@
 
 with Interfaces;
-with Bits;
 with MIPS;
 with Malta;
 with BSP;
@@ -15,7 +14,7 @@ with MC146818A;
 with Time;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -26,7 +25,6 @@ package body Application
    --========================================================================--
 
    use Interfaces;
-   use Bits;
    use Malta;
 
    Fatfs_Object : FATFS.Descriptor_Type;
@@ -43,7 +41,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then

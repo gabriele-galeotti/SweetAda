@@ -4,7 +4,7 @@ with ATmega328P;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -28,7 +28,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
       Delay_Count : constant Long_Integer := 5_000_000;
    begin
       -------------------------------------------------------------------------

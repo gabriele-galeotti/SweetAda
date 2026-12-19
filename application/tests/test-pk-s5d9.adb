@@ -1,14 +1,10 @@
 
-with Interfaces;
-with Bits;
 with CPU;
 with S5D9;
-with LCD;
-with BSP;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -18,7 +14,6 @@ package body Application
    --                                                                        --
    --========================================================================--
 
-   use Interfaces;
    use S5D9;
 
    --========================================================================--
@@ -33,7 +28,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       declare
          Delay_Count : constant := 5_000_000;

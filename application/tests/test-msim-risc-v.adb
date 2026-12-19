@@ -8,7 +8,7 @@ with System.Storage_Elements;
 with Configure;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -22,7 +22,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then

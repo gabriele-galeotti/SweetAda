@@ -1,13 +1,10 @@
 
-with System.Storage_Elements;
-with Interfaces;
-with Bits;
 with CPU;
 with NETARM;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -17,8 +14,6 @@ package body Application
    --                                                                        --
    --========================================================================--
 
-   use System.Storage_Elements;
-   use Interfaces;
    use NETARM;
 
    --========================================================================--
@@ -33,7 +28,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then

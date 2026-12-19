@@ -12,7 +12,7 @@ with Time;
 with Mutex;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -65,7 +65,7 @@ package body Application
    -- StartAP
    ----------------------------------------------------------------------------
    procedure StartAP
-      is
+   is
       HartID      : MXLEN_Type;
       C           : Character;
       Delay_Count : Integer;
@@ -96,7 +96,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -- start "application" harts --------------------------------------------
       if True then

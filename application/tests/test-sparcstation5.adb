@@ -1,18 +1,11 @@
 
-with System.Storage_Elements;
-with Ada.Characters.Latin_1;
-with Interfaces;
 with Configure;
-with Core;
-with Bits;
 with BSP;
 with CPU;
-with Z8530;
-with Sun4m;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -21,10 +14,6 @@ package body Application
    --                                                                        --
    --                                                                        --
    --========================================================================--
-
-   use System.Storage_Elements;
-   use Interfaces;
-   use Bits;
 
    --========================================================================--
    --                                                                        --
@@ -38,7 +27,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then

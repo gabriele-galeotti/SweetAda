@@ -1,12 +1,9 @@
 
-with System.Storage_Elements;
-with Interfaces;
 with CPU;
-with LEON3;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -15,9 +12,6 @@ package body Application
    --                                                                        --
    --                                                                        --
    --========================================================================--
-
-   use System.Storage_Elements;
-   use Interfaces;
 
    --========================================================================--
    --                                                                        --
@@ -31,12 +25,12 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then
          declare
-            Delay_Count : constant := 50_000_000;
+            Delay_Count : constant := 100_000_000;
          begin
             loop
                Console.Print ("hello, SweetAda", NL => True);

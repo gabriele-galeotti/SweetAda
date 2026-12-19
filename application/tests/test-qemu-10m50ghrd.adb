@@ -5,7 +5,7 @@ with BSP;
 with Console;
 
 package body Application
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -37,7 +37,7 @@ package body Application
       (Flash_Count : Unsigned_32;
        Timeout     : Unsigned_32)
       return Boolean
-      is
+   is
    begin
       return (BSP.Tick_Count - Flash_Count) > Timeout;
    end Tick_Count_Expired;
@@ -46,7 +46,7 @@ package body Application
    -- Run
    ----------------------------------------------------------------------------
    procedure Run
-      is
+   is
    begin
       -------------------------------------------------------------------------
       if True then
