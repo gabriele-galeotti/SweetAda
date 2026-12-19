@@ -194,6 +194,10 @@ export LIBUTILS_DIRECTORY
 include Makefile.os.in
 CONFIGURE_DEPS += Makefile.os.in
 
+# load complex functions
+include Makefile.fn.in
+CONFIGURE_DEPS += Makefile.fn.in
+
 # add LIBUTILS_DIRECTORY to PATH
 ifeq ($(OSTYPE),cmd)
 PATH := $(subst /,\,$(SWEETADA_PATH))\$(LIBUTILS_DIRECTORY);$(PATH)
@@ -205,9 +209,6 @@ export PATH
 # load build system utilities
 include Makefile.ut.in
 CONFIGURE_DEPS += Makefile.ut.in
-# load complex functions
-include Makefile.fn.in
-CONFIGURE_DEPS += Makefile.fn.in
 
 ################################################################################
 #                                                                              #
@@ -467,10 +468,10 @@ IMPLICIT_CLIBRARY_UNITS   :=
 #
 # Support variables.
 #
-GCCDEFINES_CPU      :=
-GNATMAKE_MAPFILE    :=
-GPR_CORE_CPU        :=
-USE_TESTAPPLICATION :=
+GCCDEFINES_CPU       :=
+GNATMAKE_FILEMAPPING :=
+GPR_CORE_CPU         :=
+USE_TESTAPPLICATION  :=
 
 #
 # Various features.
@@ -1076,7 +1077,7 @@ ifeq      ($(BUILD_MODE),GNATMAKE)
 	$(call brief-command, \
         $(GNATMAKE)                                      \
                     $(GNATMAKE_WRAPPER)                  \
-                    $(GNATMAKE_MAPFILE)                  \
+                    $(GNATMAKE_FILEMAPPING)              \
                     --RTS="$(RTS_DIRECTORY)/$(RTS_PATH)" \
                     -gnatec=$(GNATADC_FILENAME)          \
                     -D $(OBJECT_DIRECTORY)               \
