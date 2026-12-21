@@ -58,7 +58,7 @@ GCCDEFINES_CPU += __APCS_32__:APCS_32:Boolean:H                     \
                   __ARM_ARCH_6T2__:ARM_ARCH_6T2:Boolean:H           \
                   __ARM_ARCH_ISA_ARM:ARM_ARCH_ISA_ARM:Boolean:H     \
                   __ARM_ARCH_ISA_THUMB:ARM_ARCH_ISA_THUMB:Integer:P \
-                  __ARM_ARCH_PROFILE:ARM_ARCH_PROFILE:Integer:P     \
+                  __ARM_ARCH_PROFILE:ARM_ARCH_PROFILE:IntOrChar:P   \
                   __ARM_EABI__:ARM_EABI:Boolean:H                   \
                   __SOFTFP__:SOFTFP:Boolean:H                       \
                   __thumb__:THUMB:Boolean:H                         \
