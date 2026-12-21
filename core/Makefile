@@ -61,6 +61,7 @@ configure: clean-configure-files
           __ATOMIC_RELEASE:ATOMIC_RELEASE:AtomicOrder_Type:N               \
           __ATOMIC_ACQ_REL:ATOMIC_ACQ_REL:AtomicOrder_Type:N               \
           __ATOMIC_SEQ_CST:ATOMIC_SEQ_CST:AtomicOrder_Type:N               \
+          __llvm__:LLVM:Boolean:H                                          \
           __REGISTER_PREFIX__:REGISTER_PREFIX:String:U                     \
           __aarch64__:AARCH64:Boolean:H                                    \
           __arm__:ARM:Boolean:H                                            \
