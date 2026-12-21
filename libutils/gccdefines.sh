@@ -162,7 +162,7 @@ if [ "x${DEFINES_LIST}" = "x" ] ; then
 fi
 
 max_tmacro_length=0
-max_type_length=7
+max_type_length=16 # "AtomicOrder_Type"
 for i in ${DEFINES_LIST} ; do
   IFS=':' read -r i_macro i_tmacro i_type i_spec << EOF
 ${i}
@@ -197,7 +197,7 @@ format_string="%-${max_tmacro_length}s : constant %-${max_type_length}s:= %s;"
 
 gcc_output_raw=$(                                     \
                  printf "%s\n" "void ___(void) { }" | \
-                 ${TOOLCHAIN_CC} -E -P -dM -c -       \
+                 ${TOOLCHAIN_CC} -E -P -dM -          \
                 )
 exit_status=$?
 if [ "${exit_status}" != "0" ] ; then
@@ -212,42 +212,41 @@ gcc_output=$(                                                                   
 
 NL=$(printf "\n%s" "_") ; NL=${NL%_}
 
+gcc_defines_prologue=""
+gcc_defines_cpu=""
 gcc_defines=""
 gcc_defines_AtomicOrder=""
+gcc_defines_epilogue=""
 AtomicOrder_Min="-1"
 AtomicOrder_Max="-1"
+compiler_is_llvm=""
 
-gcc_defines=${gcc_defines}${NL}
-gcc_defines=${gcc_defines}$(printf "%s\n" "package ${PACKAGE_NAME}")${NL}
-gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "with Pure       => True,")${NL}
-gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "     SPARK_Mode => On")${NL}
-gcc_defines=${gcc_defines}$(printf "%s\n" "is")${NL}
-gcc_defines=${gcc_defines}${NL}
+gcc_defines_prologue=${gcc_defines_prologue}${NL}
+gcc_defines_prologue=${gcc_defines_prologue}$(printf "%s\n" "pragma Style_Checks (Off);")${NL}
+gcc_defines_prologue=${gcc_defines_prologue}${NL}
+gcc_defines_prologue=${gcc_defines_prologue}$(printf "%s\n" "package ${PACKAGE_NAME}")${NL}
+gcc_defines_prologue=${gcc_defines_prologue}$(printf "%s%s\n" "${indent}" "with Pure       => True,")${NL}
+gcc_defines_prologue=${gcc_defines_prologue}$(printf "%s%s\n" "${indent}" "     SPARK_Mode => On")${NL}
+gcc_defines_prologue=${gcc_defines_prologue}$(printf "%s\n" "is")${NL}
+gcc_defines_prologue=${gcc_defines_prologue}${NL}
 
-# special handling for ARM
-if [ "x${CPU}" = "xARM" ] ; then
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_A : constant := 65;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_M : constant := 77;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_R : constant := 82;")${NL}
-  gcc_defines=${gcc_defines}${NL}
-fi
 # special handling for MIPS
 if [ "x${CPU}" = "xMIPS" ] ; then
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS1    : constant := 1;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS2    : constant := 2;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS3    : constant := 3;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS4    : constant := 4;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32   : constant := 32;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R2 : constant := 33;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R3 : constant := 34;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R5 : constant := 36;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R6 : constant := 37;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64   : constant := 64;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R2 : constant := 65;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R3 : constant := 66;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R5 : constant := 68;")${NL}
-  gcc_defines=${gcc_defines}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R6 : constant := 69;")${NL}
-  gcc_defines=${gcc_defines}${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS1    : constant := 1;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS2    : constant := 2;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS3    : constant := 3;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS4    : constant := 4;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32   : constant := 32;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R2 : constant := 33;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R3 : constant := 34;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R5 : constant := 36;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS32R6 : constant := 37;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64   : constant := 64;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R2 : constant := 65;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R3 : constant := 66;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R5 : constant := 68;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "MIPS_ISA_MIPS64R6 : constant := 69;")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}${NL}
   gcc_output=$(
                printf "%s" "${gcc_output}"       | \
                sed -e "s|_MIPS_ISA_MIPS1|1|"       \
@@ -275,9 +274,13 @@ EOF
   IFS='!'
   found=
   for d in ${gcc_output} ; do
-    if [ "${d%%=*}" = "${i_macro}" ] ; then
+    define="${d%%=*}"
+    value="${d#*=}"
+    if [ "${define}" = "__llvm__" ] && [ "${value}" = "1" ] ; then
+      compiler_is_llvm="Y"
+    fi
+    if [ "${define}" = "${i_macro}" ] ; then
       found=Y
-      value="${d#*=}"
       break
     fi
   done
@@ -288,6 +291,14 @@ EOF
       HBoolean)          if [ $((value)) -ne 0 ] ; then value="True" ; else value="False" ; fi ;;
       N|NInteger)        if [ "x${value}" = "x" ] ; then value="-1" ; else value=$(convert_hex ${value}) ; fi ;;
       P|PInteger)        if [ $((value)) -lt 1 ] ; then value="-1" ; else value=$(convert_hex ${value}) ; fi ;;
+      PIntOrChar)
+        if [ ${value%"${value#?}"} = "'" ] ; then
+          i_spec=""
+          i_type="Character"
+        else
+          i_type="Integer"
+        fi
+        ;;
       SString)           if [ "x${value}" = "x" ] ; then value="\"\"" ; fi ;;
       UString)           if [ "x${value}" = "x" ] ; then value="\"\"" ; else value="\"${value}\"" ; fi ;;
       NAtomicOrder_Type)
@@ -309,6 +320,7 @@ EOF
     case ${i_spec}${i_type} in
       BBoolean|HBoolean)     value="False" ;;
       N|NInteger|P|PInteger) value="-1" ;;
+      Character)             value="'?'" ;;
       SString|UString)       value="\"\"" ;;
       NAtomicOrder_Type)     value="-1" ;;
       *)
@@ -327,10 +339,31 @@ done
 gcc_defines=${gcc_defines}${NL}
 gcc_defines=${gcc_defines}"${indent}""subtype AtomicOrder_Type is Integer range ${AtomicOrder_Min} .. ${AtomicOrder_Max};"${NL}
 gcc_defines=${gcc_defines}${gcc_defines_AtomicOrder}
-gcc_defines=${gcc_defines}${NL}
-gcc_defines=${gcc_defines}$(printf "%s\n" "end ${PACKAGE_NAME};")${NL}
 
-printf "%s" "${gcc_defines}" > ${OUTPUT_FILENAME}
+gcc_defines_epilogue=${gcc_defines_epilogue}${NL}
+gcc_defines_epilogue=${gcc_defines_epilogue}$(printf "%s\n" "end ${PACKAGE_NAME};")${NL}
+
+# special handling for ARM
+if [ "x${CPU}" = "xARM" ] ; then
+  if [ "x${compiler_is_llvm}" = "xY" ] ; then
+    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_A : constant Character := 'A';")${NL}
+    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_M : constant Character := 'M';")${NL}
+    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_R : constant Character := 'R';")${NL}
+    gcc_defines_cpu=${gcc_defines_cpu}${NL}
+  else
+    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_A : constant := 65;")${NL}
+    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_M : constant := 77;")${NL}
+    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_R : constant := 82;")${NL}
+    gcc_defines_cpu=${gcc_defines_cpu}${NL}
+  fi
+fi
+
+printf "%s%s%s%s"           \
+  "${gcc_defines_prologue}" \
+  "${gcc_defines_cpu}"      \
+  "${gcc_defines}"          \
+  "${gcc_defines_epilogue}" \
+  > ${OUTPUT_FILENAME}
 
 if [ "x${VERBOSE}" = "xY" ] ; then
   log_print "${SCRIPT_FILENAME}: ${OUTPUT_FILENAME}: done."

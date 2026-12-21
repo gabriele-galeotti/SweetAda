@@ -239,7 +239,7 @@ if ($defines_list.Length -lt 1)
 }
 
 $max_tmacro_length = 0
-$max_type_length = "Boolean".Length
+$max_type_length = "AtomicOrder_Type".Length
 foreach ($i in $defines_list)
 {
   $i_splitted = $i.Split(":")
@@ -275,7 +275,6 @@ if ($max_type_length -gt 0)
 {
   $max_type_length++
 }
-$bseparator = " " * ($max_type_length - "Boolean".Length)
 
 $indent = "   "
 
@@ -289,7 +288,7 @@ $pinfo.RedirectStandardInput = $true
 $pinfo.RedirectStandardError = $true
 $pinfo.RedirectStandardOutput = $true
 $pinfo.FileName = $gcc
-$pinfo.Arguments = $gcc_args + " -E -P -dM -c -"
+$pinfo.Arguments = $gcc_args + " -E -P -dM -"
 $p = New-Object System.Diagnostics.Process
 $p.StartInfo = $pinfo
 try
@@ -316,47 +315,44 @@ catch
   ExitWithCode 1
 }
 $gcc_output_raw = $stdout
-
 $gcc_output = $gcc_output_raw.Split($nl, [StringSplitOptions]::RemoveEmptyEntries)
 
+$gcc_defines_prologue = ""
+$gcc_defines_cpu = ""
 $gcc_defines = ""
 $gcc_defines_AtomicOrder = ""
+$gcc_defines_epilogue = ""
 [int]$AtomicOrder_Min = -1
 [int]$AtomicOrder_Max = -1
+$compiler_is_llvm = $false
 
-$gcc_defines += $nl
-$gcc_defines += "package $($package_name)" + $nl
-$gcc_defines += "$($indent)with Pure       => True," + $nl
-$gcc_defines += "$($indent)     SPARK_Mode => On" + $nl
-$gcc_defines += "is" + $nl
-$gcc_defines += $nl
+$gcc_defines_prologue += $nl
+$gcc_defines_prologue += "pragma Style_Checks (Off);" + $nl
+$gcc_defines_prologue += $nl
+$gcc_defines_prologue += "package $($package_name)" + $nl
+$gcc_defines_prologue += "$($indent)with Pure       => True," + $nl
+$gcc_defines_prologue += "$($indent)     SPARK_Mode => On" + $nl
+$gcc_defines_prologue += "is" + $nl
+$gcc_defines_prologue += $nl
 
-# special handling for ARM
-if ($cpu -eq "ARM")
-{
-  $gcc_defines += "$($indent)ARM_ARCH_PROFILE_A : constant := 65;" + $nl
-  $gcc_defines += "$($indent)ARM_ARCH_PROFILE_M : constant := 77;" + $nl
-  $gcc_defines += "$($indent)ARM_ARCH_PROFILE_R : constant := 82;" + $nl
-  $gcc_defines += $nl
-}
 # special handling for MIPS
 if ($cpu -eq "MIPS")
 {
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS1    : constant := 1;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS2    : constant := 2;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS3    : constant := 3;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS4    : constant := 4;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS32   : constant := 32;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS32R2 : constant := 33;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS32R3 : constant := 34;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS32R5 : constant := 36;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS32R6 : constant := 37;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS64   : constant := 64;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS64R2 : constant := 65;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS64R3 : constant := 66;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS64R5 : constant := 68;" + $nl
-  $gcc_defines += "$($indent)MIPS_ISA_MIPS64R6 : constant := 69;" + $nl
-  $gcc_defines += $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS1    : constant := 1;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS2    : constant := 2;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS3    : constant := 3;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS4    : constant := 4;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS32   : constant := 32;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS32R2 : constant := 33;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS32R3 : constant := 34;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS32R5 : constant := 36;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS32R6 : constant := 37;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS64   : constant := 64;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS64R2 : constant := 65;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS64R3 : constant := 66;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS64R5 : constant := 68;" + $nl
+  $gcc_defines_cpu += "$($indent)MIPS_ISA_MIPS64R6 : constant := 69;" + $nl
+  $gcc_defines_cpu += $nl
   $gcc_output = $gcc_output                          `
                   -Replace "_MIPS_ISA_MIPS1","1"     `
                   -Replace "_MIPS_ISA_MIPS2","2"     `
@@ -389,9 +385,25 @@ foreach ($i in $defines_list)
     $define = $line.Split(" ", 3)
     $macro = $define[1]
     $value = $define[2]
+    if (($macro -eq "__llvm__") -and ($value -eq 1))
+    {
+      $compiler_is_llvm = $true
+    }
     if ($i_macro -eq $macro)
     {
       $found = "Y"
+      if ($i_type -eq "IntOrChar")
+      {
+        if ($value.StartsWith("'"))
+        {
+          $i_spec = ""
+          $i_type = "Character"
+        }
+        else
+        {
+          $i_type = "Integer"
+        }
+      }
       switch ("$($i_spec)$($i_type)")
       {
         { $_ -eq "BBoolean" }
@@ -402,6 +414,8 @@ foreach ($i in $defines_list)
           { if ([string]::IsNullOrEmpty($value)) { $value = "-1" } else { $value = $(ConvertHex $value) } }
         { ($_ -eq "P") -or ($_ -eq "PInteger") }
           { if ([int]$value -lt 1) { $value = "-1" } else { $value = $(ConvertHex $value) } }
+        { $_ -eq "Character" }
+          { }
         { $_ -eq "SString" }
           { if ([string]::IsNullOrEmpty($value)) { $value = "`"`"" } }
         { $_ -eq "UString" }
@@ -440,6 +454,8 @@ foreach ($i in $defines_list)
         ($_ -eq "PInteger")          -or `
         ($_ -eq "NAtomicOrder_Type") }
         { $value = "-1" }
+      { ($_ -eq "Character") }
+        { $value = "?" }
       { ($_ -eq "SString") -or ($_ -eq "UString") }
         { $value = "`"`"" }
       default
@@ -464,14 +480,39 @@ foreach ($i in $defines_list)
 $gcc_defines += $nl
 $gcc_defines += "$($indent)subtype AtomicOrder_Type is Integer range $($AtomicOrder_Min) .. $($AtomicOrder_Max);" + $nl
 $gcc_defines += $gcc_defines_AtomicOrder
-$gcc_defines += $nl
-$gcc_defines += "end $($package_name);" + $nl
+
+$gcc_defines_epilogue += $nl
+$gcc_defines_epilogue += "end $($package_name);" + $nl
+
+# special handling for ARM
+if ($cpu -eq "ARM")
+{
+  if ($compiler_is_llvm)
+  {
+    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_A : constant Character := 'A';" + $nl
+    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_M : constant Character := 'M';" + $nl
+    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_R : constant Character := 'R';" + $nl
+    $gcc_defines_cpu += $nl
+  }
+  else
+  {
+    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_A : constant := 65;" + $nl
+    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_M : constant := 77;" + $nl
+    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_R : constant := 82;" + $nl
+    $gcc_defines_cpu += $nl
+  }
+}
 
 try
 {
   Remove-Item -Path $output_filename -Force -ErrorAction Ignore
   New-Item -Name $output_filename -ItemType File | Out-Null
-  Add-Content -Path $output_filename -Value $gcc_defines -NoNewLine
+  Add-Content -Path $output_filename -Value ( `
+    $gcc_defines_prologue                   + `
+    $gcc_defines_cpu                        + `
+    $gcc_defines                            + `
+    $gcc_defines_epilogue                     `
+    ) -NoNewLine
 }
 catch
 {
