@@ -43,6 +43,20 @@ __CHARACTERS_NOSLASH__ := $(subst /,,$(__CHARACTERS__))
 fs2bs = $(foreach p,$1,$(subst /,\,$(p)))
 
 #
+# remove-ts
+#
+# Usage:
+# $(call remove-ts,path)
+#
+# Remove the trailing (back-)slash in a path.
+#
+ifeq ($(OSTYPE),cmd)
+remove-ts = $(patsubst %/,%,$(patsubst %\,%/,$1))
+else
+remove-ts = $(patsubst %/,%,$1)
+endif
+
+#
 # substring
 #
 # Usage:
