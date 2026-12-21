@@ -11,13 +11,9 @@
 INCLUDE_DIRECTORIES += $(APPLICATION_DIRECTORY)
 
 ifneq ($(USE_TESTAPPLICATION),)
-ifeq ($(dir $(USE_TESTAPPLICATION)),tests/)
-INCLUDE_DIRECTORIES += $(APPLICATION_DIRECTORY)/tests
+INCLUDE_DIRECTORIES += $(APPLICATION_DIRECTORY)/$(call remove-ts,$(dir $(USE_TESTAPPLICATION)))
 ifeq ($(BUILD_MODE),GNATMAKE)
 GNATMAKE_FILEMAPPING := -gnatem=gnatmake.map
-endif
-else
-$(warning *** Warning: $(USE_TESTAPPLICATION) could be an invalid filename.)
 endif
 endif
 

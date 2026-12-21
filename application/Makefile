@@ -28,12 +28,12 @@ configure:
 ifneq ($(USE_TESTAPPLICATION),)
 ifeq ($(BUILD_MODE),GNATMAKE)
 ifeq ($(OSTYPE),cmd)
-	(ECHO application%s&                                       ^ \
-         ECHO $(notdir $(USE_TESTAPPLICATION)).ads&                ^ \
-         ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).ads& ^ \
-         ECHO application%b&                                       ^ \
-         ECHO $(notdir $(USE_TESTAPPLICATION)).adb&                ^ \
-         ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb) ^ \
+	(ECHO application%%s&                                      \
+         ECHO $(notdir $(USE_TESTAPPLICATION)).ads&                \
+         ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).ads& \
+         ECHO application%%b&                                      \
+         ECHO $(notdir $(USE_TESTAPPLICATION)).adb&                \
+         ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb) \
          > $(KERNEL_PARENT_PATH)\gnatmake.map
 else
 	printf "%s\n%s\n%s\n%s\n%s\n%s\n"                       \
