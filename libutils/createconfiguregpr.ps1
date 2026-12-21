@@ -339,12 +339,12 @@ $configuregpr += $(print_I "                                     );") + $nl
 $configuregpr += $(print_I "Implicit_ALI_Units                := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar IMPLICIT_ALI_UNITS).Trim(" ") $indentation_level $indentl)
 $configuregpr += $(print_I "                                     );") + $nl
-$use_testapplication = GetEnvVar USE_TESTAPPLICATION
+$use_testapplication = $(GetEnvVar USE_TESTAPPLICATION)
 $configuregpr += $(print_I "Use_Test_Application              := `"$($use_testapplication)`";") + $nl
-$test_filename = "";
+$test_filename = ""
 if (-not [string]::IsNullOrEmpty($use_testapplication))
 {
-  $test_filename = Split-Path $use_testapplication -LeafBase
+  $test_filename = Split-Path -Path $use_testapplication -Leaf
 }
 $configuregpr += $(print_I "Use_Test_FileName                 := `"$($test_filename)`";") + $nl
 $configuregpr += $(print_V) + $nl
