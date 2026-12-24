@@ -66,12 +66,14 @@ library project Cpu is
          Source_Files_Exist := "Y";
          for Languages use ("Asm_Cpp");
          for Source_Files use (
+            "L_adddi3.S",
             "L_adddi3_s8.S",
             "L_ashrdi3.S",
             "L_cmpdi2.S",
             "L_cmpdi2_s8.S",
             "L_divmodhi4.S",
             "L_divmodsi4.S",
+            "L_muldi3.S",
             "L_muldi3_6.S",
             "L_mulsidi3.S",
             "L_negsi2.S",
