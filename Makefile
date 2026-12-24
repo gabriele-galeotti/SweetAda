@@ -1641,8 +1641,8 @@ endif
 ifeq ($(USE_LIBM),Y)
 	@$(call echo-print,"LIBM FILENAME:           $(LIBM_FILENAME)")
 endif
-	@$(call echo-print,"RTS:                     $(RTS)")
 	@$(call echo-print,"RTS DIRECTORY            $(RTS_DIRECTORY)")
+	@$(call echo-print,"RTS:                     $(RTS)")
 ifneq ($(RTS),)
 	@$(call echo-print,"RTS PATH:                $(RTS_PATH)")
 endif
