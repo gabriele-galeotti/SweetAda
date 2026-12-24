@@ -202,6 +202,7 @@ is
          Exceptions.Vector_Table (IRQ_Index (PIT0_PIF, True)) := To_U32 (VH_PIT0'Address);
          Timer_Init;
       end;
+      Tick_Count := 0;
       CPU.Irq_Enable;
       -------------------------------------------------------------------------
    end Setup;
