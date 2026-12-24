@@ -64,11 +64,16 @@ library project Cpu is
          null;
       when others =>
          Source_Files_Exist := "Y";
-         for Languages use ("Asm_Cpp");
+         for Languages use ("Asm_Cpp", "Ada");
          for Source_Files use (
             "L_mulsi3.S",
             "L_divsi3.S",
-            "L_modsi3.S"
+            "L_modsi3.S",
+            "gcc.ads", "gcc-types.ads",
+            "libgcc.adb", "libgcc.ads",
+            "libgcc-udivmoddi4.adb",
+            "libgcc-udivdi3.adb",
+            "libgcc-umoddi3.adb"
             );
    end case;
 
