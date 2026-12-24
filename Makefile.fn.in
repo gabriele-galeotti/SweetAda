@@ -33,28 +33,23 @@ __CHARACTERS__ += p  q  r  s  t  u  v  w  x  y  z  {  |  }  ~
 __CHARACTERS_NOSLASH__ := $(subst /,,$(__CHARACTERS__))
 
 #
-# fs2bs
+# variable list handling
 #
 # Usage:
-# $(call fs2bs,list)
+# $(call list-create,<variable_name>,item)
+# $(call list-insert,<variable_name>,item)
+# $(call list-append,<variable_name>,item)
+# $(call list-delete,<variable_name>,item)
 #
-# Convert forward slashes to backward slashes in each item of a list.
+# list-create: create a list (with initialization items).
+# list-insert: head-insert an item to a list.
+# list-append: tail-append an item to a list.
+# list-delete: delete an item from a list.
 #
-fs2bs = $(foreach p,$1,$(subst /,\,$(p)))
-
-#
-# remove-ts
-#
-# Usage:
-# $(call remove-ts,path)
-#
-# Remove the trailing (back-)slash in a path.
-#
-ifeq ($(OSTYPE),cmd)
-remove-ts = $(patsubst %/,%,$(patsubst %\,%/,$1))
-else
-remove-ts = $(patsubst %/,%,$1)
-endif
+list-create = $(eval $$1 := $$2)
+list-insert = $(eval $$1 := $$2 $$($$1))
+list-append = $(eval $$1 := $$($$1) $$2)
+list-delete = $(eval $$1 := $$(filter-out $$2,$$($$1)))
 
 #
 # substring
@@ -75,6 +70,79 @@ substring = $(strip \
                )\
               $(eval __t__ := $(wordlist $2,$3,$(__t__)))\
              )$(subst $(DEL),$(SPACE),$(subst $(SPACE),,$(__t__)))
+
+#
+# fs2bs
+#
+# Usage:
+# $(call fs2bs,list)
+#
+# Convert forward slash to backward slash in each item of a list.
+#
+fs2bs = $(foreach p,$1,$(subst /,\,$(p)))
+
+#
+# remove-ts
+#
+# Usage:
+# $(call remove-ts,path)
+#
+# Remove the trailing (back-)slash in a path.
+#
+ifeq ($(OSTYPE),cmd)
+remove-ts = $(patsubst %/,%,$(patsubst %\,%/,$1))
+else
+remove-ts = $(patsubst %/,%,$1)
+endif
+
+#
+# parent-path
+#
+# Usage:
+# $(call parent-path,<subdirectory_path>)
+#
+# *_PARENT_PATH generator function. Path separator must be a forward slash.
+#
+parent-path = $(if $1,$(patsubst %/,%,$(strip \
+                $(eval __t__ := $(subst $(SPACE),,$1/))\
+                $(eval \
+                  $$(foreach c,$$(__CHARACTERS_NOSLASH__),\
+                    $$(eval \
+                      __t__ := $$$$(subst $$$$(c),,$$(__t__))\
+                      )\
+                    )\
+                 )\
+                $(subst /,../,$(__t__))\
+               )),.)
+
+#
+# create-emptyfile
+#
+# Usage:
+# $(call create-emptyfile,filename)
+#
+# Create an empty file.
+#
+ifeq ($(OSTYPE),cmd)
+create-emptyfile = TYPE nul>$1
+else
+create-emptyfile = touch $1
+endif
+
+#
+# ls-dirs
+#
+# Usage:
+# $(call ls-dirs)
+#
+# Print all directories in the current working directory.
+#
+ifeq ($(OSTYPE),cmd)
+ls-dirs = DIR /A:D /B *
+else
+__ls-dirs-ts__ = ls -A -d */
+ls-dirs = $(foreach d,$(call __ls-dirs-ts__),$(patsubst %/,%,$(d)))
+endif
 
 #
 # unquote
@@ -142,74 +210,6 @@ brief-command = $(if $(findstring Y,$(VERBOSE)),$1,$(if $2,$(call brief-text,$2,
 else
 brief-command = $(if $(findstring Y,$(VERBOSE)),$1,$(if $2,$(call brief-text,$2,$3);$1,@$1))
 endif
-
-#
-# ls-dirs
-#
-# Usage:
-# $(call ls-dirs)
-#
-# Print all directories in the current working directory.
-#
-ifeq ($(OSTYPE),cmd)
-ls-dirs = DIR /A:D /B *
-else
-__ls-dirs-ts__ = ls -A -d */
-ls-dirs = $(foreach d,$(call __ls-dirs-ts__),$(patsubst %/,%,$(d)))
-endif
-
-#
-# create-emptyfile
-#
-# Usage:
-# $(call create-emptyfile,filename)
-#
-# Create an empty file.
-#
-ifeq ($(OSTYPE),cmd)
-create-emptyfile = TYPE nul>$1
-else
-create-emptyfile = touch $1
-endif
-
-#
-# variable list handling
-#
-# Usage:
-# $(call list-create,<variable_name>,item)
-# $(call list-insert,<variable_name>,item)
-# $(call list-append,<variable_name>,item)
-# $(call list-delete,<variable_name>,item)
-#
-# list-create: create a list (with initialization items).
-# list-insert: head-insert an item to a list.
-# list-append: tail-append an item to a list.
-# list-delete: delete an item from a list.
-#
-list-create = $(eval $$1 := $$2)
-list-insert = $(eval $$1 := $$2 $$($$1))
-list-append = $(eval $$1 := $$($$1) $$2)
-list-delete = $(eval $$1 := $$(filter-out $$2,$$($$1)))
-
-#
-# parent-path
-#
-# Usage:
-# $(call parent-path,<subdirectory_path>)
-#
-# *_PARENT_PATH generator function.
-#
-parent-path = $(if $1,$(patsubst %/,%,$(strip \
-                $(eval __t__ := $(subst $(SPACE),,$1/))\
-                $(eval \
-                  $$(foreach c,$$(__CHARACTERS_NOSLASH__),\
-                    $$(eval \
-                      __t__ := $$$$(subst $$$$(c),,$$(__t__))\
-                      )\
-                    )\
-                 )\
-                $(subst /,../,$(__t__))\
-               )),.)
 
 # MAKEFILE_FN_IN_INCLUDED
 endif
