@@ -42,6 +42,11 @@ endif
 LIBRARY_NAME := cpu
 
 OBJECTS :=
+ifneq ($(USE_LIBGCC),Y)
+ifneq ($(CPU_MODEL),POWERPC64)
+OBJECTS += $(OBJ_DIRECTORY)/libgcc.o
+endif
+endif
 
 .PHONY: all
 all: $(OBJ_DIRECTORY)/lib$(LIBRARY_NAME).a
