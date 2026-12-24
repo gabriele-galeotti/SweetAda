@@ -29,6 +29,14 @@ is
    --                                                                        --
    --========================================================================--
 
+   function MulDI3
+      (M1 : GCC.Types.UDI_Type;
+       M2 : GCC.Types.UDI_Type)
+      return GCC.Types.UDI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__muldi3";
+
    function DivDI3
       (N : GCC.Types.DI_Type;
        D : GCC.Types.DI_Type)
