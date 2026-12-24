@@ -43,6 +43,7 @@
 # USE_CLIBRARY
 # ADAC_SWITCHES_RTS
 # CC_SWITCHES_RTS
+# GCC_SWITCHES_CPU
 # GCC_SWITCHES_PLATFORM
 # LOWLEVEL_FILES_PLATFORM
 # GCC_SWITCHES_LOWLEVEL_PLATFORM
@@ -247,6 +248,10 @@ if [ "x${string}" != "x" ] ; then configuregpr=${configuregpr}${string}${NL} ; f
 configuregpr=${configuregpr}$(print_I "                                     );")${NL}
 configuregpr=${configuregpr}$(print_I "CC_Switches_RTS                   := (")${NL}
 string=$(print_list "${CC_SWITCHES_RTS}" "${INDENTATION_LEVEL}" "${INDENTL}")
+if [ "x${string}" != "x" ] ; then configuregpr=${configuregpr}${string}${NL} ; fi
+configuregpr=${configuregpr}$(print_I "                                     );")${NL}
+configuregpr=${configuregpr}$(print_I "GCC_Switches_Cpu                  := (")${NL}
+string=$(print_list "${GCC_SWITCHES_CPU}" "${INDENTATION_LEVEL}" "${INDENTL}")
 if [ "x${string}" != "x" ] ; then configuregpr=${configuregpr}${string}${NL} ; fi
 configuregpr=${configuregpr}$(print_I "                                     );")${NL}
 configuregpr=${configuregpr}$(print_I "GCC_Switches_Platform             := (")${NL}

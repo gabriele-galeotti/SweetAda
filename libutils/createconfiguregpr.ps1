@@ -42,6 +42,7 @@
 # USE_CLIBRARY
 # ADAC_SWITCHES_RTS
 # CC_SWITCHES_RTS
+# GCC_SWITCHES_CPU
 # GCC_SWITCHES_PLATFORM
 # GCC_SWITCHES_STARTUP
 # INCLUDE_DIRECTORIES
@@ -320,6 +321,9 @@ $configuregpr += $(print_list $(GetEnvVar ADAC_SWITCHES_RTS).Trim(" ") $indentat
 $configuregpr += $(print_I "                                     );") + $nl
 $configuregpr += $(print_I "CC_Switches_RTS                   := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar CC_SWITCHES_RTS).Trim(" ") $indentation_level $indentl)
+$configuregpr += $(print_I "                                     );") + $nl
+$configuregpr += $(print_I "GCC_Switches_Cpu                  := (") + $nl
+$configuregpr += $(print_list $(GetEnvVar GCC_SWITCHES_CPU).Trim(" ") $indentation_level $indentl)
 $configuregpr += $(print_I "                                     );") + $nl
 $configuregpr += $(print_I "GCC_Switches_Platform             := (") + $nl
 $configuregpr += $(print_list $(GetEnvVar GCC_SWITCHES_PLATFORM).Trim(" ") $indentation_level $indentl)

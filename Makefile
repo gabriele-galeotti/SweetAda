@@ -242,8 +242,8 @@ CONFIGUREGPR_FILENAME := configure.gpr
 GPRBUILD_DEPS :=
 
 # cleaning
-CLEAN_OBJECTS_COMMON     := *.a *.aout *.bin *.d *.dwo *.elf *.hex *.log *.lst \
-                            *.map *.o *.out* *.srec *.td *.tmp
+CLEAN_OBJECTS_COMMON     := *.a *.aout *.bin *.d *.dwo *.elf *.hex *.log *.lst  \
+                            *.o *.out* *.srec *.td *.tmp $(KERNEL_BASENAME).map
 DISTCLEAN_OBJECTS_COMMON := $(GNATTDI_FILENAME)      \
                             $(GNATADC_FILENAME)      \
                             $(CONFIGUREGPR_FILENAME)
@@ -435,6 +435,13 @@ CPP_SWITCHES_WARNING  :=
 CC_SWITCHES_WARNING   :=
 CXXC_SWITCHES_WARNING :=
 
+
+#
+# Initialize cpu-dependent toolchain switches.
+#
+GCC_SWITCHES_CPU :=
+LD_SWITCHES_CPU  :=
+
 #
 # Initialize platform-dependent toolchain switches.
 #
@@ -466,17 +473,13 @@ IMPLICIT_CORE_UNITS       :=
 IMPLICIT_CLIBRARY_UNITS   :=
 
 #
-# Support variables.
+# Support variables & parameters.
 #
-GCCDEFINES_CPU       :=
-GNATMAKE_FILEMAPPING :=
-GPR_CORE_CPU         :=
-USE_TESTAPPLICATION  :=
-
-#
-# Various features.
-#
+GPR_CORE_CPU            :=
+GCCDEFINES_CPU          :=
+GNATMAKE_FILEMAPPING    :=
 GNATBIND_SECONDARYSTACK :=
+USE_TESTAPPLICATION     :=
 ENABLE_SPLIT_DWARF      :=
 
 #
@@ -815,16 +818,18 @@ export                                \
        CONFIGURE_FILES_PLATFORM       \
        ADAC_SWITCHES_RTS              \
        CC_SWITCHES_RTS                \
+       GCC_SWITCHES_CPU               \
        GCC_SWITCHES_PLATFORM          \
        LOWLEVEL_FILES_PLATFORM        \
        GCC_SWITCHES_LOWLEVEL_PLATFORM \
+       LD_SCRIPT                      \
+       LD_SWITCHES_CPU                \
        EXTERNAL_OBJECTS               \
        EXTERNAL_ALIS                  \
        STACK_LIMIT                    \
        GNATBIND_SECONDARYSTACK        \
        USE_TESTAPPLICATION            \
        KERNEL_ENTRY_POINT             \
-       LD_SCRIPT                      \
        PREBUILD_COMMAND               \
        POSTBUILD_COMMAND              \
        OS_WINDOWS_SYMLINK
@@ -1357,13 +1362,21 @@ kernel-info: kernel-libinfo             \
 .PHONY: kernel-start
 kernel-start:
 	@$(call echo-print,"")
+ifneq ($(SUBPLATFORM),.)
+	@$(call echo-print,"$(PLATFORM)/$(SUBPLATFORM): start kernel build.")
+else
 	@$(call echo-print,"$(PLATFORM): start kernel build.")
+endif
 	@$(call echo-print,"")
 
 .PHONY: kernel-end
 kernel-end:
 	@$(call echo-print,"")
+ifneq ($(SUBPLATFORM),.)
+	@$(call echo-print,"$(PLATFORM)/$(SUBPLATFORM): kernel compiled successfully.")
+else
 	@$(call echo-print,"$(PLATFORM): kernel compiled successfully.")
+endif
 	@$(call echo-print,"")
 
 #
@@ -1621,31 +1634,33 @@ ifneq ($(TOOLCHAIN_NAME),)
 	@$(call echo-print,"AS VERSION:              $(AS_VERSION)")
 	@$(call echo-print,"LD VERSION:              $(LD_VERSION)")
 endif
-	@$(call echo-print,"RTS:                     $(RTS)")
-	@$(call echo-print,"GNAT.ADC PROFILE:        $(PROFILE)")
-	@$(call echo-print,"ADA MODE:                $(ADA_MODE)")
+	@$(call echo-print,"GCC MULTIDIR:            $(GCC_MULTIDIR)")
 ifeq ($(USE_LIBGCC),Y)
 	@$(call echo-print,"LIBGCC FILENAME:         $(LIBGCC_FILENAME)")
 endif
 ifeq ($(USE_LIBM),Y)
 	@$(call echo-print,"LIBM FILENAME:           $(LIBM_FILENAME)")
 endif
+	@$(call echo-print,"RTS:                     $(RTS)")
+	@$(call echo-print,"RTS DIRECTORY            $(RTS_DIRECTORY)")
+ifneq ($(RTS),)
+	@$(call echo-print,"RTS PATH:                $(RTS_PATH)")
+endif
+	@$(call echo-print,"GNAT.ADC PROFILE:        $(PROFILE)")
+	@$(call echo-print,"ADA MODE:                $(ADA_MODE)")
 	@$(call echo-print,"USE CLIBRARY:            $(USE_CLIBRARY)")
 	@$(call echo-print,"ELABORATION MODEL:       $(ELABORATION_MODEL)")
 	@$(call echo-print,"OPTIMIZATION LEVEL:      $(OPTIMIZATION_LEVEL)")
 ifneq ($(TOOLCHAIN_NAME),)
 	@$(call echo-print,"ADA GCC SWITCHES (RTS):  $(strip $(ADAC_SWITCHES_RTS))")
 	@$(call echo-print,"C GCC SWITCHES (RTS):    $(strip $(CC_SWITCHES_RTS))")
+	@$(call echo-print,"GCC SWITCHES (CPU):      $(strip $(GCC_SWITCHES_CPU))")
 	@$(call echo-print,"GCC SWITCHES (PLATFORM): $(strip $(GCC_SWITCHES_PLATFORM))")
-	@$(call echo-print,"GCC MULTIDIR:            $(GCC_MULTIDIR)")
-	@$(call echo-print,"RTS DIRECTORY            $(RTS_DIRECTORY)")
-ifneq ($(RTS),)
-	@$(call echo-print,"RTS PATH:                $(RTS_PATH)")
-endif
 	@$(call echo-print,"LOWLEVEL FILES:          $(strip $(LOWLEVEL_FILES_PLATFORM))")
 	@$(call echo-print,"GCC SWITCHES (LOWLEVEL): $(strip $(GCC_SWITCHES_LOWLEVEL_PLATFORM))")
+	@$(call echo-print,"LD SWITCHES (CPU):       $(strip $(LD_SWITCHES_CPU))")
+	@$(call echo-print,"LD SWITCHES (PLATFORM):  $(strip $(LD_SWITCHES_PLATFORM))")
 	@$(call echo-print,"LD SCRIPT:               $(LD_SCRIPT)")
-	@$(call echo-print,"LD SWITCHES:             $(strip $(LD_SWITCHES_PLATFORM))")
 	@$(call echo-print,"OBJCOPY SWITCHES:        $(strip $(OBJCOPY_SWITCHES_PLATFORM))")
 	@$(call echo-print,"OBJDUMP SWITCHES:        $(strip $(OBJDUMP_SWITCHES_PLATFORM))")
 endif
@@ -1778,7 +1793,10 @@ endif
 	$(MAKE) $(MAKE_MODULES_ARGS) clean
 ifneq ($(PLATFORM),)
 ifeq ($(filter $(PLATFORM),$(PLATFORMS)),$(PLATFORM))
-	$(MAKE) $(MAKE_PLATFORM_ARGS) clean
+	$(MAKE)                             \
+                PLATFORM=$(PLATFORM)        \
+                SUBPLATFORM=$(SUBPLATFORM)  \
+                $(MAKE_PLATFORM_ARGS) clean
 endif
 endif
 	$(RM) $(CLEAN_OBJECTS)
@@ -1811,7 +1829,10 @@ endif
 	$(MAKE) $(MAKE_DRIVERS_ARGS) distclean
 	$(MAKE) $(MAKE_MODULES_ARGS) distclean
 ifneq ($(PLATFORM),)
-	$(MAKE) $(MAKE_PLATFORM_ARGS) distclean
+	$(MAKE)                                 \
+                PLATFORM=$(PLATFORM)            \
+                SUBPLATFORM=$(SUBPLATFORM)      \
+                $(MAKE_PLATFORM_ARGS) distclean
 endif
 	$(RM) $(DISTCLEAN_OBJECTS)
 

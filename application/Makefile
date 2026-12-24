@@ -34,16 +34,16 @@ ifeq ($(OSTYPE),cmd)
          ECHO application%%b&                                      \
          ECHO $(notdir $(USE_TESTAPPLICATION)).adb&                \
          ECHO $(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb) \
-         > $(KERNEL_PARENT_PATH)\gnatmake.map
+         > $(KERNEL_PARENT_PATH)\$(GNATMAKE_FILEMAPPING_FILENAME)
 else
-	printf "%s\n%s\n%s\n%s\n%s\n%s\n"                       \
-          "application%s"                                       \
-          "$(notdir $(USE_TESTAPPLICATION)).ads"                \
-          "$(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).ads" \
-          "application%b"                                       \
-          "$(notdir $(USE_TESTAPPLICATION)).adb"                \
-          "$(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb" \
-          > $(KERNEL_PARENT_PATH)/gnatmake.map
+	printf "%s\n%s\n%s\n%s\n%s\n%s\n"                          \
+          "application%s"                                          \
+          "$(notdir $(USE_TESTAPPLICATION)).ads"                   \
+          "$(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).ads"    \
+          "application%b"                                          \
+          "$(notdir $(USE_TESTAPPLICATION)).adb"                   \
+          "$(APPLICATION_DIRECTORY)/$(USE_TESTAPPLICATION).adb"    \
+          > $(KERNEL_PARENT_PATH)/$(GNATMAKE_FILEMAPPING_FILENAME)
 endif
 endif
 endif

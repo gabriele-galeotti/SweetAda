@@ -142,6 +142,7 @@ abstract project Gprbuild_Tc is
       -- Asm_Cpp --------------------------------------
       for Driver ("Asm_Cpp") use Compiler_FQExecutable;
       for Switches ("Asm_Cpp") use (
+         "-P",
          "-ffunction-sections",
          "-fdata-sections",
          "-g3", "-gdwarf-5"
@@ -162,6 +163,7 @@ abstract project Gprbuild_Tc is
          "-gdwarf-5"
          )                               &
          Configure.CC_Switches_RTS       &
+         Configure.GCC_Switches_Cpu      &
          Configure.GCC_Switches_Platform &
          Gprbuild_Wr.CC_Switches_Warning;
       -- Ada --------------------------------------
@@ -202,6 +204,7 @@ abstract project Gprbuild_Tc is
          Elaboration_Model_Switches        &
          Suppress_All_Checks_Switches      &
          Configure.ADAC_Switches_RTS       &
+         Configure.GCC_Switches_Cpu        &
          Configure.GCC_Switches_Platform   &
          Gprbuild_Wr.ADAC_Switches_Warning &
          Gprbuild_St.ADAC_Switches_Style;
