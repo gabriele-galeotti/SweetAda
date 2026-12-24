@@ -10,6 +10,8 @@
 #                                                                              #
 ################################################################################
 
+PLATFORM_PARENT_PATH := $(call parent-path,$(SUBPLATFORM))
+
 RTS     := zfp
 PROFILE := zfp
 
@@ -35,7 +37,8 @@ OBJDUMP_SWITCHES_PLATFORM :=
 OBJCOPY_SWITCHES_PLATFORM :=
 POSTBUILD_ROMFILE         :=
 
-CONFIGURE_FILES_PLATFORM := configure.ads configure.h
+CONFIGURE_FILES_PLATFORM := $(PLATFORM_PARENT_PATH)/configure.ads \
+                            $(PLATFORM_PARENT_PATH)/configure.h
 LOWLEVEL_FILES_PLATFORM  := startup.S llkernel.S
 
 ################################################################################
@@ -72,6 +75,6 @@ export GHDL_PATH    := /opt/GHDL
 SESSION_START_COMMAND :=
 SESSION_END_COMMAND   :=
 
-RUN_COMMAND   := "$(SWEETADA_PATH)"/$(PLATFORM_DIRECTORY)/neorv32.sh
+RUN_COMMAND   := "$(SWEETADA_PATH)"/$(PLATFORM_SUBDIRECTORY)/neorv32.sh
 DEBUG_COMMAND :=
 
