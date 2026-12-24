@@ -17,9 +17,7 @@
 
 with Definitions;
 with Bits;
-with Exceptions;
 with SH7750;
-with MMIO;
 with Console;
 
 package body BSP
