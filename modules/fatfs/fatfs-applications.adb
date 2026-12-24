@@ -20,7 +20,7 @@ with FATFS.Textfile;
 with Console;
 
 package body FATFS.Applications
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -43,7 +43,7 @@ package body FATFS.Applications
 
    procedure Print_File_Name
       (F : Directory_Entry_Type)
-      is
+   is
    begin
       Console.Print (F.File_Name);
       Console.Print (".");
@@ -78,7 +78,7 @@ package body FATFS.Applications
    ----------------------------------------------------------------------------
    procedure Test
       (D : in Descriptor_Type)
-      is
+   is
       DCB     : DCB_Type;
       DE      : Directory_Entry_Type;
       Success : Boolean;
@@ -102,7 +102,7 @@ package body FATFS.Applications
    ----------------------------------------------------------------------------
    procedure Load_AUTOEXECBAT
       (D : in Descriptor_Type)
-      is
+   is
       DCB     : DCB_Type;
       DE      : Directory_Entry_Type;
       Success : Boolean;

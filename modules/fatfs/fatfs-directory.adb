@@ -20,7 +20,7 @@ with FATFS.Cluster;
 with FATFS.Filename;
 
 package body FATFS.Directory
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -151,7 +151,7 @@ package body FATFS.Directory
       (D   : in Descriptor_Type;
        DCB : in DCB_Type)
       return Boolean
-      is
+   is
    begin
       if D.FAT_Is_Open and then D.Root_Directory_Start >= 0 then
          return DCB.Magic = MAGIC_DIR;
@@ -166,7 +166,7 @@ package body FATFS.Directory
    function Is_Deleted
       (DE : in Directory_Entry_Type)
       return Boolean
-      is
+   is
    begin
       return Character'Pos (DE.File_Name (DE.File_Name'First)) = 16#E5#;
    end Is_Deleted;
@@ -178,7 +178,7 @@ package body FATFS.Directory
       (D   : in Descriptor_Type;
        DCB : in DCB_Type)
       return Boolean
-      is
+   is
    begin
       if not Is_Valid (D, DCB) then
          return False;
@@ -195,7 +195,7 @@ package body FATFS.Directory
    function Is_End
       (DE : in Directory_Entry_Type)
       return Boolean
-      is
+   is
    begin
       return Character'Pos (DE.File_Name (DE.File_Name'First)) = 0;
    end Is_End;
@@ -206,7 +206,7 @@ package body FATFS.Directory
    procedure Rewind
       (D   : in     Descriptor_Type;
        DCB : in out DCB_Type)
-      is
+   is
    begin
       if Is_Valid (D, DCB) then
          Cluster.Rewind (D, DCB.CCB);
@@ -222,7 +222,7 @@ package body FATFS.Directory
        B       :    out Block_Type;
        C       : in     Cluster_Type;
        Success :    out Boolean)
-      is
+   is
       S :          Sector_Type := Cluster.To_Sector (D, C);
       E : constant Sector_Type := S + Sector_Type (D.Sectors_Per_Cluster) - 1;
    begin
@@ -243,7 +243,7 @@ package body FATFS.Directory
       (D    : in     Descriptor_Type;
        DE   :    out Directory_Entry_Type;
        Last : in     Boolean)
-      is
+   is
    begin
       DE.File_Name        := [others => ' '];
       DE.Extension        := [others => ' '];
@@ -271,7 +271,7 @@ package body FATFS.Directory
        DCB     : in out DCB_Type;
        DE      :    out Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
       B : aliased Block_Type (0 .. 511);
    begin
       if Is_End (D, DCB) then
@@ -324,7 +324,7 @@ package body FATFS.Directory
        DCB     : in out DCB_Type;
        DE      :    out Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
       B : Block_Type (0 .. 511);
    begin
       if Is_End (D, DCB) then
@@ -355,7 +355,7 @@ package body FATFS.Directory
        B       : in out Block_Type;
        DE      :    out Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
       New_Cluster : Cluster_Type := 0;
    begin
       -- locate a deleted entry, if any
@@ -432,7 +432,7 @@ package body FATFS.Directory
       (D       : in     Descriptor_Type;
        DCB     :    out DCB_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Success := False;
       if not D.FAT_Is_Open then
@@ -463,7 +463,7 @@ package body FATFS.Directory
        DCB     : in out DCB_Type;
        DE      :    out Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Entry_Get_Raw (D, DCB, DE, Success);
       loop
@@ -483,7 +483,7 @@ package body FATFS.Directory
        DCB     : in out DCB_Type;
        DE      :    out Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       loop
          Entry_Next_Raw (D, DCB, DE, Success);
@@ -503,7 +503,7 @@ package body FATFS.Directory
        DE             :    out Directory_Entry_Type;
        Directory_Name : in     String;
        Success        :    out Boolean)
-      is
+   is
    begin
       if not Is_Valid (D, DCB) then
          Success := False;
@@ -538,7 +538,7 @@ package body FATFS.Directory
        DE             :    out Directory_Entry_Type;
        Directory_Name : in     String;
        Success        :    out Boolean)
-      is
+   is
       Base : String (1 .. 8);
       Ext  : String (1 .. 3);
    begin
@@ -578,7 +578,7 @@ package body FATFS.Directory
        DE      : in     Directory_Entry_Type;
        Index   : in     Unsigned_16;
        Success :    out Boolean)
-      is
+   is
       B           : aliased Block_Type (0 .. 511);
       Dir_Entries : aliased Directory_Entry_Array (0 .. 15)
          with Address    => B'Address,
@@ -600,7 +600,7 @@ package body FATFS.Directory
        DCB            : in out DCB_Type;
        Directory_Name : in     String;
        Success        :    out Boolean)
-      is
+   is
       DE          : Directory_Entry_Type;
       New_Cluster : Cluster_Type := 0;
    begin
@@ -646,7 +646,7 @@ package body FATFS.Directory
    ----------------------------------------------------------------------------
    procedure Close
       (DCB : in out DCB_Type)
-      is
+   is
    begin
       Cluster.Close (DCB.CCB);
       DCB.Magic := 0;

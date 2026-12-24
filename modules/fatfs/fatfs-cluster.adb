@@ -16,7 +16,7 @@
 -----------------------------------------------------------------------------------------------------------------------
 
 package body FATFS.Cluster
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -92,7 +92,7 @@ package body FATFS.Cluster
    function Is_Valid
       (CCB : in CCB_Type)
       return Boolean
-      is
+   is
    begin
       return CCB.Start_Sector > 0 and then CCB.Sector_Count > 0;
    end Is_Valid;
@@ -104,7 +104,7 @@ package body FATFS.Cluster
       (C : in Cluster_Type;
        F : in FAT_Type)
       return Boolean
-      is
+   is
    begin
       case F is
          when FAT16  => return C >= 2 and then C < 16#FFF0#;
@@ -121,7 +121,7 @@ package body FATFS.Cluster
        CCB     : in out CCB_Type;
        B       : in out Block_Type;
        Success :    out Boolean)
-      is
+   is
       Sector : Sector_Type := D.FAT_Start (D.FAT_Index); -- start of FAT
       C      : Cluster_Type := CCB.Cluster;              -- current, then next cluster #
    begin
@@ -153,7 +153,7 @@ package body FATFS.Cluster
       (D       : in out Descriptor_Type;
        B       :    out Block_Type;
        Success :    out Boolean)
-      is
+   is
       Sector : Sector_Type;
       First  : Boolean := True;
    begin
@@ -194,7 +194,7 @@ package body FATFS.Cluster
       (D       : in out Descriptor_Type;
        B       :    out Block_Type;
        Success :    out Boolean)
-      is
+   is
       Retry : constant Boolean := D.Search_Cluster > 2;
    begin
       Internal_Locate (D, B, Success);
@@ -214,7 +214,7 @@ package body FATFS.Cluster
    function Is_End
       (CCB : in CCB_Type)
       return Boolean
-      is
+   is
    begin
       return Unsigned_16 (CCB.Current_Sector - CCB.Start_Sector) >= CCB.Sector_Count;
    end Is_End;
@@ -226,7 +226,7 @@ package body FATFS.Cluster
       (D : in Descriptor_Type;
        C : in Cluster_Type)
       return Sector_Type
-      is
+   is
    begin
       return D.Cluster_Start + Sector_Type (C - 2) * Sector_Type (D.Sectors_Per_Cluster);
    end To_Sector;
@@ -237,7 +237,7 @@ package body FATFS.Cluster
    function File_EOF
       (F : in FAT_Type)
       return Cluster_Type
-      is
+   is
    begin
       case F is
          when FAT16  => return 16#FFF8#;
@@ -253,7 +253,7 @@ package body FATFS.Cluster
       (CCB   :    out CCB_Type;
        S     : in     Sector_Type;
        Count : in     Unsigned_16)
-      is
+   is
    begin
       CCB.Start_Sector    := S;
       CCB.Previous_Sector := 0;
@@ -272,7 +272,7 @@ package body FATFS.Cluster
        CCB        : in out CCB_Type;
        C          : in     Cluster_Type;
        Keep_First : in     Boolean)
-      is
+   is
       IO_Bytes      : constant Unsigned_32 := CCB.IO_Bytes;
       The_Cluster   : Cluster_Type := C;
       First_Cluster : Cluster_Type := CCB.First_Cluster;
@@ -303,7 +303,7 @@ package body FATFS.Cluster
        CCB     : in out CCB_Type;
        B       : in out Block_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       if not Is_Valid (CCB) then
          Success := False;
@@ -325,7 +325,7 @@ package body FATFS.Cluster
        CCB     : in out CCB_Type;
        B       :    out Block_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       if not Is_Valid (CCB) then
          Success := False;
@@ -347,7 +347,7 @@ package body FATFS.Cluster
    procedure Rewind
       (D   : in     Descriptor_Type;
        CCB : in out CCB_Type)
-      is
+   is
    begin
       if CCB.First_Cluster >= 2 then
          Open (D, CCB, CCB.First_Cluster, Keep_First => True);
@@ -364,7 +364,7 @@ package body FATFS.Cluster
    procedure Prelocate
       (D : in out Descriptor_Type;
        B :    out Block_Type)
-      is
+   is
       Success : Boolean;
    begin
       if D.Next_Writable_Cluster < 2 then
@@ -379,7 +379,7 @@ package body FATFS.Cluster
       (D  : in     Descriptor_Type;
        DE : in Directory_Entry_Type)
       return Cluster_Type
-      is
+   is
    begin
       case D.FAT_Style is
          when FAT16 => return Cluster_Type (DE.Cluster_1st);
@@ -398,7 +398,7 @@ package body FATFS.Cluster
       (D  : in     Descriptor_Type;
        DE : in out Directory_Entry_Type;
        C  : in     Cluster_Type)
-      is
+   is
    begin
       DE.Cluster_1st := Unsigned_16 (Unsigned_32 (C) and 16#0000_FFFF#);
       if D.FAT_Style = FAT32 then
@@ -415,7 +415,7 @@ package body FATFS.Cluster
        C       : in     Cluster_Type;    -- cluster to mark
        Chain   : in     Cluster_Type;    -- cluster or File_EOF (end of chain)
        Success :    out Boolean)
-      is
+   is
       Sector : constant Sector_Type := To_Table_Sector (D, C);
    begin
       if C = D.Next_Writable_Cluster then
@@ -440,7 +440,7 @@ package body FATFS.Cluster
        CCB     : in out CCB_Type;
        B       :    out Block_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Peek (D, CCB, B, Success);
       if Success then
@@ -458,7 +458,7 @@ package body FATFS.Cluster
        CCB     : in     CCB_Type;
        B       :    out Block_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       if CCB.Previous_Sector = 0 then
          Success := False;
@@ -474,7 +474,7 @@ package body FATFS.Cluster
       (D             : in     Descriptor_Type;
        First_Cluster : in     Cluster_Type;
        B             :    out Block_Type)
-      is
+   is
       C       : Cluster_Type; -- current cluster in chain
       C_Next  : Cluster_Type; -- next cluster in chain
       Sector  : Sector_Type;  -- FAT sector for cluster
@@ -505,7 +505,7 @@ package body FATFS.Cluster
        File    : in out WCB_Type;
        B       : in out Block_Type;
        Success :    out Boolean)
-      is
+   is
       New_Cluster : Cluster_Type := 0;
       DI          : Unsigned_16;
    begin
@@ -592,7 +592,7 @@ package body FATFS.Cluster
    ----------------------------------------------------------------------------
    procedure Close
       (CCB : out CCB_Type)
-      is
+   is
    begin
       CCB.Start_Sector := 0;
       CCB.Sector_Count := 0;

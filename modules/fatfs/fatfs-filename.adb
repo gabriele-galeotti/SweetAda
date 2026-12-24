@@ -16,7 +16,7 @@
 -----------------------------------------------------------------------------------------------------------------------
 
 package body FATFS.Filename
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -51,7 +51,7 @@ package body FATFS.Filename
    function To_Upper
       (C : in Character)
       return Character
-      is
+   is
       UCASE2LCASE : constant := Character'Pos ('A') - Character'Pos ('a');
    begin
       if C in 'a' .. 'z' then
@@ -67,7 +67,7 @@ package body FATFS.Filename
    procedure Get
       (DE        : in     Directory_Entry_Type;
        File_Name :    out String)
-      is
+   is
       Index : Natural;
    begin
       Index := File_Name'First;
@@ -102,7 +102,7 @@ package body FATFS.Filename
        Ext       :    out String;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
       Index : Natural;
    begin
       Base := [others => ' '];

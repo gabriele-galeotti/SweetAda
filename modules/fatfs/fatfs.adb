@@ -20,7 +20,7 @@ with FATFS.Cluster;
 with Console; -- __FIX__ debug
 
 package body FATFS
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -51,7 +51,7 @@ package body FATFS
    function Is_Separator
       (C : in Character)
       return Boolean
-      is
+   is
    begin
       return C = '/' or else C = '\';
    end Is_Separator;
@@ -62,7 +62,7 @@ package body FATFS
    procedure Time_Get
       (D : in     Descriptor_Type;
        T :    out Time_Type)
-      is
+   is
    begin
       T := D.FS_Time;
    end Time_Get;
@@ -73,7 +73,7 @@ package body FATFS
    procedure Time_Set
       (D : in out Descriptor_Type;
        T : in     Time_Type)
-      is
+   is
    begin
       D.FS_Time := T;
    end Time_Set;
@@ -85,7 +85,7 @@ package body FATFS
       (D      : in Descriptor_Type;
        Sector : in Sector_Type)
       return Sector_Type
-      is
+   is
    begin
       return Sector + D.Sector_Start;
    end Physical_Sector;
@@ -97,7 +97,7 @@ package body FATFS
       (D : in Descriptor_Type;
        S : in Sector_Type)
       return Boolean
-      is
+   is
    begin
       return S >= D.FAT_Start (D.FAT_Index) + Sector_Type (D.Sectors_Per_FAT);
    end Is_End;
@@ -109,7 +109,7 @@ package body FATFS
       (D : in Descriptor_Type;
        C : in Cluster_Type)
       return Sector_Type
-      is
+   is
       FAT_Modulus_Order : Natural;
    begin
       case D.FAT_Style is
@@ -127,7 +127,7 @@ package body FATFS
       (F : in FAT_Type;
        C : in Cluster_Type)
       return Natural
-      is
+   is
       FAT_Modulus_Order : Natural;
    begin
       case F is
@@ -146,7 +146,7 @@ package body FATFS
        B : in Block_Type;
        C : in Cluster_Type)
       return Cluster_Type
-      is
+   is
    begin
       case D.FAT_Style is
          when FAT16 =>
@@ -180,7 +180,7 @@ package body FATFS
        B     : in out Block_Type;
        Index : in     Cluster_Type;
        C     : in     Cluster_Type)
-      is
+   is
    begin
       case D.FAT_Style is
          when FAT16 =>
@@ -214,10 +214,16 @@ package body FATFS
        S       : in     Sector_Type;
        B       : in     Block_Type;
        Success :    out Boolean)
-      is
+   is
       -- compute the FAT sector offset from current FAT sector
-      function Sector_Offset (S : Sector_Type) return Sector_Type;
-      function Sector_Offset (S : Sector_Type) return Sector_Type is
+      function Sector_Offset
+         (S : Sector_Type)
+         return Sector_Type
+         with Inline => True;
+      function Sector_Offset
+         (S : Sector_Type)
+         return Sector_Type
+      is
       begin
          return S - D.FAT_Start (D.FAT_Index);
       end Sector_Offset;
@@ -239,7 +245,7 @@ package body FATFS
       (D               : in out Descriptor_Type;
        Partition_Start : in     Sector_Type;
        Success         :    out Boolean)
-      is
+   is
       Bootrecord             : aliased Bootrecord_Type;
       Tmp_Sector_Size        : Unsigned_16;
       Tmp_NFATs              : NFATs_Type;
@@ -247,19 +253,24 @@ package body FATFS
       Sector                 : Sector_Type;
       FAT32_Flag             : Boolean;
       procedure Swap_Data
-         (B : in out Block_Type);
+         (B : in out Block_Type)
+         with Inline => True;
       function BR_Is_FAT32
-         return Boolean;
+         return Boolean
+         with Inline => True;
       function BR_Sectors_Per_FAT
-         return Unsigned_32;
+         return Unsigned_32
+         with Inline => True;
       function BR_Total_Sectors
-         return Unsigned_32;
+         return Unsigned_32
+         with Inline => True;
       function BR_Total_Clusters
-         return Unsigned_32;
+         return Unsigned_32
+         with Inline => True;
       --------------------------------------------
       procedure Swap_Data
          (B : in out Block_Type)
-         is
+      is
          Values : aliased Byte_Array (0 .. 511)
             with Address    => B'Address,
                  Volatile   => True,
@@ -284,14 +295,14 @@ package body FATFS
       ------------------------------------
       function BR_Is_FAT32
          return Boolean
-         is
+      is
       begin
          return Bootrecord.Sectors_Per_FAT = 0;
       end BR_Is_FAT32;
       -----------------------------------------------
       function BR_Sectors_Per_FAT
          return Unsigned_32
-         is
+      is
       begin
          if not BR_Is_FAT32 then
             return Unsigned_32 (Bootrecord.Sectors_Per_FAT);
@@ -302,7 +313,7 @@ package body FATFS
       ---------------------------------------------
       function BR_Total_Sectors
          return Unsigned_32
-         is
+      is
       begin
          if not BR_Is_FAT32 then
             return Unsigned_32 (Bootrecord.Total_Sectors_in_FS);
@@ -313,7 +324,7 @@ package body FATFS
       ----------------------------------------------
       function BR_Total_Clusters
          return Unsigned_32
-         is
+      is
       begin
          return (
                  BR_Total_Sectors -
@@ -440,7 +451,7 @@ package body FATFS
    ----------------------------------------------------------------------------
    procedure Close
       (D : in out Descriptor_Type)
-      is
+   is
    begin
       D.FAT_Style := FATNONE;
       D.FAT_Is_Open := False;

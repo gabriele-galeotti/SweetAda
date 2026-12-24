@@ -19,7 +19,7 @@ with FATFS.Cluster;
 with FATFS.Directory;
 
 package body FATFS.Rawfile
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -63,7 +63,7 @@ package body FATFS.Rawfile
    function Is_Valid
       (FCB : in FCB_Type)
       return Boolean
-      is
+   is
    begin
       return FCB.Magic = MAGIC_FCB;
    end Is_Valid;
@@ -75,7 +75,7 @@ package body FATFS.Rawfile
       (File        : in     FCB_Type;
        Sector_Size : in     Unsigned_16;
        Count       :    out Unsigned_16)
-      is
+   is
    begin
       if File.CCB.IO_Bytes >= File.Size then
          Count := Unsigned_16 (File.Size - (File.CCB.IO_Bytes - Unsigned_32 (Sector_Size)));
@@ -90,7 +90,7 @@ package body FATFS.Rawfile
    function Is_Valid
       (WCB : in WCB_Type)
       return Boolean
-      is
+   is
    begin
       return WCB.Magic = MAGIC_WCB;
    end Is_Valid;
@@ -103,7 +103,7 @@ package body FATFS.Rawfile
        File    :    out FCB_Type;
        DE      : in     Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       if DE.File_Attributes.Volume_Name or else DE.File_Attributes.Subdirectory then
          Success := False;
@@ -124,7 +124,7 @@ package body FATFS.Rawfile
        Dir       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
       DE : Directory_Entry_Type;
    begin
       Directory.Search (D, Dir, DE, File_Name, Success);
@@ -139,7 +139,7 @@ package body FATFS.Rawfile
    procedure Rewind
       (D    : in     Descriptor_Type;
        File : in out FCB_Type)
-      is
+   is
    begin
       if Is_Valid (File) then
          Cluster.Rewind (D, File.CCB);
@@ -157,7 +157,7 @@ package body FATFS.Rawfile
        B       :    out Block_Type;
        Count   :    out Unsigned_16;
        Success :    out Boolean)
-      is
+   is
    begin
       Count := 0;
       if not Is_Valid (File) or else File.CCB.IO_Bytes >= File.Size then
@@ -179,7 +179,7 @@ package body FATFS.Rawfile
        B       :    out Block_Type;
        Count   :    out Unsigned_16;
        Success :    out Boolean)
-      is
+   is
    begin
       Count := 0;
       if not Is_Valid (File) then
@@ -198,7 +198,7 @@ package body FATFS.Rawfile
    procedure Close
       (D    : in     Descriptor_Type;
        File : in out FCB_Type)
-      is
+   is
       pragma Unreferenced (D);
    begin
       if Is_Valid (File) then
@@ -216,7 +216,7 @@ package body FATFS.Rawfile
        Dir       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
       DE : Directory_Entry_Type;
    begin
       Directory.Search (D, Dir, DE, File_Name, Success);
@@ -252,7 +252,7 @@ package body FATFS.Rawfile
        Dir       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
       DE : Directory_Entry_Type;
    begin
       Directory.Entry_Create (D, Dir, DE, File_Name, Success);
@@ -291,7 +291,7 @@ package body FATFS.Rawfile
        B       : in out Block_Type;
        Count   : in     Unsigned_16;
        Success :    out Boolean)
-      is
+   is
    begin
       if not Is_Valid (File) or else Count > B'Length or else Count = 0 then
          Success := False;
@@ -316,7 +316,7 @@ package body FATFS.Rawfile
        B       : in     Block_Type;
        Count   : in     Unsigned_16;
        Success :    out Boolean)
-      is
+   is
    begin
       if not Is_Valid (File) or else File.CCB.Previous_Sector = 0 then
          Success := False;
@@ -335,7 +335,7 @@ package body FATFS.Rawfile
       (D       : in     Descriptor_Type;
        File    : in out WCB_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Sync (D, File, Success);
       if Success then
@@ -353,7 +353,7 @@ package body FATFS.Rawfile
       (D       : in     Descriptor_Type;
        File    : in out WCB_Type;
        Success :    out Boolean)
-      is
+   is
       B     : aliased Block_Type (0 .. 511);
       DE    : aliased Directory_Entry_Array (0 .. 15)
          with Address    => B'Address,
@@ -396,7 +396,7 @@ package body FATFS.Rawfile
        DCB       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
       DE : Directory_Entry_Type;
    begin
       Directory.Search (D, DCB, DE, File_Name, Success);

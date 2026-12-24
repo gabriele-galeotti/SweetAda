@@ -19,7 +19,7 @@ with Definitions;
 with FATFS.Rawfile;
 
 package body FATFS.Textfile
-   is
+is
 
    --========================================================================--
    --                                                                        --
@@ -81,7 +81,7 @@ package body FATFS.Textfile
        File    : in     TWCB_Type;
        B       : in out Block_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Success := Rawfile.Is_Valid (File.WCB);
       if Success then
@@ -102,7 +102,7 @@ package body FATFS.Textfile
        B       :    out Block_Type;
        Count   :    out Unsigned_16;
        Success :    out Boolean)
-      is
+   is
    begin
       if File.Byte_Offset = 0 then
          Rawfile.Read (D, File.FCB, B, Count, Success);
@@ -120,7 +120,7 @@ package body FATFS.Textfile
        B       : in out Block_Type;
        Count   : in     Unsigned_16;
        Success : out    Boolean)
-      is
+   is
    begin
       if File.Byte_Offset = 0 then
          -- start a new sector of text
@@ -144,7 +144,7 @@ package body FATFS.Textfile
        File    :    out TFCB_Type;
        DE      : in     Directory_Entry_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       File.Byte_Offset := 0;
       Rawfile.Open (D, File.FCB, DE, Success);
@@ -159,7 +159,7 @@ package body FATFS.Textfile
        DCB       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
    begin
       File.Byte_Offset := 0;
       Rawfile.Open (D, File.FCB, DCB, File_Name, Success);
@@ -171,7 +171,7 @@ package body FATFS.Textfile
    procedure Rewind
       (D    : in     Descriptor_Type;
        File : in out TFCB_Type)
-      is
+   is
    begin
       Rawfile.Rewind (D, File.FCB);
       File.Byte_Offset := 0;
@@ -185,7 +185,7 @@ package body FATFS.Textfile
        File    : in out TFCB_Type;
        C       :    out Character;
        Success :    out Boolean)
-      is
+   is
       B     : Block_Type (0 .. 511);
       Count : Unsigned_16;
    begin
@@ -211,7 +211,7 @@ package body FATFS.Textfile
        Line    :    out String;
        Last    :    out Natural;
        Success :    out Boolean)
-      is
+   is
       B     : Block_Type (0 .. 511);
       Count : Unsigned_16;
       Byte  : Unsigned_8;
@@ -268,7 +268,7 @@ package body FATFS.Textfile
        Buffer  :    out Byte_Array;
        Count   :    out Unsigned_16;
        Success :    out Boolean)
-      is
+   is
       B          : Block_Type (0 .. 511);
       Read_Count : Unsigned_16;
    begin
@@ -301,7 +301,7 @@ package body FATFS.Textfile
        File    : in out TFCB_Type;
        Data    :    out Unsigned_8;
        Success :    out Boolean)
-      is
+   is
       Buffer : Byte_Array (1 .. 1);
       Count  : Unsigned_16 with Unreferenced => True;
    begin
@@ -321,7 +321,7 @@ package body FATFS.Textfile
        File    : in out TFCB_Type;
        Data    :    out Unsigned_16;
        Success :    out Boolean)
-      is
+   is
       Buffer : Byte_Array (1 .. 2);
       Count  : Unsigned_16;
    begin
@@ -343,7 +343,7 @@ package body FATFS.Textfile
        File    : in out TFCB_Type;
        Data    :    out Unsigned_32;
        Success :    out Boolean)
-      is
+   is
       Buffer : Byte_Array (1 .. 4);
       Count  : Unsigned_16;
    begin
@@ -365,7 +365,7 @@ package body FATFS.Textfile
    procedure Close
       (D    : in     Descriptor_Type;
        File : in out TFCB_Type)
-      is
+   is
    begin
       Rawfile.Close (D, File.FCB);
    end Close;
@@ -379,7 +379,7 @@ package body FATFS.Textfile
        DCB       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
    begin
       File.Byte_Offset := 0;
       Rawfile.Open (D, File.WCB, DCB, File_Name, Success);
@@ -394,7 +394,7 @@ package body FATFS.Textfile
        DCB       : in out DCB_Type;
        File_Name : in     String;
        Success   :    out Boolean)
-      is
+   is
    begin
       File.Byte_Offset := 0;
       Rawfile.Create (D, File.WCB, DCB, File_Name, Success);
@@ -408,7 +408,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        C       : in     Character;
        Success :    out Boolean)
-      is
+   is
       B     : Block_Type (0 .. 511);
       Count : Unsigned_16;
    begin
@@ -429,7 +429,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        Text    : in     String;
        Success :    out Boolean)
-      is
+   is
       B     : Block_Type (0 .. 511);
       Count : Unsigned_16 := File.Byte_Offset;
    begin
@@ -460,7 +460,7 @@ package body FATFS.Textfile
       (D       : in out Descriptor_Type;
        File    : in out TWCB_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Write (D, File, Definitions.CRLF, Success);
    end Write_NewLine;
@@ -473,7 +473,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        Text    : in     String;
        Success :    out Boolean)
-      is
+   is
    begin
       Write (D, File, Text, Success);
       if Success then
@@ -489,7 +489,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        Buffer  : in     Byte_Array;
        Success :    out Boolean)
-      is
+   is
       Text : aliased String (1 .. Buffer'Length)
          with Address    => Buffer (0)'Address,
               Import     => True,
@@ -506,7 +506,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        Data    : in     Unsigned_8;
        Success :    out Boolean)
-      is
+   is
       Buffer : Byte_Array (1 .. 1);
    begin
       Buffer (Buffer'First) := Data;
@@ -521,7 +521,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        Data    : in     Unsigned_16;
        Success : out    Boolean)
-      is
+   is
       Buffer : Byte_Array (1 .. 2);
    begin
       -- LE layout __FIX__ use Bits
@@ -540,7 +540,7 @@ package body FATFS.Textfile
        File    : in out TWCB_Type;
        Data    : in     Unsigned_32;
        Success :    out Boolean)
-      is
+   is
       Buffer : Byte_Array (1 .. 4);
    begin
       -- LE layout __FIX__ use Bits
@@ -558,7 +558,7 @@ package body FATFS.Textfile
       (D       : in     Descriptor_Type;
        File    : in out TWCB_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Rawfile.Sync (D, File.WCB, Success);
    end Sync;
@@ -570,7 +570,7 @@ package body FATFS.Textfile
       (D       : in     Descriptor_Type;
        File    : in out TWCB_Type;
        Success :    out Boolean)
-      is
+   is
    begin
       Rawfile.Close (D, File.WCB, Success);
    end Close;
