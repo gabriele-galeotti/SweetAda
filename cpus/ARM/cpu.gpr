@@ -19,6 +19,7 @@ library project Cpu is
 
    Kernel_Parent_Path  := External ("KERNEL_PARENT_PATH", ".");
    Include_Directories := Split (External ("GPR_INCLUDES", ""), " ");
+   Arm_Sync_Function   := External ("ARM_SYNC_FUNCTION", "");
 
    -- shorthands ---------------------------------------------------
    Obj_Dir := Kernel_Parent_Path & "/" & Configure.Object_Directory;
@@ -64,10 +65,6 @@ library project Cpu is
    Ada := "";
    Ada_Files := ();
 
-   Source_Files_Exist := "Y";
-   Asm := "Y";
-   Asm_Files := Asm_Files & ("memory_barriers.S");
-
    case Configure.Use_LibGCC is
       when "Y" =>
          null;
@@ -78,12 +75,15 @@ library project Cpu is
             "L_divsi3.S",
             "L_dvmd_tls.S",
             "L_udivsi3.S",
-            "L_muldi3.S",
-            "L_muldi3.S"
+            "L_" & Arm_Sync_Function & ".S",
+            "L_aeabi_uldivmod.S"
             );
          Ada := "Y";
          Ada_Files := Ada_Files & (
-            "unwind.adb", "unwind.ads"
+            "unwind.adb", "unwind.ads",
+            "gcc.ads", "gcc-types.ads",
+            "libgcc.adb", "libgcc.ads",
+            "libgcc-udivmoddi4.adb"
             );
    end case;
 

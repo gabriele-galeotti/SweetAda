@@ -45,19 +45,18 @@ OBJECTS :=
 
 ifneq ($(USE_LIBGCC),Y)
 LIB1ASMSRC       := lib1funcs.S
-LIBGCC_FUNCTIONS := divsi3 dvmd_tls udivsi3 muldi3
+LIBGCC_FUNCTIONS := divsi3 dvmd_tls udivsi3 $(ARM_SYNC_FUNCTION) aeabi_uldivmod
 LIBGCC_SOURCES   := $(foreach f,$(LIBGCC_FUNCTIONS),L_$(f).S)
 OBJECTS          += $(foreach f,$(LIBGCC_FUNCTIONS),$(OBJ_DIRECTORY)/L_$(f).o)
 $(LIBGCC_SOURCES): %.S : $(LIB1ASMSRC)
 	$(call brief-command, \
         $(CPP) -o $@ -x assembler-with-cpp -P -CC -D$* $(LIB1ASMSRC) \
         ,[CPP],$@)
-OBJECTS          += $(OBJ_DIRECTORY)/unwind.o
+OBJECTS          += $(OBJ_DIRECTORY)/unwind.o \
+                    $(OBJ_DIRECTORY)/libgcc.o
 else
 LIBGCC_SOURCES :=
 endif
-
-OBJECTS += $(OBJ_DIRECTORY)/memory_barriers.o
 
 .PHONY: all
 all: $(OBJ_DIRECTORY)/lib$(LIBRARY_NAME).a
