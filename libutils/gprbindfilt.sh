@@ -80,7 +80,11 @@ exit_status=0
 
 STATE=0
 NL=$(printf "\n%s" "_") ; NL=${NL%_}
+CR=$(printf "\r%s" "_") ; CR=${CR%_}
 while IFS= read -r textline ; do
+  if [ "x${MSYSTEM}" != "x" ] ; then
+    textline=${textline%"${CR}"}
+  fi
   ELABORATION=
   ELABORATION_ORDER_DEPS=
   ELABORATION_ORDER=

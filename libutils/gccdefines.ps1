@@ -305,6 +305,7 @@ try
   $p.WaitForExit()
   if ($p.ExitCode -ne 0)
   {
+    Write-Stderr "$($scriptname): $($stderr)."
     Write-Stderr "$($scriptname): *** Error: executing $($gcc)."
     ExitWithCode $p.ExitCode
   }
@@ -324,7 +325,6 @@ $gcc_defines_AtomicOrder = ""
 $gcc_defines_epilogue = ""
 [int]$AtomicOrder_Min = -1
 [int]$AtomicOrder_Max = -1
-$compiler_is_llvm = $false
 
 $gcc_defines_prologue += $nl
 $gcc_defines_prologue += "pragma Style_Checks (Off);" + $nl
@@ -377,33 +377,15 @@ foreach ($i in $defines_list)
   $i_tmacro = $i_splitted[1]
   $i_type   = $i_splitted[2]
   $i_spec   = $i_splitted[3]
-  $mseparator = " " * ($max_tmacro_length - $i_tmacro.Length)
-  $tseparator = " " * ($max_type_length - $i_type.Length)
   $found = ""
   foreach ($line in $gcc_output)
   {
     $define = $line.Split(" ", 3)
     $macro = $define[1]
     $value = $define[2]
-    if (($macro -eq "__llvm__") -and ($value -eq 1))
-    {
-      $compiler_is_llvm = $true
-    }
     if ($i_macro -eq $macro)
     {
       $found = "Y"
-      if ($i_type -eq "IntOrChar")
-      {
-        if ($value.StartsWith("'"))
-        {
-          $i_spec = ""
-          $i_type = "Character"
-        }
-        else
-        {
-          $i_type = "Integer"
-        }
-      }
       switch ("$($i_spec)$($i_type)")
       {
         { $_ -eq "BBoolean" }
@@ -414,14 +396,28 @@ foreach ($i in $defines_list)
           { if ([string]::IsNullOrEmpty($value)) { $value = "-1" } else { $value = $(ConvertHex $value) } }
         { ($_ -eq "P") -or ($_ -eq "PInteger") }
           { if ([int]$value -lt 1) { $value = "-1" } else { $value = $(ConvertHex $value) } }
-        { $_ -eq "Character" }
-          { }
+        { $_ -eq "PIntOrChar" }
+          {
+            $i_type = "Character"
+            switch ("$($value)")
+            {
+              { ($_ -eq "65") }
+                { $value = "'A'" }
+              { ($_ -eq "77") }
+                { $value = "'M'" }
+              { ($_ -eq "82") }
+                { $value = "'R'" }
+              default
+                { $value = "'.'" }
+            }
+          }
         { $_ -eq "SString" }
           { if ([string]::IsNullOrEmpty($value)) { $value = "`"`"" } }
         { $_ -eq "UString" }
           { if ([string]::IsNullOrEmpty($value)) { $value = "`"`"" } else { $value = "`"$value`"" } }
         { $_ -eq "NAtomicOrder_Type" }
-          { if ([string]::IsNullOrEmpty($value))
+          {
+            if ([string]::IsNullOrEmpty($value))
             {
               $value = "-1"
             }
@@ -448,16 +444,20 @@ foreach ($i in $defines_list)
     {
       { ($_ -eq "BBoolean") -or ($_ -eq "HBoolean") }
         { $value = "False" }
-      { ($_ -eq "N")                 -or `
-        ($_ -eq "NInteger")          -or `
-        ($_ -eq "P")                 -or `
-        ($_ -eq "PInteger")          -or `
-        ($_ -eq "NAtomicOrder_Type") }
+      { ($_ -eq "N")        -or `
+        ($_ -eq "NInteger") -or `
+        ($_ -eq "P")        -or `
+        ($_ -eq "PInteger") }
         { $value = "-1" }
-      { ($_ -eq "Character") }
-        { $value = "?" }
+      { ($_ -eq "PIntOrChar") }
+        {
+          $i_type = "Character"
+          $value = "'.'"
+        }
       { ($_ -eq "SString") -or ($_ -eq "UString") }
         { $value = "`"`"" }
+      { ($_ -eq "NAtomicOrder_Type") }
+        { $value = "-1" }
       default
       {
         Write-Stderr "$($scriptname): *** Error: inconsistent define specification."
@@ -465,6 +465,8 @@ foreach ($i in $defines_list)
       }
     }
   }
+  $mseparator = " " * ($max_tmacro_length - $i_tmacro.Length)
+  $tseparator = " " * ($max_type_length - $i_type.Length)
   $declstring = `
     "$($indent)$($i_tmacro)$($mseparator) : constant $($i_type)$($tseparator):= $($value);"
   if ("$($i_spec)$($i_type)" -eq "NAtomicOrder_Type")
@@ -487,20 +489,10 @@ $gcc_defines_epilogue += "end $($package_name);" + $nl
 # special handling for ARM
 if ($cpu -eq "ARM")
 {
-  if ($compiler_is_llvm)
-  {
-    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_A : constant Character := 'A';" + $nl
-    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_M : constant Character := 'M';" + $nl
-    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_R : constant Character := 'R';" + $nl
-    $gcc_defines_cpu += $nl
-  }
-  else
-  {
-    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_A : constant := 65;" + $nl
-    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_M : constant := 77;" + $nl
-    $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_R : constant := 82;" + $nl
-    $gcc_defines_cpu += $nl
-  }
+  $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_A : constant Character := 'A';" + $nl
+  $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_M : constant Character := 'M';" + $nl
+  $gcc_defines_cpu += "$($indent)ARM_ARCH_PROFILE_R : constant Character := 'R';" + $nl
+  $gcc_defines_cpu += $nl
 }
 
 try

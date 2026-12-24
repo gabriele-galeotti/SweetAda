@@ -134,6 +134,9 @@ NL=$(printf "\n%s" "_") ; NL=${NL%_}
 objs=""
 
 while IFS= read -r textline ; do
+  if [ "x${MSYSTEM}" != "x" ] ; then
+    textline=$(printf "%s" "${textline}" | tr "\\\\" "/")
+  fi
   found=
   for i in ${IMPLICIT_ALI_UNITS} ; do
     case "${textline}" in

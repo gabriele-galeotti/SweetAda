@@ -110,6 +110,9 @@ NL=$(printf "\n%s" "_") ; NL=${NL%_}
 alis=""
 
 while IFS= read -r textline ; do
+  if [ "x${MSYSTEM}" != "x" ] ; then
+    textline=$(printf "%s" "${textline}" | tr "\\\\" "/")
+  fi
   if [ "x${PATH_PREFIX_REMOVE}" != "x" ] ; then
     textline=${textline#${PATH_PREFIX_REMOVE}/}
   fi

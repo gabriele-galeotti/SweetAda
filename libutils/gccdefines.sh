@@ -193,7 +193,6 @@ if [ $((max_type_length)) -gt 0 ] ; then
 fi
 
 indent="   "
-format_string="%-${max_tmacro_length}s : constant %-${max_type_length}s:= %s;"
 
 gcc_output_raw=$(                                     \
                  printf "%s\n" "void ___(void) { }" | \
@@ -219,7 +218,6 @@ gcc_defines_AtomicOrder=""
 gcc_defines_epilogue=""
 AtomicOrder_Min="-1"
 AtomicOrder_Max="-1"
-compiler_is_llvm=""
 
 gcc_defines_prologue=${gcc_defines_prologue}${NL}
 gcc_defines_prologue=${gcc_defines_prologue}$(printf "%s\n" "pragma Style_Checks (Off);")${NL}
@@ -276,9 +274,6 @@ EOF
   for d in ${gcc_output} ; do
     define="${d%%=*}"
     value="${d#*=}"
-    if [ "${define}" = "__llvm__" ] && [ "${value}" = "1" ] ; then
-      compiler_is_llvm="Y"
-    fi
     if [ "${define}" = "${i_macro}" ] ; then
       found=Y
       break
@@ -292,12 +287,13 @@ EOF
       N|NInteger)        if [ "x${value}" = "x" ] ; then value="-1" ; else value=$(convert_hex ${value}) ; fi ;;
       P|PInteger)        if [ $((value)) -lt 1 ] ; then value="-1" ; else value=$(convert_hex ${value}) ; fi ;;
       PIntOrChar)
-        if [ ${value%"${value#?}"} = "'" ] ; then
-          i_spec=""
-          i_type="Character"
-        else
-          i_type="Integer"
-        fi
+        i_type="Character"
+        case ${value} in
+          65) value="'A'" ;;
+          77) value="'M'" ;;
+          82) value="'R'" ;;
+          *)  value="'.'" ;;
+        esac
         ;;
       SString)           if [ "x${value}" = "x" ] ; then value="\"\"" ; fi ;;
       UString)           if [ "x${value}" = "x" ] ; then value="\"\"" ; else value="\"${value}\"" ; fi ;;
@@ -320,7 +316,7 @@ EOF
     case ${i_spec}${i_type} in
       BBoolean|HBoolean)     value="False" ;;
       N|NInteger|P|PInteger) value="-1" ;;
-      Character)             value="'?'" ;;
+      PIntOrChar)            i_type="Character" ; value="'.'" ;;
       SString|UString)       value="\"\"" ;;
       NAtomicOrder_Type)     value="-1" ;;
       *)
@@ -329,6 +325,7 @@ EOF
         ;;
     esac
   fi
+  format_string="%-${max_tmacro_length}s : constant %-${max_type_length}s:= %s;"
   if [ "${i_spec}${i_type}" = "NAtomicOrder_Type" ] ; then
     gcc_defines_AtomicOrder=${gcc_defines_AtomicOrder}$(printf "%s${format_string}\n" "${indent}" "${i_tmacro}" "${i_type}" "${value}")${NL}
   else
@@ -345,17 +342,10 @@ gcc_defines_epilogue=${gcc_defines_epilogue}$(printf "%s\n" "end ${PACKAGE_NAME}
 
 # special handling for ARM
 if [ "x${CPU}" = "xARM" ] ; then
-  if [ "x${compiler_is_llvm}" = "xY" ] ; then
-    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_A : constant Character := 'A';")${NL}
-    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_M : constant Character := 'M';")${NL}
-    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_R : constant Character := 'R';")${NL}
-    gcc_defines_cpu=${gcc_defines_cpu}${NL}
-  else
-    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_A : constant := 65;")${NL}
-    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_M : constant := 77;")${NL}
-    gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_R : constant := 82;")${NL}
-    gcc_defines_cpu=${gcc_defines_cpu}${NL}
-  fi
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_A : constant Character := 'A';")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_M : constant Character := 'M';")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}$(printf "%s%s\n" "${indent}" "ARM_ARCH_PROFILE_R : constant Character := 'R';")${NL}
+  gcc_defines_cpu=${gcc_defines_cpu}${NL}
 fi
 
 printf "%s%s%s%s"           \

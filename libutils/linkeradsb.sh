@@ -87,6 +87,11 @@ if [ "x${ADA_UNIT_PATHNAME}" = "x" ] ; then
   exit 1
 fi
 
+if [ ! -e "${LINKER_SCRIPT}" ] ; then
+  log_print_error "${SCRIPT_FILENAME}: *** Error: processing ${LINKER_SCRIPT}."
+  exit 1
+fi
+
 textlines=$(
             grep -e "LINKERADSB:" ${LINKER_SCRIPT}     | \
             sed -e "s|.*\(LINKERADSB:.*:[^ ]*\).*|\1|"   \
