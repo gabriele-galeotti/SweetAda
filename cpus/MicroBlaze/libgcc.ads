@@ -43,6 +43,54 @@ is
            Convention    => C,
            External_Name => "__bswapdi2";
 
+   function MulSI3
+      (M1 : GCC.Types.USI_Type;
+       M2 : GCC.Types.USI_Type)
+      return GCC.Types.USI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__mulsi3";
+
+   function DivSI3
+      (N : GCC.Types.SI_Type;
+       D : GCC.Types.SI_Type)
+      return GCC.Types.SI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__divsi3";
+
+   function UDivSI3
+      (N : GCC.Types.USI_Type;
+       D : GCC.Types.USI_Type)
+      return GCC.Types.USI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__udivsi3";
+
+   function ModSI3
+      (N : GCC.Types.SI_Type;
+       D : GCC.Types.SI_Type)
+      return GCC.Types.SI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__modsi3";
+
+   function UModSI3
+      (N : GCC.Types.USI_Type;
+       D : GCC.Types.USI_Type)
+      return GCC.Types.USI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__umodsi3";
+
+   function MulDI3
+      (M1 : GCC.Types.UDI_Type;
+       M2 : GCC.Types.UDI_Type)
+      return GCC.Types.UDI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__muldi3";
+
    function DivDI3
       (N : GCC.Types.DI_Type;
        D : GCC.Types.DI_Type)
@@ -51,6 +99,14 @@ is
            Convention    => C,
            External_Name => "__divdi3";
 
+   function UDivDI3
+      (N : GCC.Types.UDI_Type;
+       D : GCC.Types.UDI_Type)
+      return GCC.Types.UDI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__udivdi3";
+
    function ModDI3
       (N : GCC.Types.DI_Type;
        D : GCC.Types.DI_Type)
@@ -58,5 +114,13 @@ is
       with Export        => True,
            Convention    => C,
            External_Name => "__moddi3";
+
+   function UModDI3
+      (N : GCC.Types.UDI_Type;
+       D : GCC.Types.UDI_Type)
+      return GCC.Types.UDI_Type
+      with Export        => True,
+           Convention    => C,
+           External_Name => "__umoddi3";
 
 end LibGCC;

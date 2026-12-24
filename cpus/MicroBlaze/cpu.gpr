@@ -64,21 +64,33 @@ library project Cpu is
          null;
       when others =>
          Source_Files_Exist := "Y";
-         for Languages use ("Asm_Cpp", "Ada");
+         for Languages use ("Ada");
          for Source_Files use (
-            "divsi3.S",
-            "modsi3.S",
-            "mulsi3.S",
-            "udivsi3.S",
-            "umodsi3.S",
             "divsi3table.ads",
+            "bits.adb", "bits.ads",
+            "bits-byte_reverse.adb",
+            "bits-byte_swap_8.adb",
+            "bits-byte_swap_16.adb",
+            "bits-byte_swap_32.adb",
+            "bits-byte_swap_64.adb",
             "gcc.ads", "gcc-types.ads",
             "libgcc.adb", "libgcc.ads",
             "libgcc-bswapsi2.adb",
             "libgcc-bswapdi2.adb",
+            "libgcc-umul32x32.adb",
+            "libgcc-umulsidi3.adb",
+            "libgcc-udivmodsi4.adb",
             "libgcc-udivmoddi4.adb",
+            "libgcc-mulsi3.adb",
+            "libgcc-divsi3.adb",
+            "libgcc-udivsi3.adb",
+            "libgcc-modsi3.adb",
+            "libgcc-umodsi3.adb",
+            "libgcc-muldi3.adb",
             "libgcc-divdi3.adb",
-            "libgcc-moddi3.adb"
+            "libgcc-udivdi3.adb",
+            "libgcc-moddi3.adb",
+            "libgcc-umoddi3.adb"
             );
    end case;
 
