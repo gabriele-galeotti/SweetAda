@@ -147,7 +147,7 @@ else
 	$(UPDATETM) $(OBJ_DIRECTORY)/$*.o
 endif
 
-define compile-asmcpp =
+define compile-asm =
 $(call brief-command, \
 $(CC)                            \
       -o $@                      \
@@ -160,7 +160,7 @@ endef
 
 %.o: %.S
 $(OBJ_DIRECTORY)/%.o: %.S $(DEP_DIRECTORY)/%.d
-	$(compile-asmcpp)
+	$(compile-asm)
 ifeq ($(OSTYPE),cmd)
 	$(MV) $(DEP_DIRECTORY_CMD)\$*.td $(DEP_DIRECTORY_CMD)\$*.d
 	$(ADJMAKEDEPS)                            \
@@ -177,9 +177,20 @@ else
 	$(UPDATETM) $(OBJ_DIRECTORY)/$*.o
 endif
 
+define compile-cc =
+$(call brief-command, \
+$(CC)                            \
+      -o $@                      \
+      -MT $@ -MMD -MP            \
+      -MF $(DEP_DIRECTORY)/$*.td \
+      $(GCC_SWITCHES_LIBRARY)    \
+      -c $(INCLUDES) $<          \
+,[CC/AS],$(notdir $<))
+endef
+
 %.o: %.c
 $(OBJ_DIRECTORY)/%.o: %.c $(DEP_DIRECTORY)/%.d
-	$(compile-asmcpp)
+	$(compile-cc)
 ifeq ($(OSTYPE),cmd)
 	$(MV) $(DEP_DIRECTORY_CMD)\$*.td $(DEP_DIRECTORY_CMD)\$*.d
 	$(ADJMAKEDEPS)                            \
