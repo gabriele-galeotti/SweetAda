@@ -11,6 +11,7 @@
 #define __ASSEMBLER__ 1
 
 #include <armv8.h>
+#include <configure.h>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -37,7 +38,6 @@ startcode:
                 mrs     x1,cpacr_el1
                 orr     x0,x1,#CPACR_EL1_FPEN_NOTRAP
                 msr     cpacr_el1,x0
-                isb
 
                 //
                 // Enable CPUECTLR_EL1.SMPEN.
@@ -45,7 +45,6 @@ startcode:
                 mrs     x0,s3_1_c15_c2_1
                 orr     x0,x0,#CPUECTLR_EL1_SMPEN
                 msr     s3_1_c15_c2_1,x0
-                isb
 
                 //
                 // Allow only master core to execute code.
@@ -130,10 +129,8 @@ dead:           b       .
 
 core_is_ap:
                 // x0 contains core #
-                .extern ap_key
-                .extern ap_sp
-                .extern ap_pc
 #if   defined(__LP64__)
+                sub     x0,x0,#1
                 ldr     x1,=ap_key
                 ldr     w2,=0xAA55AA55
 1:              ldr     w3,[x1],#0
@@ -163,11 +160,33 @@ core_is_ap:
 
                 .sect   .data
 
+                .balign 8
+
+                .global ap_pc
+ap_pc:          .rept   NCORES-1
+#if   defined(__LP64__)
+                .quad   0
+#elif defined(__ILP32__)
+                .long   0
+#endif
+                .endr
+                .global ap_sp
+ap_sp:          .rept   NCORES-1
+#if   defined(__LP64__)
+                .quad   0
+#elif defined(__ILP32__)
+                .long   0
+#endif
+                .endr
+
+                .global ap_key
+ap_key:         .long   0
+
 ////////////////////////////////////////////////////////////////////////////////
 
                 .sect   .bss
 
-                .align  4
+                .balign 8
                 .space  16*1024
 kernel_stack:
 

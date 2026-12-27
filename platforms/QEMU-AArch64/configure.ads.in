@@ -9,6 +9,7 @@ is
    CPU_MODEL : constant String := "@CPU_MODEL@";
 
    -- basic configuration parameters
+   NCORES         : constant := 4;
    TICK_FREQUENCY : constant := 1_000;
 
 end Configure;
