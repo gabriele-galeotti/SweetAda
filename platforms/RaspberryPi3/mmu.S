@@ -31,7 +31,12 @@
 #define AF_NONE          0
 #define AF_USED          (0x1<<10)
 #define OUTADDR(x)       ((x)&0x0000FFFFFFFFF000)
+#define PXN              (0x1<<53)
 #define UXN              (0x1<<54)
+
+#define MEMORY    0 // normal memory -> MAIR index 0
+#define MEMORY_NC 1 // no-cached memory -> MAIR index 1
+#define DEVICE    1 // device -> MAIR index 1
 
                 .macro MMUENTRY startaddr endaddr size index uxn
                 .dword \
@@ -39,7 +44,7 @@
                        OUTADDR(\startaddr) | \
                        AF_USED             | \
                        SH_OUTER            | \
-                       AP_EL123RW_EL0RW    | \
+                       AP_EL123RW_EL0NA    | \
                        NS                  | \
                        MAIR_INDEX(\index)  | \
                        MMU_BLOCK_ENTRY
@@ -55,10 +60,6 @@
                 .p2align 12
                 .global mmu_l2
 mmu_l2:
-
-#define MEMORY    0
-#define MEMORY_NC 1 // no-cached memory
-#define DEVICE    1
 
                 //
                 // RAM 0x00000000-0x3ABFFFFF

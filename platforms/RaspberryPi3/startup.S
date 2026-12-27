@@ -11,6 +11,7 @@
 #define __ASSEMBLER__ 1
 
 #include <armv8.h>
+#include <configure.h>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -37,6 +38,18 @@
                 msr     spsr_el2,x0
                 adr     x0,1f
                 msr     elr_el2,x0
+                isb
+                eret
+1:
+                .endm
+
+                .macro EL3_TO_EL1
+                ldr     x0,=HCR_EL2_RW
+                msr     hcr_el2,x0
+                ldr     x0,=(SPSR_EL3_MASK_ALL|SPSR_EL3_EL1h)
+                msr     spsr_el3,x0
+                adr     x0,1f
+                msr     elr_el3,x0
                 isb
                 eret
 1:
@@ -108,12 +121,27 @@ _start:
                 msr     cnthctl_el2,x0
                 msr     cntvoff_el2,xzr
 
+                //
+                // Setup exception tables.
+                //
+                .extern el3_table
+                ldr     x0,=el3_table
+                msr     vbar_el3,x0
+                .extern el2_table
+                ldr     x0,=el2_table
+                msr     vbar_el2,x0
+                .extern el1_table
+                ldr     x0,=el1_table
+                msr     vbar_el1,x0
                 isb
 
-                EL3_TO_EL2
-
+#if defined(EL2_MMU)
                 //
-                // MMU setup (EL2).
+                // EL3 -> EL2.
+                //
+                EL3_TO_EL2
+                //
+                // MMU setup @ EL2.
                 //
                 .extern mmu_l1
                 .extern mmu_l2
@@ -121,26 +149,76 @@ _start:
                 tlbi    alle2
                 dsb     ish
                 isb
-                movz    x0,#(DEVICE_nGnRnE<<MAIR_INDEX1|MEMORY_NOWBnTRAWANIWBnTRAWA<<MAIR_INDEX0)
+                movz    x0,#(                                           \
+                             DEVICE_nGnRnE<<MAIR_INDEX1               | \
+                             MEMORY_NOWBnTRAWANIWBnTRAWA<<MAIR_INDEX0   \
+                            )
                 msr     mair_el2,x0
-                ldr     x0,=(TCR_EL2_SH0_IS|TCR_EL2_ORGN0_NMOWBRAWAC|TCR_EL2_IRGN0_NMIWBRAWAC|TCR_EL2_T0SZ_2GB)
+                ldr     x0,=(                           \
+                             TCR_EL2_SH0_IS           | \
+                             TCR_EL2_ORGN0_NMOWBRAWAC | \
+                             TCR_EL2_IRGN0_NMIWBRAWAC | \
+                             TCR_EL2_T0SZ_2GB           \
+                            )
                 msr     tcr_el2,x0
                 adrp    x0,mmu_l1
                 adrp    x1,mmu_l2
                 orr     x1,x1,#MMU_TABLE_DESCRIPTOR
                 str     x1,[x0]
                 msr     ttbr0_el2,x0
-
                 //
-                // Enable MMU & cache (EL2).
+                // Enable MMU & cache.
                 //
                 mrs     x0,sctlr_el2
                 bic     x0,x0,#SCTLR_EL2_WXN
                 movz    x1,#(SCTLR_EL2_I|SCTLR_EL2_C|SCTLR_EL2_M)
                 orr     x0,x0,x1
                 msr     sctlr_el2,x0
+#endif
 
+#if defined(EL1_MMU)
+                //
+                // EL3 -> EL1.
+                //
+                EL3_TO_EL1
+                //
+                // MMU setup @ EL1.
+                //
+                .extern mmu_l1
+                .extern mmu_l2
+                .extern mmu_l2_2
+                tlbi    vmalle1
+                dsb     ish
                 isb
+                movz    x0,#(                                           \
+                             DEVICE_nGnRnE<<MAIR_INDEX1               | \
+                             MEMORY_NOWBnTRAWANIWBnTRAWA<<MAIR_INDEX0   \
+                            )
+                msr     mair_el1,x0
+                ldr     x0,=(                           \
+                             TCR_EL1_EPD1             | \
+                             TCR_EL1_SH0_IS           | \
+                             TCR_EL1_ORGN0_NMOWBRAWAC | \
+                             TCR_EL1_IRGN0_NMIWBRAWAC | \
+                             TCR_EL1_T0SZ_2GB           \
+                            )
+                msr     tcr_el1,x0
+                adrp    x0,mmu_l1
+                adrp    x1,mmu_l2
+                orr     x1,x1,#MMU_TABLE_DESCRIPTOR
+                str     x1,[x0]
+                msr     ttbr0_el1,x0
+                //
+                // Enable MMU & cache.
+                //
+                msr     sctlr_el1,xzr
+                mrs     x0,sctlr_el1
+                bic     x0,x0,#SCTLR_EL1_WXN
+                movz    x1,#(SCTLR_EL1_I|SCTLR_EL1_C|SCTLR_EL1_M)
+                mov     x0,#0
+                orr     x0,x0,x1
+                msr     sctlr_el1,x0
+#endif
 
                 //
                 // Allow only master core to execute code.
@@ -179,9 +257,7 @@ dead:           b       .
 
 core_is_ap:
                 // x0 contains core #
-                .extern ap_key
-                .extern ap_sp
-                .extern ap_pc
+                sub     x0,x0,#1
                 ldr     x1,=ap_key
                 ldr     w2,=0xAA55AA55
 1:              ldr     w3,[x1],#0
@@ -205,11 +281,33 @@ core_is_ap:
 
                 .sect   .data
 
+                .balign 8
+
+                .global ap_pc
+ap_pc:          .rept   NCORES-1
+#if   defined(__LP64__)
+                .quad   0
+#elif defined(__ILP32__)
+                .long   0
+#endif
+                .endr
+                .global ap_sp
+ap_sp:          .rept   NCORES-1
+#if   defined(__LP64__)
+                .quad   0
+#elif defined(__ILP32__)
+                .long   0
+#endif
+                .endr
+
+                .global ap_key
+ap_key:         .long   0
+
 ////////////////////////////////////////////////////////////////////////////////
 
                 .sect   .bss
 
-                .align  8
+                .balign 8
                 .space  4096
 kernel_stack:
 

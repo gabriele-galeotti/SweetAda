@@ -121,7 +121,7 @@ el1_celspx_irq: b       irq_handler             // + 0x280 IRQ/vIRQ
                 .align  7
 el1_celspx_fiq: b       el_handler              // + 0x300 FIQ/vFIQ
                 .align  7
-el1_celspx_serr:b       .                       // + 0x380 SError/vSError
+el1_celspx_serr:b       el_handler              // + 0x380 SError/vSError
                 // Lower EL using AArch64
                 .align  7
 el1_lel64_syn:  b       el_handler              // + 0x400 Synchronous

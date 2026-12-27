@@ -43,7 +43,6 @@ SECTIONS
         .bss ADDR(.data) + SIZEOF(.data) (NOLOAD) :
         {
                 _sbss = .;
-                *(.bss_threadstacks)
                 *(.bss)
                 *(.bss.*)
                 *(COMMON)

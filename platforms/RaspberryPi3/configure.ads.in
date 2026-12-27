@@ -8,4 +8,7 @@ is
    CPU       : constant String := "@CPU@";
    CPU_MODEL : constant String := "@CPU_MODEL@";
 
+   -- basic configuration parameters
+   NCORES : constant := 4;
+
 end Configure;

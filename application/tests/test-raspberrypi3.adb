@@ -2,6 +2,7 @@
 with System;
 with Ada.Unchecked_Conversion;
 with Interfaces;
+with Configure;
 with Definitions;
 with Core;
 with CPU;
@@ -25,35 +26,28 @@ is
    use Interfaces;
    use Definitions;
 
-   -- "application" cores
-
+   -- AP trigger key
    AP_Key : aliased Unsigned_32
       with Atomic        => True,
-           Export        => True,
+           Import        => True,
            External_Name => "ap_key",
            Convention    => Asm;
 
-   type AP_x_Type is array (0 .. 3) of Unsigned_64
-      with Pack       => True,
-           Convention => Asm;
-
-   AP_sp : aliased AP_x_Type := [0, 0, 0, 0]
-      with Export        => True,
-           External_Name => "ap_sp";
-   AP_pc : aliased AP_x_Type := [0, 0, 0, 0]
-      with Export        => True,
+   -- PC/SP starting core values
+   AP_pc : array (1 .. Configure.NCORES - 1) of aliased Unsigned_64
+      with Import        => True,
            External_Name => "ap_pc";
+   AP_sp : array (1 .. Configure.NCORES - 1) of aliased Unsigned_64
+      with Import        => True,
+           External_Name => "ap_sp";
 
    -- AP core stack size = 4 kB
-   SP1 : aliased array (0 .. KiB4 - 1) of Unsigned_8
-      with Alignment      => 8,
-           Linker_Section => ".bss_threadstacks";
-   SP2 : aliased array (0 .. KiB4 - 1) of Unsigned_8
-      with Alignment      => 8,
-           Linker_Section => ".bss_threadstacks";
-   SP3 : aliased array (0 .. KiB4 - 1) of Unsigned_8
-      with Alignment      => 8,
-           Linker_Section => ".bss_threadstacks";
+   type AP_Stack_Type is array (0 .. KiB16 - 1) of Unsigned_8
+      with Alignment => 8;
+   AP_stack : array (1 .. Configure.NCORES - 1) of aliased AP_Stack_Type;
+
+   -- AP starting stack pointer - 1
+   AP_STACK_PTR_TOP : constant := AP_Stack_Type'Last;
 
    -- Console mutex
    M : Mutex.Semaphore_Binary := Mutex.SEMAPHORE_UNLOCKED;
@@ -146,11 +140,11 @@ is
          declare
             function To_U64 is new Ada.Unchecked_Conversion (Address, Unsigned_64);
          begin
-            AP_sp (1) := To_U64 (SP1 (SP1'Last)'Address) + 1;
+            AP_sp (1) := To_U64 (AP_stack (1)(AP_STACK_PTR_TOP)'Address) + 1;
             AP_pc (1) := To_U64 (AP1'Address);
-            AP_sp (2) := To_U64 (SP2 (SP2'Last)'Address) + 1;
+            AP_sp (2) := To_U64 (AP_stack (2)(AP_STACK_PTR_TOP)'Address) + 1;
             AP_pc (2) := To_U64 (AP2'Address);
-            AP_sp (3) := To_U64 (SP3 (SP3'Last)'Address) + 1;
+            AP_sp (3) := To_U64 (AP_stack (3)(AP_STACK_PTR_TOP)'Address) + 1;
             AP_pc (3) := To_U64 (AP3'Address);
          end;
       end if;

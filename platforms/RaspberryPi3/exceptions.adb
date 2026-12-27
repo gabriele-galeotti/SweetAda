@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Warnings (Off, "* is not referenced");
+
 with System;
 with Ada.Unchecked_Conversion;
 with Interfaces;
@@ -96,15 +98,16 @@ is
    is
       function To_U64 is new Ada.Unchecked_Conversion (Address, Unsigned_64);
    begin
-      if ARMv8A.CurrentEL_Read.EL = 3 then
-         ARMv8A.VBAR_EL3_Write (To_U64 (EL3_Table'Address));
-      end if;
-      if ARMv8A.CurrentEL_Read.EL >= 2 then
-         ARMv8A.VBAR_EL2_Write (To_U64 (EL2_Table'Address));
-      end if;
-      if ARMv8A.CurrentEL_Read.EL >= 1 then
-         ARMv8A.VBAR_EL1_Write (To_U64 (EL1_Table'Address));
-      end if;
+      -- if ARMv8A.CurrentEL_Read.EL = 3 then
+      --    ARMv8A.VBAR_EL3_Write (To_U64 (EL3_Table'Address));
+      -- end if;
+      -- if ARMv8A.CurrentEL_Read.EL >= 2 then
+      --    ARMv8A.VBAR_EL2_Write (To_U64 (EL2_Table'Address));
+      -- end if;
+      -- if ARMv8A.CurrentEL_Read.EL >= 1 then
+      --    ARMv8A.VBAR_EL1_Write (To_U64 (EL1_Table'Address));
+      -- end if;
+      null;
    end Init;
 
 end Exceptions;
