@@ -81,8 +81,7 @@ begin
       -- close row
       Print_NewLine;
       -- compute address of next block of bytes
-      -- IAddress_H := @ + SSE.Integer_Address (Row_Size);
-      IAddress_H := @ + System.Storage_Elements.Integer_Address (Row_Size);
+      IAddress_H := @ + SSE.Integer_Address (Row_Size);
       exit when IAddress_H >= IAddress + SSE.Integer_Address (Data_Size);
       -- update # of bytes remaining
       NBytes := @ - NBytes_Row;
