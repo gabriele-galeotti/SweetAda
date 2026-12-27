@@ -401,6 +401,8 @@ foreach ($i in $defines_list)
             $i_type = "Character"
             switch ("$($value)")
             {
+              { ($_.StartsWith("'")) }
+                { }
               { ($_ -eq "65") }
                 { $value = "'A'" }
               { ($_ -eq "77") }

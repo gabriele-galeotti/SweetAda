@@ -200,7 +200,7 @@ gcc_output_raw=$(                                     \
                 )
 exit_status=$?
 if [ "${exit_status}" != "0" ] ; then
-  log_print_error "${SCRIPT_FILENAME}: *** Error: GCC error."
+  log_print_error "${SCRIPT_FILENAME}: *** Error: executing ${TOOLCHAIN_CC}."
   exit ${exit_status}
 fi
 gcc_output=$(                                                                     \
@@ -289,10 +289,11 @@ EOF
       PIntOrChar)
         i_type="Character"
         case ${value} in
-          65) value="'A'" ;;
-          77) value="'M'" ;;
-          82) value="'R'" ;;
-          *)  value="'.'" ;;
+          "'A'"|"'M'"|"'R'") true ;;
+          65)                value="'A'" ;;
+          77)                value="'M'" ;;
+          82)                value="'R'" ;;
+          *)                 value="'.'" ;;
         esac
         ;;
       SString)           if [ "x${value}" = "x" ] ; then value="\"\"" ; fi ;;
