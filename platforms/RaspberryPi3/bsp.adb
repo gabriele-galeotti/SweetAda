@@ -17,6 +17,7 @@
 
 with Ada.Unchecked_Conversion;
 with Interfaces.C;
+with Configure;
 with Definitions;
 with Bits;
 with Secondary_Stack;
@@ -64,7 +65,7 @@ is
       return Interfaces.C.int
    is
    begin
-      return 4;
+      return Configure.NCORES;
    end Number_Of_CPUs;
 
    ----------------------------------------------------------------------------
