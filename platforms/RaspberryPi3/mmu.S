@@ -128,7 +128,7 @@ mmu_l2:
                 // RAM uncached 0x3AC00000-0x3ADFFFFF
                 // this special chunk of memory is a temporary area used for
                 // uncached data to be shared by different threads (see the
-                // M_Data variables in application.adb)
+                // M_Data variables in rpi3.adb)
                 //
                 MMUENTRY 0x3AC00000,0x3ADFFFFF,0x200000,MEMORY_NC,UXN
 
