@@ -22,10 +22,6 @@ function Address_Displacement
     Scale_Factor   : Bits.Address_Shift)
    return SSE.Storage_Offset
 is
-   use type SSE.Integer_Address;
 begin
-   return SSE.Storage_Offset (
-      (SSE.To_Integer (Object_Address) - SSE.To_Integer (Base_Address)) /
-      2**Scale_Factor
-      );
+   return (Object_Address - Base_Address) / 2**Scale_Factor;
 end Address_Displacement;
