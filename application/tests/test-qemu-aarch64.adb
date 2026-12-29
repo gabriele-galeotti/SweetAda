@@ -39,8 +39,8 @@ is
       with Import        => True,
            External_Name => "ap_sp";
 
-   -- AP core stack size = 4 kB
-   type AP_Stack_Type is array (0 .. KiB16 - 1) of Unsigned_8
+   -- AP stack size = 4 kB
+   type AP_Stack_Type is array (0 .. KiB4 - 1) of Unsigned_8
       with Alignment => 8;
    AP_stack : array (1 .. Configure.NCORES - 1) of aliased AP_Stack_Type;
 
