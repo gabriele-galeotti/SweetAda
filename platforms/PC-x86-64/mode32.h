@@ -41,7 +41,8 @@ _start16:
                 movl    %eax,%cr0
                 xorl    %eax,%eax               // invalidate TLB
                 movl    %eax,%cr3
-                lgdtl   gdtdsc32-_start16
+                movl    $(gdtdsc32-_start16),%eax
+                lgdtl   (%eax)
                 movl    %cr0,%eax
                 orl     $CR0_PE,%eax            // turn on protected mode
                 movl    %eax,%cr0
