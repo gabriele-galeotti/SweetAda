@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+with Ada.Unchecked_Conversion;
+
 separate (LibGCC)
 function UDivModSI4
    (N : GCC.Types.USI_Type;
@@ -26,11 +28,12 @@ is
    Den    : GCC.Types.USI_Type := D;
    Bit    : GCC.Types.USI_Type;
    Result : GCC.Types.USI_Type;
+   function To_SI is new Ada.Unchecked_Conversion (GCC.Types.USI_Type, GCC.Types.SI_Type);
    function Is_Negative
       (Value : GCC.Types.USI_Type)
       return Boolean
    is
-      ((Value and 16#8000_0000#) /= 0)
+      ((To_SI (Value) < 0))
       with Inline => True;
 begin
    Bit := 1;
