@@ -10,7 +10,7 @@
 
 #define __ASSEMBLER__ 1
 
-#include <armv4.h>
+#include <armv7a.h>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -21,6 +21,23 @@
                 .type   _start,%function
                 .global _start
 _start:
+
+                //
+                // Read MPIDR and select core #0.
+                //
+                mrc     p15,0,r0,c0,c0,5
+                mov     r1,#MPIDR_BIT31
+                tst     r0,r1
+                beq     1f
+                // system is MPCore
+                mov     r1,#MPIDR_U
+                tst     r0,r1
+                bne     1f
+                // # of cores > 1
+                and     r0,r0,#0x3
+                cmp     r0,#0
+                bne     core_is_ap
+1:
 
                 //
                 // CPU is in supervisor mode.
@@ -88,6 +105,11 @@ movdata:
 2:              cmp     r2,r3
                 blt     1b
                 mov     pc,lr
+
+core_is_ap:
+                // r0 contains core #
+hold:           wfe
+                b       hold
 
 ////////////////////////////////////////////////////////////////////////////////
 
