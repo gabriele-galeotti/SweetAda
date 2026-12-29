@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Warnings (Off, "* is not referenced");
+
 with System.Storage_Elements;
 with Ada.Unchecked_Conversion;
 with Definitions;
@@ -33,8 +35,6 @@ is
 
    use System.Storage_Elements;
    use LLutils;
-
-pragma Warnings (Off, "* is not referenced");
 
    ----------------------------------------------------------------------------
    -- Register types
@@ -417,7 +417,5 @@ pragma Warnings (Off, "* is not referenced");
              LOOPBACK => False,
              Unused   => 0)));
    end Init;
-
-pragma Warnings (On, "* is not referenced");
 
 end UART16x50;

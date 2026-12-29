@@ -15,6 +15,8 @@
 -- Please consult the LICENSE.txt file located in the top-level directory.                                           --
 -----------------------------------------------------------------------------------------------------------------------
 
+pragma Warnings (Off, "* is not referenced");
+
 with System.Storage_Elements;
 with Ada.Unchecked_Conversion;
 
@@ -30,8 +32,6 @@ is
    --========================================================================--
 
    use System.Storage_Elements;
-
-pragma Warnings (Off, "* is not referenced");
 
    ----------------------------------------------------------------------------
    -- Zilog SCC/ESCC User Manual UM010903-0515
@@ -908,7 +908,5 @@ pragma Warnings (Off, "* is not referenced");
          );
       Register_Write (Descriptor, Channel, WR1, To_U8 (R));
    end RxINT_Enable;
-
-pragma Warnings (On, "* is not referenced");
 
 end Z8530;
