@@ -86,6 +86,11 @@ dead:           b       .
 
                 .size   _start,.-_start
 
+core_is_ap:
+                // r0 contains core #
+hold:           wfe
+                b       hold
+
 ////////////////////////////////////////////////////////////////////////////////
 // movdata                                                                    //
 //                                                                            //
@@ -105,11 +110,6 @@ movdata:
 2:              cmp     r2,r3
                 blt     1b
                 mov     pc,lr
-
-core_is_ap:
-                // r0 contains core #
-hold:           wfe
-                b       hold
 
 ////////////////////////////////////////////////////////////////////////////////
 
