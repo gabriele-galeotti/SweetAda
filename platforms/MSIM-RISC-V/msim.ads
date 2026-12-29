@@ -40,6 +40,48 @@ is
    -- MSIM
    ----------------------------------------------------------------------------
 
+   -- CPU cycle counter dcycle
+
+   type dcycle_Type is record
+      cycles_L : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- number of CPU cycles since device initialization (lower 32 bits)
+      cycles_H : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- number of CPU cycles since device initialization (higher 32 bits)
+   end record
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 64;
+   for dcycle_Type use record
+      cycles_L at 0 range 0 .. 31;
+      cycles_H at 4 range 0 .. 31;
+   end record;
+
+   dcycle_ADDRESS : constant := 16#1000_0000#;
+
+   dcycle : aliased dcycle_Type
+      with Address    => System'To_Address (dcycle_ADDRESS),
+           Volatile   => True,
+           Import     => True,
+           Convention => Ada;
+
+   -- Real-time clock dtime
+
+   type dtime_Type is record
+      seconds  : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- number of seconds since the epoch, i. e. 00:00:00 January 1st 1970 UTC (equivalent to the tv_sec field returned by POSIX gettimeofday() function)
+      useconds : Unsigned_32 with Volatile => True, Full_Access_Only => True; -- number of microseconds past the number of seconds since the epoch (equivalent to the tv_usec field returned by POSIX gettimeofday() function)
+   end record
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 64;
+   for dtime_Type use record
+      seconds  at 0 range 0 .. 31;
+      useconds at 4 range 0 .. 31;
+   end record;
+
+   dtime_ADDRESS : constant := 16#1000_0008#;
+
+   dtime : aliased dtime_Type
+      with Address    => System'To_Address (dtime_ADDRESS),
+           Volatile   => True,
+           Import     => True,
+           Convention => Ada;
+
    -- Character output device dprinter
 
    -- __INF__ use "charact3r" instead of "character"
@@ -54,13 +96,14 @@ is
       Unused    at 0 range 8 .. 31;
    end record;
 
-   dprinter_ADDRESS : constant := 16#1000_0000#;
+   dprinter_ADDRESS : constant := 16#1000_0010#;
 
    dprinter : aliased dprinter_Type
-      with Address              => System'To_Address (dprinter_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (dprinter_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- Character input device dkeyboard
 
@@ -75,21 +118,22 @@ is
       Unused  at 0 range 8 .. 31;
    end record;
 
-   dkeyboard_ADDRESS : constant := 16#1000_0000#;
+   dkeyboard_ADDRESS : constant := 16#1000_0010#;
 
    dkeyboard : aliased dkeyboard_Type
-      with Address              => System'To_Address (dkeyboard_ADDRESS),
-           Volatile_Full_Access => True,
-           Import               => True,
-           Convention           => Ada;
+      with Address          => System'To_Address (dkeyboard_ADDRESS),
+           Volatile         => True,
+           Full_Access_Only => True,
+           Import           => True,
+           Convention       => Ada;
 
    -- LCD display dlcd
 
    type dlcd_Type is record
-      Data     : Unsigned_8  with Volatile_Full_Access => True; -- Write a character/command to the display
-      RS       : Unsigned_8  with Volatile_Full_Access => True; -- Selects the purpose of the data register: 0: command register, 1: data register
-      RW       : Unsigned_8  with Volatile_Full_Access => True; -- 0 = write to the display, 1 = read from the display (not supported)
-      E        : Unsigned_8  with Volatile_Full_Access => True; -- Causes the display to process the data written to the data register. This happens on a falling edge.
+      Data     : Unsigned_8  with Volatile => True, Full_Access_Only => True; -- Write a character/command to the display
+      RS       : Unsigned_8  with Volatile => True, Full_Access_Only => True; -- Selects the purpose of the data register: 0: command register, 1: data register
+      RW       : Unsigned_8  with Volatile => True, Full_Access_Only => True; -- 0 = write to the display, 1 = read from the display (not supported)
+      E        : Unsigned_8  with Volatile => True, Full_Access_Only => True; -- Causes the display to process the data written to the data register. This happens on a falling edge.
       Reserved : Pad_Bytes_5;
    end record
       with Bit_Order   => Low_Order_First,
@@ -102,7 +146,7 @@ is
       Reserved at 11 range 0 .. BYTES_5_SIZE - 1;
    end record;
 
-   dlcd_ADDRESS : constant := 16#1000_0010#;
+   dlcd_ADDRESS : constant := 16#1000_0020#;
 
    dcld : aliased dlcd_Type
       with Address    => System'To_Address (dlcd_ADDRESS),

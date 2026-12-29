@@ -38,8 +38,9 @@ is
            Convention    => Asm,
            External_Name => "tick_count";
 
-   Timer_Constant : constant := (Timer_Frequency + Configure.TICK_FREQUENCY / 2) /
-                                Configure.TICK_FREQUENCY;
+   Timer_Frequency : constant := 1 * kHz1;
+   Timer_Constant  : constant := (Timer_Frequency + Configure.TICK_FREQUENCY / 2) /
+                                 Configure.TICK_FREQUENCY;
 
    procedure Console_Putchar
       (C : in Character);

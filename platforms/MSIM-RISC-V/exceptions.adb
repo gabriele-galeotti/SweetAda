@@ -61,9 +61,9 @@ is
          case mcause.Exception_Code is
             when EXC_TIMERINT =>
                BSP.Tick_Count := @ + 1;
-               if BSP.Tick_Count mod 1_000 = 0 then
-                  Console.Print ("T", NL => False);
-               end if;
+               -- if BSP.Tick_Count mod 100 = 0 then
+               --    Console.Print ("T", NL => False);
+               -- end if;
                mtimecmp_Write (mtime_Read + BSP.Timer_Constant);
             when EXC_SWINT =>
                -- Machine software interrupt

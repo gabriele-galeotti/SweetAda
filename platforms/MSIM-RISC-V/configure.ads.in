@@ -13,7 +13,7 @@ is
    CPU_MODEL        : constant String := "@CPU_MODEL@";
 
    -- basic configuration parameters
-   TICK_FREQUENCY : constant := 1 * kHz1;
+   TICK_FREQUENCY : constant := 100;
 
    -- mtime/mtimecmp registers
    MTIME_ADDRESS    : constant := 16#FF00_0000#;

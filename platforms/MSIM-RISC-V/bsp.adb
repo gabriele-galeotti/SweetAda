@@ -84,9 +84,9 @@ is
       -------------------------------------------------------------------------
       Exceptions.Init;
       -------------------------------------------------------------------------
-      Tick_Count := 0;
-      mtimecmp_Write (mtime_Read + Timer_Constant);
-      mie_Set_Interrupt ((MTIE => True, others => <>));
+      -- Tick_Count := 0;
+      -- mtimecmp_Write (mtime_Read + Timer_Constant);
+      -- mie_Set_Interrupt ((MTIE => True, others => <>));
       -- Irq_Enable;
       -------------------------------------------------------------------------
    end Setup;
