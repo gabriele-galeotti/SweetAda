@@ -2,6 +2,7 @@
 with System;
 with Ada.Unchecked_Conversion;
 with Interfaces;
+with Configure;
 with Definitions;
 with CPU;
 with RISCV;
@@ -29,24 +30,21 @@ is
 
    -- "application" harts
 
-   type AP_x_Type is array (0 .. 3) of MXLEN_Type
-      with Pack       => True,
-           Convention => Asm;
-
-   AP_sp : aliased AP_x_Type := [0, 0, 0, 0]
-      with Export        => True,
-           External_Name => "ap_sp";
-   AP_pc : aliased AP_x_Type := [0, 0, 0, 0]
-      with Export        => True,
+   -- PC/SP starting core values
+   AP_pc : array (1 .. Configure.NHARTS - 1) of aliased MXLEN_Type
+      with Import        => True,
            External_Name => "ap_pc";
+   AP_sp : array (1 .. Configure.NHARTS - 1) of aliased MXLEN_Type
+      with Import        => True,
+           External_Name => "ap_sp";
 
-   -- AP hart stack size = 4 KiB
-   SP1 : aliased array (0 .. KiB4 - 1) of Unsigned_8
+   -- AP stack size = 4 kB
+   type AP_Stack_Type is array (0 .. KiB4 - 1) of Unsigned_8
       with Alignment => 8;
-   SP2 : aliased array (0 .. KiB4 - 1) of Unsigned_8
-      with Alignment => 8;
-   SP3 : aliased array (0 .. KiB4 - 1) of Unsigned_8
-      with Alignment => 8;
+   AP_stack : array (1 .. Configure.NHARTS - 1) of aliased AP_Stack_Type;
+
+   -- AP starting stack pointer - 1
+   AP_STACK_PTR_TOP : constant := AP_Stack_Type'Last;
 
    -- Console mutex
    M : Mutex.Semaphore_Binary := Mutex.SEMAPHORE_UNLOCKED;
@@ -103,12 +101,18 @@ is
          declare
             function To_MXLEN is new Ada.Unchecked_Conversion (Address, MXLEN_Type);
          begin
-            AP_sp (1) := To_MXLEN (SP1 (SP1'Last)'Address) + 1;
-            AP_pc (1) := To_MXLEN (StartAP'Address);
-            AP_sp (2) := To_MXLEN (SP2 (SP2'Last)'Address) + 1;
-            AP_pc (2) := To_MXLEN (StartAP'Address);
-            AP_sp (3) := To_MXLEN (SP3 (SP3'Last)'Address) + 1;
-            AP_pc (3) := To_MXLEN (StartAP'Address);
+            if Configure.NHARTS > 1 then
+               AP_sp (1) := To_MXLEN (AP_stack (1)(AP_STACK_PTR_TOP)'Address) + 1;
+               AP_pc (1) := To_MXLEN (StartAP'Address);
+            end if;
+            if Configure.NHARTS > 2 then
+               AP_sp (2) := To_MXLEN (AP_stack (2)(AP_STACK_PTR_TOP)'Address) + 1;
+               AP_pc (2) := To_MXLEN (StartAP'Address);
+            end if;
+            if Configure.NHARTS > 3 then
+               AP_sp (3) := To_MXLEN (AP_stack (3)(AP_STACK_PTR_TOP)'Address) + 1;
+               AP_pc (3) := To_MXLEN (StartAP'Address);
+            end if;
          end;
       end if;
       -------------------------------------------------------------------------

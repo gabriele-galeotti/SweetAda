@@ -10,8 +10,8 @@
 
 #define __ASSEMBLER__ 1
 
-#include <configure.h>
 #include <riscv.h>
+#include <configure.h>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -75,8 +75,8 @@ _start:
 dead:           j       .
 
 hart_is_ap:
-                .extern ap_sp
-                .extern ap_pc
+                // t0 contains hart #
+                addi    t0,t0,-1
                 la      t1,ap_sp
                 la      t2,ap_pc
                 slli    t0,t0,XLEN_ORDER
@@ -89,6 +89,30 @@ hart_is_ap:
                 jalr    (t3)
 
                 .size   _start,.-_start
+
+////////////////////////////////////////////////////////////////////////////////
+
+                .sect   .data
+
+                .balign 8
+
+                .global ap_pc
+ap_pc:          .rept   NHARTS-1
+#if   __riscv_xlen == 32
+                .long   0
+#elif __riscv_xlen == 64
+                .quad   0
+#endif
+                .endr
+
+                .global ap_sp
+ap_sp:          .rept   NHARTS-1
+#if   __riscv_xlen == 32
+                .long   0
+#elif __riscv_xlen == 64
+                .quad   0
+#endif
+                .endr
 
 ////////////////////////////////////////////////////////////////////////////////
 

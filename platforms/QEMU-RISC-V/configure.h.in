@@ -7,4 +7,6 @@
 #define CPU_MODEL "@CPU_MODEL@"
 #define BOOT_HART @BOOT_HART@
 
+#define NHARTS 4
+
 #endif /* _CONFIGURE_H */

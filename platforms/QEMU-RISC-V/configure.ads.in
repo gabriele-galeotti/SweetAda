@@ -13,6 +13,7 @@ is
    CPU_MODEL        : constant String := "@CPU_MODEL@";
 
    -- basic configuration parameters
+   NHARTS         : constant := 4;
    BOOT_HART      : constant := @BOOT_HART@;
    TICK_FREQUENCY : constant := 1 * kHz1;
    MTIME_ADDRESS    : constant := 16#0200_BFF8#;
