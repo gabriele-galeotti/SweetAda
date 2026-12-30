@@ -130,7 +130,7 @@ endif
 # re-routed from stdout to these files; gcc-wrapper will create empty
 # .expand files
 #
-ADAC_SWITCHES_DEFAULT += -save-temps
+ADAC_SWITCHES_DEFAULT += -save-temps=obj
 ADAC_SWITCHES_DEFAULT += -fdump-ipa-cgraph           # .000i.cgraph
 ADAC_SWITCHES_DEFAULT += -fdump-rtl-expand           # .233r.expand
 ADAC_SWITCHES_DEFAULT += -fdump-rtl-dfinish          # .313r.dfinish
@@ -145,6 +145,7 @@ ADAC_SWITCHES_DEFAULT += -fcallgraph-info=da,su      # Static Stack Usage Analys
 #ADAC_SWITCHES_DEFAULT += -gnatdt                     # Print full tree.
 #ADAC_SWITCHES_DEFAULT += -gnatd.b                    # Dump backend types
 #ADAC_SWITCHES_DEFAULT += -gnatd.j                    # Generate listing of frontend inlined calls
+CC_SWITCHES_DEFAULT += -save-temps=obj
 
 #
 # Ada validity checks.

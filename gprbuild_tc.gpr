@@ -143,6 +143,7 @@ abstract project Gprbuild_Tc is
       for Driver ("Asm_Cpp") use Compiler_FQExecutable;
       for Switches ("Asm_Cpp") use (
          "-P",
+         "-save-temps=obj",
          "-ffunction-sections",
          "-fdata-sections",
          "-g3", "-gdwarf-5"
