@@ -49,7 +49,7 @@ SET TILTIMEOUT=3
 
 REM QEMU machine
 START "QEMU" %QEMU_EXECUTABLE% ^
-  -M xilinx-zynq-a9 -m 128 ^
+  -M xilinx-zynq-a9 -smp cores=2 -m 128 ^
   -kernel %KERNEL_OUTFILE% ^
   -monitor telnet:localhost:%MONITORPORT%,server,nowait ^
   -chardev socket,id=SERIALPORT0,port=%SERIALPORT0%,host=localhost,ipv4=on,server=on,telnet=on,wait=on ^

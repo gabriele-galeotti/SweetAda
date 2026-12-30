@@ -11,6 +11,7 @@
 #define __ASSEMBLER__ 1
 
 #include <armv7a.h>
+#include <configure.h>
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -21,6 +22,11 @@
                 .type   _start,%function
                 .global _start
 _start:
+
+                //
+                // Clear IRQ & FIQ.
+                //
+                cpsid   if
 
                 //
                 // Read MPIDR and select core #0.
@@ -34,7 +40,7 @@ _start:
                 tst     r0,r1
                 bne     1f
                 // # of cores > 1
-                and     r0,r0,#0x3
+                and     r0,r0,#0x1
                 cmp     r0,#0
                 bne     core_is_ap
 1:
@@ -88,8 +94,17 @@ dead:           b       .
 
 core_is_ap:
                 // r0 contains core #
+                sub     r1,r0,#1
 hold:           wfe
-                b       hold
+                ldr     r0,=ap_sp
+                ldr     sp,[r0,r1,lsl #2]
+                cmp     sp,#0
+                beq     hold
+                ldr     r0,=ap_pc
+                ldr     lr,[r0,r1,lsl #2]
+                cmp     lr,#0
+                beq     hold
+                bx      lr
 
 ////////////////////////////////////////////////////////////////////////////////
 // movdata                                                                    //
@@ -114,6 +129,17 @@ movdata:
 ////////////////////////////////////////////////////////////////////////////////
 
                 .sect   .data
+
+                .balign 4
+
+                .global ap_pc
+ap_pc:          .rept   NCORES-1
+                .long   0
+                .endr
+                .global ap_sp
+ap_sp:          .rept   NCORES-1
+                .long   0
+                .endr
 
 ////////////////////////////////////////////////////////////////////////////////
 
