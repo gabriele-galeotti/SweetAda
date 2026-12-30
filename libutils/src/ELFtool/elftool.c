@@ -1107,9 +1107,9 @@ main(int argc, char **argv)
          */
 #if __START_IF_SELECTION__
 #elif defined(_WIN32)
-        fp = fopen(application.input_filename, "rb");
+        fp = fopen(application.input_filename, "rb+");
 #else
-        fp = fopen(application.input_filename, "r");
+        fp = fopen(application.input_filename, "r+");
 #endif
         if (fp == NULL)
         {
