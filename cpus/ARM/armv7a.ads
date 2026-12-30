@@ -18,6 +18,10 @@
 pragma Restrictions (No_Elaboration_Code);
 pragma Style_Checks (Off);
 
+with System;
+with Interfaces;
+with Bits;
+
 package ARMv7A
 is
 
@@ -29,11 +33,45 @@ is
    --                                                                        --
    --========================================================================--
 
+   use System;
+   use Interfaces;
+   use Bits;
+
    ----------------------------------------------------------------------------
    -- ARM® Architecture Reference Manual
    -- ARMv7-A and ARMv7-R edition
    -- ARM DDI 0406C.d (ID040418)
    ----------------------------------------------------------------------------
+
+   -- B4.1.106 MPIDR, Multiprocessor Affinity Register, VMSA
+
+   MT_INDEPENDENT    : constant := 0; -- Performance of processors at the lowest affinity level is largely independent.
+   MT_INTERDEPENDENT : constant := 1; -- Performance of processors at the lowest affinity level is very interdependent.
+
+   type MPIDR_Type is record
+      Aff0     : Unsigned_8; -- Affinity level 0.
+      Aff1     : Unsigned_8; -- Affinity level 1.
+      Aff2     : Unsigned_8; -- Affinity level 2.
+      MT       : Bits_1;     -- Indicates whether the lowest level of affinity consists of logical processors that are implemented using a multi-threading type approach.
+      Reserved : Bits_5;
+      U        : Boolean;    -- Indicates a Uniprocessor system, as distinct from processor 0 in a multiprocessor system.
+      BIT31    : Boolean;    -- RAO. Indicates that the implementation uses the Multiprocessing Extensions register format.
+   end record
+      with Bit_Order => Low_Order_First,
+           Size      => 32;
+   for MPIDR_Type use record
+      Aff0     at 0 range  0 ..  7;
+      Aff1     at 0 range  8 .. 15;
+      Aff2     at 0 range 16 .. 23;
+      MT       at 0 range 24 .. 24;
+      Reserved at 0 range 25 .. 29;
+      U        at 0 range 30 .. 30;
+      BIT31    at 0 range 31 .. 31;
+   end record;
+
+   function MPIDR_Read
+      return MPIDR_Type
+      with Inline => True;
 
    ----------------------------------------------------------------------------
    -- CPU helper subprograms
@@ -46,10 +84,29 @@ is
       with Inline => True;
 
    ----------------------------------------------------------------------------
+   -- Specific definitions
+   ----------------------------------------------------------------------------
+
+   procedure WFE
+      with Inline => True;
+
+   procedure WFI
+      with Inline => True;
+
+   procedure DMB
+      with Inline => True;
+
+   procedure DSB
+      with Inline => True;
+
+   procedure SEV
+      with Inline => True;
+
+   ----------------------------------------------------------------------------
    -- Exceptions and interrupts
    ----------------------------------------------------------------------------
 
-   -- these definitions are both codes for exception and vector offsets
+   -- these definitions are codes for both exceptions and vector offsets
    Reset                 : constant := 16#00#;
    Undefined_Instruction : constant := 16#04#;
    Supervisor_Call       : constant := 16#08#;

@@ -44,6 +44,26 @@ is
    --========================================================================--
 
    ----------------------------------------------------------------------------
+   -- MPIDR_Read
+   ----------------------------------------------------------------------------
+   function MPIDR_Read
+      return MPIDR_Type
+   is
+      Value : MPIDR_Type;
+   begin
+      Asm (
+           Template => ""                                 & CRLF &
+                       "        mrc     p15,0,%0,c0,c0,5" & CRLF &
+                       "",
+           Outputs  => MPIDR_Type'Asm_Output ("=r", Value),
+           Inputs   => No_Input_Operands,
+           Clobber  => "",
+           Volatile => True
+          );
+      return Value;
+   end MPIDR_Read;
+
+   ----------------------------------------------------------------------------
    -- NOP
    ----------------------------------------------------------------------------
    procedure NOP
@@ -76,6 +96,92 @@ is
            Volatile => True
           );
    end BREAKPOINT;
+
+   ----------------------------------------------------------------------------
+   -- WFE
+   ----------------------------------------------------------------------------
+   procedure WFE
+   is
+   begin
+      Asm (
+           Template => ""            & CRLF &
+                       "        wfe" & CRLF &
+                       "",
+           Outputs  => No_Output_Operands,
+           Inputs   => No_Input_Operands,
+           Clobber  => "memory",
+           Volatile => True
+          );
+   end WFE;
+
+   ----------------------------------------------------------------------------
+   -- WFI
+   ----------------------------------------------------------------------------
+   procedure WFI
+   is
+   begin
+      Asm (
+           Template => ""            & CRLF &
+                       "        wfi" & CRLF &
+                       "",
+           Outputs  => No_Output_Operands,
+           Inputs   => No_Input_Operands,
+           Clobber  => "memory",
+           Volatile => True
+          );
+   end WFI;
+
+   ----------------------------------------------------------------------------
+   -- DMB
+   ----------------------------------------------------------------------------
+   procedure DMB
+   is
+   begin
+      Asm (
+           Template => ""            & CRLF &
+                       "        dmb" & CRLF &
+                       "",
+           Outputs  => No_Output_Operands,
+           Inputs   => No_Input_Operands,
+           Clobber  => "memory",
+           Volatile => True
+          );
+   end DMB;
+
+   ----------------------------------------------------------------------------
+   -- DSB
+   ----------------------------------------------------------------------------
+   procedure DSB
+   is
+   begin
+      Asm (
+           Template => ""            & CRLF &
+                       "        dsb" & CRLF &
+                       "",
+           Outputs  => No_Output_Operands,
+           Inputs   => No_Input_Operands,
+           Clobber  => "memory",
+           Volatile => True
+          );
+   end DSB;
+
+   ----------------------------------------------------------------------------
+   -- SEV
+   ----------------------------------------------------------------------------
+   procedure SEV
+   is
+   begin
+      DSB;
+      Asm (
+           Template => ""            & CRLF &
+                       "        sev" & CRLF &
+                       "",
+           Outputs  => No_Output_Operands,
+           Inputs   => No_Input_Operands,
+           Clobber  => "",
+           Volatile => True
+          );
+   end SEV;
 
    ----------------------------------------------------------------------------
    -- Irq_Enable
