@@ -96,6 +96,7 @@ is
             if Configure.NCORES > 1 then
                AP_sp (1) := To_U32 (AP_stack (1)(AP_STACK_PTR_TOP)'Address) + 1;
                AP_pc (1) := To_U32 (StartAP'Address);
+               ARMv7A.DMB;
                ARMv7A.SEV;
             end if;
          end;
