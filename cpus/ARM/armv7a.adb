@@ -171,7 +171,6 @@ is
    procedure SEV
    is
    begin
-      DSB;
       Asm (
            Template => ""            & CRLF &
                        "        sev" & CRLF &
