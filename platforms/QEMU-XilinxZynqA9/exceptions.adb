@@ -17,7 +17,7 @@
 
 with Abort_Library;
 with ARMv7A;
-with ZynqA9;
+with Zynq7000;
 with BSP;
 with Console;
 
@@ -77,9 +77,9 @@ is
    begin
       -- ttc
       declare
-         Unused : ZynqA9.XTTCPS_ISR_Type;
+         Unused : Zynq7000.XTTCPS_ISR_Type;
       begin
-         Unused := ZynqA9.ttc0.ISR (0);
+         Unused := Zynq7000.ttc0.ISR (0);
       end;
       BSP.Tick_Count := @ + 1;
    end Irq_Process;

@@ -22,7 +22,7 @@ with Core;
 with Secondary_Stack;
 with Exceptions;
 with CPU;
-with ZynqA9;
+with Zynq7000;
 with Console;
 
 package body BSP
@@ -39,7 +39,7 @@ is
    use Interfaces;
    use Definitions;
    use Bits;
-   use ZynqA9;
+   use Zynq7000;
 
    --========================================================================--
    --                                                                        --
@@ -89,7 +89,7 @@ is
          );
       Console.Print (ANSI_CLS & ANSI_CUPHOME & VT100_LINEWRAP);
       -------------------------------------------------------------------------
-      Console.Print ("Zynq7000 (QEMU emulator)", NL => True);
+      Console.Print ("AMD Zynq-7000 (QEMU emulator)", NL => True);
       -------------------------------------------------------------------------
       if Core.Debug_Flag then
          Console.Print ("Debug_Flag: ENABLED", NL => True);

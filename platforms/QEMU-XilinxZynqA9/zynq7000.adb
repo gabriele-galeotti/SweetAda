@@ -2,7 +2,7 @@
 --                                                     SweetAda                                                      --
 -----------------------------------------------------------------------------------------------------------------------
 -- __HDS__                                                                                                           --
--- __FLN__ zynqa9.adb                                                                                                --
+-- __FLN__ zynq7000.adb                                                                                              --
 -- __DSC__                                                                                                           --
 -- __HSH__ e69de29bb2d1d6434b8b29ae775ad8c2e48c5391                                                                  --
 -- __HDE__                                                                                                           --
@@ -17,7 +17,7 @@
 
 pragma Restrictions (No_Elaboration_Code);
 
-package body ZynqA9
+package body Zynq7000
 is
 
    --========================================================================--
@@ -72,4 +72,4 @@ is
          );
    end UART_Init;
 
-end ZynqA9;
+end Zynq7000;
