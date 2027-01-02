@@ -453,18 +453,57 @@ is
       Reserved   at 0 range 16 .. 31;
    end record;
 
+   -- Register (slcr) Reserved
+   -- __INF__ https://docs.amd.com/r/en-US/ug585-zynq-7000-SoC-TRM/Register-slcr-Reserved
+   -- __INF__ https://adaptivesupport.amd.com/s/article/54190?language=en_US
+
+   type SLCR_Reserved_L2C_RAM_Type is record
+      reserved_1  : Bits_3 := 2#001#; -- Must be set to 2.
+      reserved_2  : Bits_2 := 0;      -- Reserved. Do not modify.
+      reserved_3  : Bits_1 := 0;      -- Reserved. Do not modify.
+      reserved_4  : Bits_2 := 0;      -- Reserved. Do not modify.
+      reserved_5  : Bits_3 := 2#001#; -- Must be set to 2.
+      reserved_6  : Bits_2 := 0;      -- Reserved. Do not modify.
+      reserved_7  : Bits_1 := 0;      -- Reserved. Do not modify.
+      reserved_8  : Bits_2 := 0;      -- Reserved. Do not modify.
+      reserved_9  : Bits_3 := 2#001#; -- Must be set to 2.
+      reserved_10 : Bits_2 := 0;      -- Reserved. Do not modify.
+      reserved_11 : Bits_1 := 0;      -- Reserved. Do not modify.
+      reserved_12 : Bits_2 := 0;      -- Reserved. Do not modify.
+      Unused      : Bits_8 := 0;
+   end record
+      with Bit_Order   => Low_Order_First,
+           Object_Size => 32;
+   for SLCR_Reserved_L2C_RAM_Type use record
+      reserved_1  at 0 range  0 ..  2;
+      reserved_2  at 0 range  3 ..  4;
+      reserved_3  at 0 range  5 ..  5;
+      reserved_4  at 0 range  6 ..  7;
+      reserved_5  at 0 range  8 .. 10;
+      reserved_6  at 0 range 11 .. 12;
+      reserved_7  at 0 range 13 .. 13;
+      reserved_8  at 0 range 14 .. 15;
+      reserved_9  at 0 range 16 .. 18;
+      reserved_10 at 0 range 19 .. 20;
+      reserved_11 at 0 range 21 .. 21;
+      reserved_12 at 0 range 22 .. 23;
+      Unused      at 0 range 24 .. 31;
+   end record;
+
    -- slcr layout
 
    type slcr_Type is record
-      SCL         : SCL_Type         with Volatile_Full_Access => True;
-      SLCR_LOCK   : SLCR_LOCK_Type   with Volatile_Full_Access => True;
-      SLCR_UNLOCK : SLCR_UNLOCK_Type with Volatile_Full_Access => True;
+      SCL         : SCL_Type                   with Volatile_Full_Access => True;
+      SLCR_LOCK   : SLCR_LOCK_Type             with Volatile_Full_Access => True;
+      SLCR_UNLOCK : SLCR_UNLOCK_Type           with Volatile_Full_Access => True;
+      Reserved    : SLCR_Reserved_L2C_RAM_Type with Volatile_Full_Access => True;
    end record
-      with Object_Size => 32 * 3;
+      with Object_Size => 16#A20# * 8;
    for slcr_Type use record
-      SCL         at 0 range 0 .. 31;
-      SLCR_LOCK   at 4 range 0 .. 31;
-      SLCR_UNLOCK at 8 range 0 .. 31;
+      SCL         at 16#000# range 0 .. 31;
+      SLCR_LOCK   at 16#004# range 0 .. 31;
+      SLCR_UNLOCK at 16#008# range 0 .. 31;
+      Reserved    at 16#A1C# range 0 .. 31;
    end record;
 
    slcr : aliased slcr_Type
@@ -689,17 +728,17 @@ is
    end record
       with Object_Size => 16#84# * 8;
    for ttc_Type use record
-      CLK_CNTRL           at 16#00# range 0 .. 32 * 3 - 1;
-      CNT_CNTRL           at 16#0C# range 0 .. 32 * 3 - 1;
-      COUNT_VALUE         at 16#18# range 0 .. 32 * 3 - 1;
-      INTERVAL_VAL        at 16#24# range 0 .. 32 * 3 - 1;
-      MATCH_1             at 16#30# range 0 .. 32 * 3 - 1;
-      MATCH_2             at 16#3C# range 0 .. 32 * 3 - 1;
-      MATCH_3             at 16#48# range 0 .. 32 * 3 - 1;
-      ISR                 at 16#54# range 0 .. 32 * 3 - 1;
-      IER                 at 16#60# range 0 .. 32 * 3 - 1;
-      Event_Control_Timer at 16#6C# range 0 .. 32 * 3 - 1;
-      Event_Register      at 16#78# range 0 .. 32 * 3 - 1;
+      CLK_CNTRL           at 16#00# range 0 .. 3 * 32 - 1;
+      CNT_CNTRL           at 16#0C# range 0 .. 3 * 32 - 1;
+      COUNT_VALUE         at 16#18# range 0 .. 3 * 32 - 1;
+      INTERVAL_VAL        at 16#24# range 0 .. 3 * 32 - 1;
+      MATCH_1             at 16#30# range 0 .. 3 * 32 - 1;
+      MATCH_2             at 16#3C# range 0 .. 3 * 32 - 1;
+      MATCH_3             at 16#48# range 0 .. 3 * 32 - 1;
+      ISR                 at 16#54# range 0 .. 3 * 32 - 1;
+      IER                 at 16#60# range 0 .. 3 * 32 - 1;
+      Event_Control_Timer at 16#6C# range 0 .. 3 * 32 - 1;
+      Event_Register      at 16#78# range 0 .. 3 * 32 - 1;
    end record;
 
    ttc0 : aliased ttc_Type
